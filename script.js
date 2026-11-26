@@ -1,0 +1,551 @@
+// Aero LAN Messenger Interactive Calculations & Scripts
+
+document.addEventListener('DOMContentLoaded', () => {
+    // --- 1. Interactive ROI Cost Calculator ---
+    const slider = document.getElementById('seatSlider');
+    const seatDisplay = document.getElementById('seatDisplay');
+    const cloudCostEl = document.getElementById('cloudCost');
+    const aeroCostEl = document.getElementById('aeroCost');
+    const aeroPlanDescEl = document.getElementById('aeroPlanDesc');
+    const savingsEl = document.getElementById('savingsAmount');
+
+    // Typical Slack/Teams standard plan: $8.75 per user / month = $105/user/year
+    const CLOUD_COST_PER_USER_YEAR = 8.75 * 12; // $105/year
+
+    function getAeroPlan(seats) {
+        if (seats <= 5) {
+            return {
+                cost: 0,
+                costDisplay: "$0 (Free Forever)",
+                plan: "Free Evaluation Trial (Up to 5 Users)",
+                sub: "Capped at 5 concurrent LAN users · No credit card required"
+            };
+        } else if (seats <= 25) {
+            return {
+                cost: 15,
+                costDisplay: "$15 (One-Time Lifetime)",
+                plan: "Starter Pack (Up to 25 Users)",
+                sub: "Only $0.60/station · Lifetime access + 2 years free updates"
+            };
+        } else if (seats <= 200) {
+            return {
+                cost: 50,
+                costDisplay: "$50 (One-Time Lifetime)",
+                plan: "Business Corporate ID (Up to 200 Users)",
+                sub: "Only $0.25/station · Floating Master Delegation + 2 years free updates"
+            };
+        } else {
+            return {
+                cost: 150,
+                costDisplay: "$150 (One-Time Lifetime)",
+                plan: "Enterprise Network ID (Up to 500 Users)",
+                sub: "Only $0.30/station · Multi-subnet CIDR routing + 2 years free updates"
+            };
+        }
+    }
+
+    function updateCalculator() {
+        if (!slider) return;
+        const seats = parseInt(slider.value, 10);
+        if (seatDisplay) seatDisplay.textContent = `${seats} Users`;
+
+        const annualCloudCost = seats * CLOUD_COST_PER_USER_YEAR;
+        const aero = getAeroPlan(seats);
+        const annualSavings = Math.max(0, annualCloudCost - aero.cost);
+
+        if (cloudCostEl) {
+            cloudCostEl.textContent = `$${annualCloudCost.toLocaleString()} / year`;
+        }
+        if (aeroCostEl) {
+            aeroCostEl.textContent = aero.costDisplay;
+        }
+        if (aeroPlanDescEl) {
+            aeroPlanDescEl.textContent = `${aero.plan} — ${aero.sub}`;
+        }
+        if (savingsEl) {
+            savingsEl.textContent = `$${annualSavings.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} Saved`;
+        }
+    }
+
+    if (slider) {
+        slider.addEventListener('input', updateCalculator);
+        updateCalculator();
+    }
+
+    // --- 2. Checkout Links Handler ---
+    document.querySelectorAll('a[href^="#checkout"]').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            const href = btn.getAttribute('href');
+            let tierName = "Starter Pack ($15 for 25 Users)";
+            if (href.includes('business') || href.includes('corporate')) {
+                tierName = "Business Corporate ID ($50 for 200 Users · 2 Years Free Updates)";
+            } else if (href.includes('enterprise')) {
+                tierName = "Enterprise Network ID ($150 for 500 Users · 2 Years Free Updates)";
+            }
+            
+            alert(`🎉 [Checkout Gateway Ready]\n\nYou selected: ${tierName}\n\nFeatures Included:\n• One-Time Lifetime License Access\n• 2 Years of Free Updates & Security Patches\n• 30-Day Money-Back Guarantee\n• Instant Cryptographic License Key\n\nTo link this button directly to your Stripe or Gumroad checkout:\nReplace '${href}' with your checkout URL in index.html!`);
+        });
+    });
+
+    // --- 3. Accessible Dialog / Modal Management (Modern Web Standards) ---
+    function openModal(dialogId) {
+        const dialog = document.getElementById(dialogId);
+        if (dialog && typeof dialog.showModal === 'function') {
+            dialog.showModal();
+        }
+    }
+
+    function closeModal(dialogId) {
+        const dialog = document.getElementById(dialogId);
+        if (dialog && typeof dialog.close === 'function') {
+            dialog.close();
+        }
+    }
+
+    // Wire open modal buttons
+    document.querySelectorAll('[data-open-modal]').forEach(trigger => {
+        trigger.addEventListener('click', (e) => {
+            e.preventDefault();
+            const targetId = trigger.getAttribute('data-open-modal');
+            openModal(targetId);
+        });
+    });
+
+    // Wire close modal buttons
+    document.querySelectorAll('[data-close-modal]').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const targetId = btn.getAttribute('data-close-modal');
+            closeModal(targetId);
+        });
+    });
+
+    // Light-dismiss fallback for browsers lacking native closedby="any"
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+        const isOutside = (e, dialog) => {
+            const r = dialog.getBoundingClientRect();
+            return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+        };
+        document.querySelectorAll('dialog[closedby="any"]').forEach(dialog => {
+            let pressedOutside = false;
+            dialog.addEventListener('pointerdown', (e) => { 
+                pressedOutside = isOutside(e, dialog); 
+            });
+            dialog.addEventListener('pointerup', (e) => { 
+                if (pressedOutside && isOutside(e, dialog)) {
+                    dialog.close();
+                } 
+            });
+        });
+    }
+
+    // --- 3. Mockup Showcase: Video Mode vs Interactive Mode Toggle ---
+    const btnModeVideo = document.getElementById('btnModeVideo');
+    const btnModeInteractive = document.getElementById('btnModeInteractive');
+    const btnSwitchToInteractive = document.getElementById('btnSwitchToInteractive');
+    const viewModeVideo = document.getElementById('viewModeVideo');
+    const viewModeInteractive = document.getElementById('viewModeInteractive');
+
+    function setViewMode(mode) {
+        if (mode === 'interactive') {
+            if (viewModeVideo) viewModeVideo.classList.add('hidden');
+            if (viewModeInteractive) viewModeInteractive.classList.remove('hidden');
+            if (btnModeInteractive) {
+                btnModeInteractive.classList.add('bg-sky-500', 'text-white', 'shadow');
+                btnModeInteractive.classList.remove('text-slate-400');
+            }
+            if (btnModeVideo) {
+                btnModeVideo.classList.remove('bg-sky-500', 'text-white', 'shadow');
+                btnModeVideo.classList.add('text-slate-400');
+            }
+            renderActiveTab();
+        } else {
+            if (viewModeInteractive) viewModeInteractive.classList.add('hidden');
+            if (viewModeVideo) viewModeVideo.classList.remove('hidden');
+            if (btnModeVideo) {
+                btnModeVideo.classList.add('bg-sky-500', 'text-white', 'shadow');
+                btnModeVideo.classList.remove('text-slate-400');
+            }
+            if (btnModeInteractive) {
+                btnModeInteractive.classList.remove('bg-sky-500', 'text-white', 'shadow');
+                btnModeInteractive.classList.add('text-slate-400');
+            }
+        }
+    }
+
+    if (btnModeVideo) btnModeVideo.addEventListener('click', () => setViewMode('video'));
+    if (btnModeInteractive) btnModeInteractive.addEventListener('click', () => setViewMode('interactive'));
+    if (btnSwitchToInteractive) btnSwitchToInteractive.addEventListener('click', () => setViewMode('interactive'));
+
+    // --- 4. Interactive Sidebar Tabs Data & Engine ---
+    let currentTab = 'sarah'; // Default active tab in interactive mode
+
+    const TAB_DATA = {
+        sarah: {
+            title: "Sarah Jenkins (Senior Partner)",
+            securityPill: "🔒 View-Once Mode: Active",
+            securityClass: "bg-sky-500/10 text-sky-400 border border-sky-500/20",
+            subtitle: "Station IP: 192.168.1.104 · AES-256-GCM Direct Peer Socket (Port 45454)",
+            messages: [
+                {
+                    type: "system",
+                    text: "🔒 Confidential Direct Peer-to-Peer Session · 100% Offline (Air-Gapped)"
+                },
+                {
+                    type: "incoming",
+                    sender: "Sarah Jenkins (Senior Partner)",
+                    time: "14:22:04",
+                    color: "text-indigo-400",
+                    text: "Sending the confidential 2.4 GB M&A Due Diligence archive. Please open inside our View-Once RAM Viewer so zero traces are left on physical storage."
+                },
+                {
+                    type: "file",
+                    fileName: "M&A_Agreement_Strictly_Confidential.pdf",
+                    fileSize: "2.4 GB",
+                    tag: "⚡ Transferred in 1.1s (118.4 MB/s LAN Direct)",
+                    viewOnce: true
+                },
+                {
+                    type: "outgoing",
+                    time: "14:23:10",
+                    text: "Received 2.4 GB in 1.1s over local LAN switch! Zero internet lag. Viewing now in RAM with zero disk footprint."
+                }
+            ]
+        },
+        broadcast: {
+            title: "📢 All Stations (Broadcast)",
+            securityPill: "🚨 Priority Override Active",
+            securityClass: "bg-rose-500/10 text-rose-400 border border-rose-500/20",
+            subtitle: "Enterprise Priority Broadcast Channel · 200 Stations Connected on LAN",
+            messages: [
+                {
+                    type: "system",
+                    text: "🚨 Authenticated Enterprise Priority Broadcast · Overrides Mute/DND across all 200 workstations"
+                },
+                {
+                    type: "incoming",
+                    sender: "Chief Director (Executive Ops)",
+                    time: "14:15:02",
+                    color: "text-sky-400",
+                    text: "Attention all workstations: Local server maintenance is scheduled at 18:00. Aero LAN Messenger will remain 100% active and operational on the local network switch with zero external cloud dependencies."
+                },
+                {
+                    type: "voiceNote",
+                    sender: "Chief Director (Executive Ops)",
+                    time: "14:15:20",
+                    duration: "0:10",
+                    title: "Executive Voice Note Memo"
+                },
+                {
+                    type: "outgoing",
+                    time: "14:16:00",
+                    text: "Understood. Our department records vault is operating in full air-gapped mode."
+                }
+            ]
+        },
+        legal: {
+            title: "👥 Legal & Finance Department",
+            securityPill: "AES-256-GCM Multicast",
+            securityClass: "bg-indigo-500/10 text-indigo-400 border border-indigo-500/20",
+            subtitle: "Encrypted Local Peer-to-Peer Multicast Channel · VLAN 20 Subnet",
+            messages: [
+                {
+                    type: "system",
+                    text: "🔒 Authenticated Peer-to-Peer Multicast Channel Established"
+                },
+                {
+                    type: "incoming",
+                    sender: "Sarah Jenkins (Desk 4)",
+                    time: "14:22:04",
+                    color: "text-indigo-400",
+                    text: "I've finalized the Q3 audit report. Streaming the encrypted archive directly to this group channel now over our gigabit switch."
+                },
+                {
+                    type: "file",
+                    fileName: "Q3_Financial_Audit_Certified.pdf",
+                    fileSize: "142.8 MB",
+                    tag: "⚡ Streamed in 0.2s (112.5 MB/s)",
+                    viewOnce: false
+                },
+                {
+                    type: "outgoing",
+                    time: "14:23:10",
+                    text: "Received and verified in 0.2 seconds. No internet lag, no cloud storage needed. Excellent work."
+                }
+            ]
+        },
+        david: {
+            title: "David Miller (IT Security Station)",
+            securityPill: "🛡️ Air-Gapped Station",
+            securityClass: "bg-emerald-500/10 text-emerald-400 border border-emerald-500/20",
+            subtitle: "Station IP: 192.168.1.112 · Zero Open WAN Ports · Port 45454 P2P Datagrams",
+            messages: [
+                {
+                    type: "system",
+                    text: "🔒 Air-Gapped Network Audit Verification · Zero Internet Packets Detected"
+                },
+                {
+                    type: "incoming",
+                    sender: "David Miller (IT Security)",
+                    time: "14:30:12",
+                    color: "text-amber-400",
+                    text: "Subnet audit complete. Aero LAN Messenger is transmitting pure P2P encrypted datagrams over local switch. Zero packets leaving our perimeter gateway. Total sovereign privacy."
+                },
+                {
+                    type: "outgoing",
+                    time: "14:31:00",
+                    text: "Confirmed. Offline cryptographic Ed25519 tokens validated across all 200 client workstations."
+                }
+            ]
+        }
+    };
+
+    const chatTitle = document.getElementById('chatTitle');
+    const chatSubtitle = document.getElementById('chatSubtitle');
+    const chatMessages = document.getElementById('chatMessages');
+
+    function renderActiveTab() {
+        const data = TAB_DATA[currentTab];
+        if (!data || !chatMessages) return;
+
+        // Update Header
+        if (chatTitle) {
+            chatTitle.innerHTML = `<span>${data.title}</span><span id="chatSecurityPill" class="text-[10px] font-mono px-2 py-0.5 rounded ${data.securityClass}">${data.securityPill}</span>`;
+        }
+        if (chatSubtitle) chatSubtitle.textContent = data.subtitle;
+
+        // Update Sidebar active button styling
+        document.querySelectorAll('.tab-sidebar-btn').forEach(btn => {
+            const tabKey = btn.getAttribute('data-tab');
+            if (tabKey === currentTab) {
+                btn.classList.add('bg-sky-950/50', 'text-sky-300', 'border-sky-500/40');
+                btn.classList.remove('bg-slate-900/60', 'text-slate-300', 'border-transparent');
+            } else {
+                btn.classList.remove('bg-sky-950/50', 'text-sky-300', 'border-sky-500/40');
+                btn.classList.add('bg-slate-900/60', 'text-slate-300', 'border-transparent');
+            }
+        });
+
+        // Render Messages
+        let html = '';
+        data.messages.forEach(msg => {
+            if (msg.type === 'system') {
+                html += `
+                    <div class="text-center">
+                        <span class="text-[11px] font-mono text-slate-400 bg-slate-900/80 px-3 py-1 rounded-full border border-slate-800">
+                            ${msg.text}
+                        </span>
+                    </div>
+                `;
+            } else if (msg.type === 'incoming') {
+                html += `
+                    <div class="flex flex-col items-start max-w-[85%]">
+                        <div class="flex items-baseline gap-2 mb-1">
+                            <span class="text-xs font-bold ${msg.color}">${msg.sender}</span>
+                            <span class="text-[10px] text-slate-400">${msg.time}</span>
+                        </div>
+                        <div class="bg-[#111c38] border border-slate-800 rounded-xl p-3 text-xs text-slate-200 leading-relaxed shadow">
+                            ${msg.text}
+                        </div>
+                    </div>
+                `;
+            } else if (msg.type === 'file') {
+                html += `
+                    <div class="flex flex-col items-start max-w-[90%]">
+                        <div class="bg-gradient-to-r from-sky-950/60 to-slate-900 border border-sky-500/40 rounded-xl p-3.5 shadow-md w-full">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-lg bg-sky-500/20 border border-sky-400/40 flex items-center justify-center text-sky-400 text-lg">📁</div>
+                                <div class="flex-1">
+                                    <div class="text-xs font-bold text-white">${msg.fileName}</div>
+                                    <div class="text-[11px] text-slate-400 mt-0.5">${msg.fileSize} • <span class="text-emerald-400 font-mono font-medium">${msg.tag}</span></div>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    ${msg.viewOnce 
+                                        ? `<button class="btn-view-once px-3 py-1 bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white font-bold text-[11px] rounded shadow transition-all">🔒 View Once in RAM</button>`
+                                        : `<button class="px-2.5 py-1 bg-sky-500 hover:bg-sky-400 text-white font-semibold text-[11px] rounded transition-all">Open File</button>`
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else if (msg.type === 'voiceNote') {
+                html += `
+                    <div class="flex flex-col items-start max-w-[85%]">
+                        <div class="flex items-baseline gap-2 mb-1">
+                            <span class="text-xs font-bold text-sky-400">${msg.sender}</span>
+                            <span class="text-[10px] text-slate-400">${msg.time}</span>
+                        </div>
+                        <div class="bg-[#0f2444] border border-sky-500/40 rounded-xl p-3 text-xs text-slate-200 shadow flex items-center gap-3">
+                            <button class="btn-play-voice w-9 h-9 rounded-full bg-sky-500 hover:bg-sky-400 text-white flex items-center justify-center font-bold text-sm shadow transition-all">
+                                ▶
+                            </button>
+                            <div class="flex-1">
+                                <div class="text-xs font-bold text-sky-300">🎙️ Broadcast Voice Note (${msg.duration})</div>
+                                <div class="voice-wave flex items-center gap-1 mt-1">
+                                    <span class="w-1 h-3 bg-sky-400/60 rounded"></span>
+                                    <span class="w-1 h-5 bg-sky-400 rounded"></span>
+                                    <span class="w-1 h-2 bg-sky-400/60 rounded"></span>
+                                    <span class="w-1 h-4 bg-sky-400 rounded"></span>
+                                    <span class="w-1 h-6 bg-sky-300 rounded"></span>
+                                    <span class="w-1 h-3 bg-sky-400/60 rounded"></span>
+                                    <span class="w-1 h-5 bg-sky-400 rounded"></span>
+                                    <span class="text-[10px] text-slate-400 font-mono ml-2">Click to Listen</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else if (msg.type === 'outgoing') {
+                html += `
+                    <div class="flex flex-col items-end ml-auto max-w-[85%]">
+                        <div class="flex items-baseline gap-2 mb-1">
+                            <span class="text-[10px] text-slate-400">${msg.time}</span>
+                            <span class="text-xs font-bold text-sky-400">Me</span>
+                        </div>
+                        <div class="bg-sky-600 text-white rounded-xl p-3 text-xs leading-relaxed shadow">
+                            ${msg.text}
+                        </div>
+                    </div>
+                `;
+            }
+        });
+
+        chatMessages.innerHTML = html;
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+
+        // Attach listeners to newly rendered interactive widgets
+        bindInteractiveWidgets();
+    }
+
+    // Sidebar tab buttons click listener
+    document.querySelectorAll('.tab-sidebar-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            currentTab = btn.getAttribute('data-tab');
+            renderActiveTab();
+        });
+    });
+
+    // --- 5. Interactive In-App Features Simulation ---
+    function bindInteractiveWidgets() {
+        // View-Once In-Memory RAM Modal
+        document.querySelectorAll('.btn-view-once').forEach(btn => {
+            btn.onclick = () => {
+                alert("🔒 [View-Once Confidential RAM Mode Active]\n\n" +
+                      "Document: M&A_Agreement_Strictly_Confidential.pdf\n" +
+                      "Security Level: In-Memory Stream (Zero bytes written to physical storage)\n\n" +
+                      "✔ Document is rendered strictly inside workstation RAM.\n" +
+                      "✔ Saving, exporting, and disk caching are locked.\n" +
+                      "✔ Document memory addresses burn and clear automatically when closed!");
+            };
+        });
+
+        // Voice Note Player Simulation
+        document.querySelectorAll('.btn-play-voice').forEach(btn => {
+            btn.onclick = () => {
+                if (btn.classList.contains('playing')) return;
+                btn.classList.add('playing', 'bg-emerald-500');
+                btn.textContent = '🔊';
+                const parent = btn.closest('.bg-\\[\\#0f2444\\]');
+                const label = parent ? parent.querySelector('.text-\\[10px\\]') : null;
+                if (label) label.textContent = 'Playing (0:10)...';
+
+                let count = 10;
+                const timer = setInterval(() => {
+                    count--;
+                    if (label) label.textContent = `Playing (0:0${count})...`;
+                    if (count <= 0) {
+                        clearInterval(timer);
+                        btn.classList.remove('playing', 'bg-emerald-500');
+                        btn.textContent = '▶';
+                        if (label) label.textContent = 'Finished • Click to Replay';
+                    }
+                }, 500);
+            };
+        });
+    }
+
+    // Simulate 2.4 GB Gigabit Transfer Button
+    const btnSimulateTransfer = document.getElementById('btnSimulateTransfer');
+    const transferProgressBox = document.getElementById('transferProgressBox');
+    const transferProgressBar = document.getElementById('transferProgressBar');
+    const transferPercent = document.getElementById('transferPercent');
+    const transferSpeed = document.getElementById('transferSpeed');
+
+    if (btnSimulateTransfer && transferProgressBox) {
+        btnSimulateTransfer.addEventListener('click', () => {
+            transferProgressBox.classList.remove('hidden');
+            let pct = 0;
+            transferProgressBar.style.width = '0%';
+            transferPercent.textContent = '0%';
+            btnSimulateTransfer.disabled = true;
+
+            const interval = setInterval(() => {
+                pct += 10;
+                if (pct > 100) pct = 100;
+                transferProgressBar.style.width = `${pct}%`;
+                transferPercent.textContent = `${pct}%`;
+                const mb = (pct * 24.57).toFixed(0);
+                transferSpeed.textContent = `⚡ 118.4 MB/s (${mb} MB / 2,457 MB)`;
+
+                if (pct >= 100) {
+                    clearInterval(interval);
+                    setTimeout(() => {
+                        transferProgressBox.classList.add('hidden');
+                        btnSimulateTransfer.disabled = false;
+                        // Add completed file to chat
+                        if (TAB_DATA[currentTab]) {
+                            TAB_DATA[currentTab].messages.push({
+                                type: "file",
+                                fileName: "2.4GB_Confidential_LAN_Transfer.enc",
+                                fileSize: "2.4 GB",
+                                tag: "⚡ Streamed in 1.1s (118.4 MB/s Direct LAN)",
+                                viewOnce: true
+                            });
+                            renderActiveTab();
+                        }
+                    }, 600);
+                }
+            }, 100);
+        });
+    }
+
+    // Snap Chat to Clipboard Button
+    const btnSnapChat = document.getElementById('btnSnapChat');
+    if (btnSnapChat) {
+        btnSnapChat.addEventListener('click', () => {
+            const transcript = `[Aero LAN Messenger Snapshot — ${new Date().toLocaleTimeString()}]\nChannel: ${TAB_DATA[currentTab]?.title || 'Direct Chat'}\nSecurity: AES-256-GCM Air-Gapped Local Network\n\nVerified Zero Internet Lag · Gigabit LAN P2P Direct.`;
+            navigator.clipboard?.writeText(transcript);
+            alert("📸 [Chat Snapshot Captured]\n\n" +
+                  "Transcript and verification data copied to clipboard!\n\n" +
+                  "You can now paste it directly into WhatsApp, Email, or your case management records.");
+        });
+    }
+
+    // Interactive message input box
+    const chatInputBox = document.getElementById('chatInputBox');
+    const btnSendMessage = document.getElementById('btnSendMessage');
+    function sendDemoMessage() {
+        if (!chatInputBox) return;
+        const text = chatInputBox.value.trim();
+        if (!text) return;
+        if (TAB_DATA[currentTab]) {
+            TAB_DATA[currentTab].messages.push({
+                type: "outgoing",
+                time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }),
+                text: text
+            });
+            chatInputBox.value = '';
+            renderActiveTab();
+        }
+    }
+
+    if (btnSendMessage) btnSendMessage.addEventListener('click', sendDemoMessage);
+    if (chatInputBox) {
+        chatInputBox.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') sendDemoMessage();
+        });
+    }
+
+    // Initialize Default Active Tab
+    renderActiveTab();
+});

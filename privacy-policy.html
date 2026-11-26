@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy — Aero LAN Messenger</title>
+    <meta name="description" content="Privacy Policy for Aero LAN Messenger. Zero-Knowledge, 100% offline air-gapped architecture, zero telemetry, and rigorous local data protection.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-slate-950 text-slate-100 antialiased selection:bg-sky-500 selection:text-white min-h-screen flex flex-col justify-between">
+
+    <!-- Header -->
+    <header class="border-b border-slate-800 bg-slate-950/80 backdrop-blur sticky top-0 z-50">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-lg bg-sky-500/20 border border-sky-400/30 flex items-center justify-center text-sky-400 font-bold text-sm">
+                    ⚡
+                </div>
+                <span class="font-bold text-white text-base">Aero <span class="text-sky-400">LAN</span> Messenger</span>
+            </a>
+            <a href="index.html" class="text-xs font-semibold text-slate-400 hover:text-white transition-colors">
+                ← Back to Homepage
+            </a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-4xl mx-auto px-4 sm:px-6 py-12 flex-1">
+        <div class="mb-10 text-center">
+            <span class="text-xs font-bold tracking-widest text-sky-400 uppercase">Privacy & Data Governance</span>
+            <h1 class="mt-2 text-3xl sm:text-4xl font-extrabold text-white">Privacy Policy</h1>
+            <p class="mt-2 text-xs text-slate-400">Last Updated: November 15, 2026 · Zero-Knowledge By Design</p>
+        </div>
+
+        <div class="prose prose-invert max-w-none text-slate-300 space-y-8 text-sm leading-relaxed bg-[#0c142b]/60 p-8 sm:p-12 rounded-3xl border border-slate-800 shadow-2xl">
+            
+            <section>
+                <h2 class="text-lg font-bold text-white flex items-center gap-2">
+                    <span class="text-sky-400">1.</span> Core Architectural Principle: Zero Data Collection
+                </h2>
+                <p class="mt-2">
+                    Aero Communications Inc. ("we", "us", or "our") builds sovereign, air-gapped software. Unlike mainstream cloud communication tools (such as Slack, Microsoft Teams, or WhatsApp), <strong>Aero LAN Messenger does not collect, harvest, inspect, transmit, or store any of your private communication, messages, voice notes, files, or metadata</strong>.
+                </p>
+                <p class="mt-2">
+                    Our desktop application contains <strong>zero tracking SDKs, zero third-party analytics, zero crash-reporting telemetry, and zero outbound network sockets to the public internet</strong>. All peer discovery and socket communications are restricted strictly to your local private network (LAN/VLAN).
+                </p>
+            </section>
+
+            <section>
+                <h2 class="text-lg font-bold text-white flex items-center gap-2">
+                    <span class="text-sky-400">2.</span> Desktop Application Privacy
+                </h2>
+                <div class="space-y-3 mt-3">
+                    <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800">
+                        <h3 class="font-bold text-white text-xs uppercase tracking-wider text-sky-400">A. End-to-End Cryptography</h3>
+                        <p class="mt-1 text-xs text-slate-300">
+                            Every message, group broadcast, and file packet is authenticated and encrypted on your local computer before transmission using <strong>AES-256-GCM</strong> with an authenticated Galois tag derived from your local Workspace Secret Passkey via PBKDF2-HMAC-SHA256. Only stations possessing the shared passkey can decrypt the payload.
+                        </p>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800">
+                        <h3 class="font-bold text-white text-xs uppercase tracking-wider text-emerald-400">B. Local Station Storage Only</h3>
+                        <p class="mt-1 text-xs text-slate-300">
+                            Chat histories and workstation settings reside solely on your local hard drive (in Windows <code>AppData/Roaming/AeroLANMessenger</code>). They are never synced to any cloud database. If you delete your local conversation history, it is erased permanently from your machine.
+                        </p>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800">
+                        <h3 class="font-bold text-white text-xs uppercase tracking-wider text-amber-400">C. Ephemeral "View-Once" File Privacy</h3>
+                        <p class="mt-1 text-xs text-slate-300">
+                            Confidential files transmitted in "View-Once" mode are decrypted directly into RAM buffers and rendered in an in-memory viewer. They are never written to physical disk, leaving zero persistent forensic residue on recipient hardware.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h2 class="text-lg font-bold text-white flex items-center gap-2">
+                    <span class="text-sky-400">3.</span> Website & E-Commerce Privacy
+                </h2>
+                <p class="mt-2">
+                    When you browse our marketing website (<code>aerolanmessenger.com</code>) or purchase a commercial license:
+                </p>
+                <ul class="list-disc pl-5 mt-2 space-y-1.5 text-slate-300">
+                    <li><strong>No Tracking Cookies:</strong> Our website does not use tracking pixels, advertising cookies, or behavioral profiling trackers.</li>
+                    <li><strong>Secure Payments:</strong> Financial transactions are processed exclusively through certified PCI-DSS Level 1 compliant payment gateways (Stripe, Gumroad, or Lemon Squeezy). We never receive, process, or store your credit card numbers, CVVs, or bank account details.</li>
+                    <li><strong>Purchase Records:</strong> When you purchase a license, we receive your name, email address, and order identifier solely to generate and email your cryptographic license key, and to honor your 2 years of free updates and warranty coverage. We never sell, rent, or share this information.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2 class="text-lg font-bold text-white flex items-center gap-2">
+                    <span class="text-sky-400">4.</span> Regulatory & Enterprise Compliance
+                </h2>
+                <p class="mt-2">
+                    Because Aero LAN Messenger operates in an air-gapped zero-knowledge framework:
+                </p>
+                <ul class="list-disc pl-5 mt-2 space-y-1.5 text-slate-300">
+                    <li><strong class="text-white">HIPAA Compliance:</strong> Clinical workstations, hospitals, and medical practices can exchange electronic Protected Health Information (ePHI) with total confidence that data never transits third-party cloud servers or public networks.</li>
+                    <li><strong class="text-white">GDPR & CCPA/CPRA:</strong> By design, we possess zero user communications or telemetry. You maintain 100% sovereign control over your data minimization, processing, and right to erasure.</li>
+                    <li><strong class="text-white">DoD & Defense SCIF Suitability:</strong> Compatible with air-gapped secure facilities, defense contractors, and financial trading floors with severed WAN connections.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2 class="text-lg font-bold text-white flex items-center gap-2">
+                    <span class="text-sky-400">5.</span> Data Security & Security Inquiries
+                </h2>
+                <p class="mt-2">
+                    We take security seriously. If you have questions regarding our cryptographic implementation, zero-knowledge architecture, or enterprise deployment compliance, please contact our data governance officer at:
+                </p>
+                <div class="mt-3 p-4 rounded-xl bg-slate-900 border border-slate-800 text-xs font-mono text-slate-300">
+                    <div><strong>Privacy & Security Office:</strong> privacy@aerolanmessenger.com</div>
+                    <div><strong>General Inquiries:</strong> support@aerolanmessenger.com</div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-800 bg-[#070b18] py-8 text-center text-xs text-slate-500">
+        <div class="max-w-5xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div>© 2026 Aero Communications Inc. All rights reserved.</div>
+            <div class="flex items-center gap-6 text-slate-400">
+                <a href="index.html" class="hover:text-white">Home</a>
+                <a href="eula.html" class="hover:text-white">EULA</a>
+                <a href="refund-policy.html" class="hover:text-white">Refund Policy</a>
+                <a href="privacy-policy.html" class="text-sky-400 font-semibold">Privacy Policy</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

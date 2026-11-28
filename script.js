@@ -94,7 +94,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 tierName = "Corporate Tier ($600/year · Up to 1,000 Users)";
             }
             
-            alert(`🎉 [Checkout Gateway Ready]\n\nYou selected: ${tierName}\n\nFeatures Included:\n• Instant Offline Ed25519 License Key\n• Full Updates & Security Patches\n• 30-Day Money-Back Guarantee\n\nWire this button to your Paddle Price ID in script.js!`);
+            alert(`🎉 [Checkout Gateway Ready]\n\nYou selected: ${tierName}\n\nFeatures Included:\n• Instant Offline Ed25519 License Key\n• Full Updates & Security Patches\n• 5-Station Free Trial Available Prior to Purchase\n\nWire this button to your Paddle Price ID in script.js!`);
         });
     });
 

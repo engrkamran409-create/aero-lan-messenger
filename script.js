@@ -16,30 +16,37 @@ document.addEventListener('DOMContentLoaded', () => {
         if (seats <= 5) {
             return {
                 cost: 0,
-                costDisplay: "$0 (Free Forever)",
-                plan: "Free Evaluation Trial (Up to 5 Users)",
-                sub: "Capped at 5 concurrent LAN users · No credit card required"
+                costDisplay: "$0 (Free Evaluation)",
+                plan: "Free Trial (Up to 5 Stations)",
+                sub: "Capped at 5 concurrent LAN stations · No credit card required"
             };
         } else if (seats <= 25) {
             return {
-                cost: 15,
-                costDisplay: "$15 (One-Time Lifetime)",
+                cost: 49,
+                costDisplay: "$49 / year",
                 plan: "Starter Pack (Up to 25 Users)",
-                sub: "Only $0.60/station · Lifetime access + 2 years free updates"
+                sub: "Only $1.96/user/year · Full AES-256-GCM LAN encryption & file drops"
             };
-        } else if (seats <= 200) {
+        } else if (seats <= 100) {
             return {
-                cost: 50,
-                costDisplay: "$50 (One-Time Lifetime)",
-                plan: "Business Corporate ID (Up to 200 Users)",
-                sub: "Only $0.25/station · Floating Master Delegation + 2 years free updates"
+                cost: 150,
+                costDisplay: "$150 / year",
+                plan: "Business Tier (Up to 100 Users)",
+                sub: "Only $1.50/user/year · Includes 5-Feature Master Control Panel"
+            };
+        } else if (seats <= 500) {
+            return {
+                cost: 400,
+                costDisplay: "$400 / year",
+                plan: "Professional Tier (Up to 500 Users)",
+                sub: "Only $0.80/user/year · Multi-subnet routing + Master Control Panel"
             };
         } else {
             return {
-                cost: 150,
-                costDisplay: "$150 (One-Time Lifetime)",
-                plan: "Enterprise Network ID (Up to 500 Users)",
-                sub: "Only $0.30/station · Multi-subnet CIDR routing + 2 years free updates"
+                cost: 600,
+                costDisplay: "$600 / year",
+                plan: "Corporate Tier (Up to 1,000 Users)",
+                sub: "Only $0.60/user/year · Optional $400 One-Time Add-on for Lifetime Access"
             };
         }
     }
@@ -76,14 +83,18 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('a[href^="#checkout"]').forEach(btn => {
         btn.addEventListener('click', (e) => {
             const href = btn.getAttribute('href');
-            let tierName = "Starter Pack ($15 for 25 Users)";
-            if (href.includes('business') || href.includes('corporate')) {
-                tierName = "Business Corporate ID ($50 for 200 Users · 2 Years Free Updates)";
-            } else if (href.includes('enterprise')) {
-                tierName = "Enterprise Network ID ($150 for 500 Users · 2 Years Free Updates)";
+            let tierName = "Starter Pack ($49/year · Up to 25 Users)";
+            if (href.includes('business')) {
+                tierName = "Business Tier ($150/year · Up to 100 Users + 5-Feature Master Control Panel)";
+            } else if (href.includes('professional')) {
+                tierName = "Professional Tier ($400/year · Up to 500 Users)";
+            } else if (href.includes('corporate-lifetime')) {
+                tierName = "Corporate Tier ($600/year) + Lifetime Access Add-on ($400 One-Time)";
+            } else if (href.includes('corporate')) {
+                tierName = "Corporate Tier ($600/year · Up to 1,000 Users)";
             }
             
-            alert(`🎉 [Checkout Gateway Ready]\n\nYou selected: ${tierName}\n\nFeatures Included:\n• One-Time Lifetime License Access\n• 2 Years of Free Updates & Security Patches\n• 30-Day Money-Back Guarantee\n• Instant Cryptographic License Key\n\nTo link this button directly to your Stripe or Gumroad checkout:\nReplace '${href}' with your checkout URL in index.html!`);
+            alert(`🎉 [Checkout Gateway Ready]\n\nYou selected: ${tierName}\n\nFeatures Included:\n• Instant Offline Ed25519 License Key\n• Full Updates & Security Patches\n• 30-Day Money-Back Guarantee\n\nWire this button to your Paddle Price ID in script.js!`);
         });
     });
 

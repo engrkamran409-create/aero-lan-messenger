@@ -82,6 +82,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // --- 2. Checkout Links Handler ---
     document.querySelectorAll('a[href^="#checkout"]').forEach(btn => {
         btn.addEventListener('click', (e) => {
+            e.preventDefault();
             const href = btn.getAttribute('href');
             let tierName = "Starter Pack ($49/year · Up to 25 Users)";
             if (href.includes('business')) {
@@ -93,8 +94,8 @@ document.addEventListener('DOMContentLoaded', () => {
             } else if (href.includes('corporate')) {
                 tierName = "Corporate Tier ($600/year · Up to 1,000 Users)";
             }
-            
-            alert(`🎉 [Checkout Gateway Ready]\n\nYou selected: ${tierName}\n\nFeatures Included:\n• Instant Offline Ed25519 License Key\n• Full Updates & Security Patches\n• 5-Station Free Trial Available Prior to Purchase\n\nWire this button to your Paddle Price ID in script.js!`);
+
+            alert(`🚧 Coming Soon!\n\nYou selected: ${tierName}\n\nOnline checkout is launching shortly. In the meantime, feel free to download and test the 5-User Free Trial!`);
         });
     });
 

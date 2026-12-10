@@ -1154,6 +1154,21 @@
             <div class="mt-4 text-[11px] text-slate-400">
                 Setup automatically configures Windows Firewall &amp; desktop shortcuts • <strong class="text-sky-300">Presently only Windows is supported; macOS &amp; Android launching soon for smooth compatibility.</strong>
             </div>
+
+            <!-- SHA-256 Verification & SmartScreen Notice for IT Admins -->
+            <div class="mt-8 max-w-2xl mx-auto rounded-xl bg-slate-900/90 border border-slate-800 p-5 text-left">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">🔐 Binary Integrity Verification (SHA-256)</span>
+                    <span class="text-[11px] text-slate-400">v1.6.2 • Aero_LAN_Messenger_Setup.exe</span>
+                </div>
+                <div class="bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 font-mono text-[11px] text-sky-300 break-all select-all">
+                    08D39F965B85872A08FA126BE6183E1B6361AB2DCE702DC26F512F55EE36D522
+                </div>
+                <p class="mt-2.5 text-[11px] text-slate-400 leading-relaxed">
+                    <strong class="text-slate-200">IT Admin Verification:</strong> Run <code class="text-sky-300">Get-FileHash Aero_LAN_Messenger_Setup.exe -Algorithm SHA256</code> in PowerShell to confirm the exact hash above.
+                    If Windows Defender SmartScreen displays an <em>"Unknown Publisher"</em> prompt on a newly released build, click <strong>More info → Run anyway</strong> after verifying the SHA-256 checksum.
+                </p>
+            </div>
         </div>
     </section>
 

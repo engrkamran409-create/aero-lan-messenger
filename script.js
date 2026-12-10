@@ -95,7 +95,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 tierName = "Corporate Tier ($600/year · Up to 1,000 Users)";
             }
 
-            alert(`🚧 Coming Soon!\n\nYou selected: ${tierName}\n\nOnline checkout is launching shortly. In the meantime, feel free to download and test the 5-User Free Trial!`);
+            const msg = encodeURIComponent(
+                `Hi, I would like to purchase / inquire about Aero LAN Messenger — ${tierName}.`
+            );
+            const waUrl = `https://wa.me/923712445874?text=${msg}`;
+            window.open(waUrl, '_blank', 'noopener,noreferrer');
         });
     });
 

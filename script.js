@@ -98,8 +98,20 @@ document.addEventListener('DOMContentLoaded', () => {
             const msg = encodeURIComponent(
                 `Hi, I would like to purchase / inquire about Aero LAN Messenger — ${tierName}.`
             );
+            if (typeof gtag === 'function') {
+                gtag('event', 'whatsapp_tier_click', { tier_name: tierName });
+            }
             const waUrl = `https://wa.me/923712445874?text=${msg}`;
             window.open(waUrl, '_blank', 'noopener,noreferrer');
+        });
+    });
+
+    // Track Windows installer downloads
+    document.querySelectorAll('a[href*="Aero_LAN_Messenger_Setup.exe"]').forEach(link => {
+        link.addEventListener('click', () => {
+            if (typeof gtag === 'function') {
+                gtag('event', 'download_installer_click', { file_name: 'Aero_LAN_Messenger_Setup.exe', version: '1.6.2' });
+            }
         });
     });
 

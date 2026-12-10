@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://engrkamran409-create.github.io/aero-lan-messenger/sitemap.xml
+Sitemap: https://aerolanmessenger.com/sitemap.xml

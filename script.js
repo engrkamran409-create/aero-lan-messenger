@@ -110,7 +110,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('a[href*="Aero_LAN_Messenger_Setup.exe"]').forEach(link => {
         link.addEventListener('click', () => {
             if (typeof gtag === 'function') {
-                gtag('event', 'download_installer_click', { file_name: 'Aero_LAN_Messenger_Setup.exe', version: '1.6.2' });
+                gtag('event', 'download_installer_click', { file_name: 'Aero_LAN_Messenger_Setup.exe', version: '1.7.0' });
             }
         });
     });

@@ -576,4 +576,30 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Initialize Default Active Tab
     renderActiveTab();
+
+    // Contact / Feedback Form Handler
+    const contactForm = document.getElementById('contactForm');
+    const contactFormStatus = document.getElementById('contactFormStatus');
+    if (contactForm) {
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = (document.getElementById('contactName')?.value || '').trim();
+            const email = (document.getElementById('contactEmail')?.value || '').trim();
+            const query = (document.getElementById('contactQuery')?.value || '').trim();
+            if (!name || !email || !query) return;
+
+            if (typeof gtag === 'function') {
+                gtag('event', 'contact_form_submit', { sender_domain: email.split('@')[1] || 'unknown' });
+            }
+
+            const subject = encodeURIComponent(`Aero LAN Messenger Query from ${name}`);
+            const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nQuery:\n${query}`);
+            window.location.href = `mailto:aerolanmessenger@gmail.com?subject=${subject}&body=${body}`;
+
+            if (contactFormStatus) {
+                contactFormStatus.classList.remove('hidden');
+                contactFormStatus.textContent = `Opening your email client to send your query to aerolanmessenger@gmail.com. If it didn't open, email us directly at aerolanmessenger@gmail.com.`;
+            }
+        });
+    }
 });

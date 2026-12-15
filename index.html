@@ -1302,6 +1302,42 @@
         </div>
     </section>
 
+    <!-- Contact / Feedback Form Section -->
+    <section id="contact" class="py-20 bg-[#080d1e] border-t border-slate-800">
+        <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10">
+                <span class="text-xs font-bold tracking-widest text-sky-400 uppercase">Contact &amp; Feedback</span>
+                <h2 class="mt-2 text-2xl sm:text-3xl font-extrabold text-white">Have any queries, feel free to contact here.</h2>
+                <p class="mt-2 text-xs sm:text-sm text-slate-400">Questions about licensing, deployment, or custom LAN requirements? Send us a message directly.</p>
+            </div>
+
+            <form id="contactForm" class="rounded-2xl bg-[#0c142b] border border-slate-800 p-6 sm:p-8 space-y-5 shadow-xl">
+                <div>
+                    <label for="contactName" class="block text-xs font-semibold text-slate-300 mb-1.5">Name</label>
+                    <input id="contactName" name="name" type="text" required placeholder="Your full name"
+                        class="w-full rounded-xl bg-slate-950 border border-slate-700/80 px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-sky-500 transition-colors">
+                </div>
+                <div>
+                    <label for="contactEmail" class="block text-xs font-semibold text-slate-300 mb-1.5">Email Address</label>
+                    <input id="contactEmail" name="email" type="email" required placeholder="you@company.com"
+                        class="w-full rounded-xl bg-slate-950 border border-slate-700/80 px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-sky-500 transition-colors">
+                </div>
+                <div>
+                    <label for="contactQuery" class="block text-xs font-semibold text-slate-300 mb-1.5">Query</label>
+                    <textarea id="contactQuery" name="query" rows="4" required placeholder="Write your question or feedback..."
+                        class="w-full rounded-xl bg-slate-950 border border-slate-700/80 px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-sky-500 transition-colors resize-y"></textarea>
+                </div>
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+                    <button type="submit" class="px-7 py-3 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white font-bold text-sm shadow-lg shadow-sky-500/20 transition-all">
+                        Submit
+                    </button>
+                    <span class="text-[11px] text-slate-400">Direct email: <a href="mailto:aerolanmessenger@gmail.com" class="text-sky-400 hover:underline">aerolanmessenger@gmail.com</a></span>
+                </div>
+                <div id="contactFormStatus" class="hidden rounded-xl bg-emerald-950/50 border border-emerald-500/40 px-4 py-3 text-xs text-emerald-300"></div>
+            </form>
+        </div>
+    </section>
+
     <!-- Footer -->
     <footer class="bg-[#070b18] border-t border-slate-800/80 py-12">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">

@@ -35,7 +35,7 @@
                 <a href="#download-verify" class="hover:text-sky-400 transition-colors">1. Download</a>
                 <a href="#install" class="hover:text-sky-400 transition-colors">2. Install</a>
                 <a href="#first-launch" class="hover:text-sky-400 transition-colors">3. First Setup</a>
-                <a href="#features-usage" class="hover:text-sky-400 transition-colors">4. Daily Use</a>
+                <a href="#features-usage" class="hover:text-sky-400 transition-colors">4. How to Use</a>
                 <a href="#troubleshooting" class="hover:text-sky-400 transition-colors">5. Troubleshooting</a>
             </nav>
             <div class="flex items-center gap-3">
@@ -150,39 +150,88 @@
             </div>
         </section>
 
-        <!-- Step 4 -->
+        <!-- Step 4: Complete How-to-Use Guide -->
         <section id="features-usage" class="rounded-2xl bg-slate-900/60 border border-slate-800 p-6 sm:p-8">
-            <div class="text-xs font-bold uppercase tracking-wider text-sky-400 mb-1">Step 4</div>
-            <h2 class="text-2xl font-extrabold text-white mb-4">Running &amp; Using Key Features</h2>
+            <div class="text-xs font-bold uppercase tracking-wider text-sky-400 mb-1">Step 4 • User Manual</div>
+            <h2 class="text-2xl font-extrabold text-white mb-2">How to Use Aero LAN Messenger (Desktop)</h2>
+            <p class="text-sm text-slate-400 mb-6">Step-by-step instructions for every feature inside the Windows desktop app.</p>
+
             <div class="space-y-4 text-sm text-slate-300">
-                <div class="rounded-xl bg-slate-950/60 border border-slate-800 p-4">
-                    <h3 class="font-bold text-white mb-1">🟢 Station Discovery &amp; Manual IP</h3>
-                    <p class="text-xs text-slate-400 leading-relaxed">
-                        Colleagues on the same subnet appear automatically in the left roster within seconds. If a colleague is on a different subnet/VLAN or VPN, click <strong>Add Station by IP</strong> (or <strong>Scan / Probe Network</strong>) and enter their local IP address.
-                    </p>
+                <div class="rounded-xl bg-slate-950/60 border border-slate-800 p-5">
+                    <h3 class="font-bold text-white mb-2">1. Finding Colleagues &amp; Adding Stations Manually</h3>
+                    <ol class="text-xs text-slate-400 space-y-1.5 list-decimal list-inside leading-relaxed">
+                        <li>Open Aero LAN Messenger — colleagues on the same subnet and Passphrase appear automatically in the left <strong class="text-slate-200">Stations</strong> list with a green status dot.</li>
+                        <li>If a colleague is on a different VLAN/subnet or VPN, click <strong class="text-slate-200">Add Station by IP</strong>, enter their local IP (e.g., <code class="text-sky-300">192.168.1.45</code>), and click <strong class="text-slate-200">Connect</strong>.</li>
+                    </ol>
                 </div>
-                <div class="rounded-xl bg-slate-950/60 border border-slate-800 p-4">
-                    <h3 class="font-bold text-white mb-1">💬 1-to-1 Chat, Broadcasts, Groups &amp; File Transfers</h3>
-                    <p class="text-xs text-slate-400 leading-relaxed">
-                        Double-click any colleague to open an encrypted 1-to-1 chat, use <strong>All Stations</strong> to broadcast announcements, or create custom <strong>Team Groups</strong>. Drag and drop any file into the chat window (or click 📎) for gigabit LAN transfer, use 🎙️ for <strong>Voice Notes</strong>, 🔥 for <strong>View-Once</strong> media, or <strong>📸 Snap Chat</strong> to capture a transcript.
-                    </p>
+
+                <div class="rounded-xl bg-slate-950/60 border border-slate-800 p-5">
+                    <h3 class="font-bold text-white mb-2">2. Sending 1-to-1 Messages, Broadcasts &amp; Group Chats</h3>
+                    <ol class="text-xs text-slate-400 space-y-1.5 list-decimal list-inside leading-relaxed">
+                        <li><strong class="text-slate-200">1-to-1 Chat:</strong> Double-click any colleague in the roster, type your message, and press <strong class="text-slate-200">Enter</strong> (use <strong class="text-slate-200">Shift+Enter</strong> for a new line).</li>
+                        <li><strong class="text-slate-200">Broadcast to Everyone:</strong> Open <strong class="text-slate-200">All Stations (Broadcast)</strong> to send an announcement to every online workstation simultaneously.</li>
+                        <li><strong class="text-slate-200">Team Groups:</strong> Click <strong class="text-slate-200">Create Group</strong>, name the channel, select members, and chat in an isolated encrypted group room.</li>
+                    </ol>
                 </div>
-                <div class="rounded-xl bg-slate-950/60 border border-slate-800 p-4">
-                    <h3 class="font-bold text-white mb-1">📞 Encrypted Voice/Video Calls &amp; 🖥️ Screen Sharing</h3>
-                    <p class="text-xs text-slate-400 leading-relaxed">
-                        In any 1-to-1 chat header, click <strong>📞</strong> for a voice call, <strong>📹</strong> for a video call, or <strong>🖥️ Share Screen</strong> to either <em>Share My Screen (View Only)</em> or <em>Request Remote Support (View / Control)</em>. Remote keyboard/mouse control is only active if the recipient clicks <strong>Allow Remote Control</strong>.
-                    </p>
+
+                <div class="rounded-xl bg-slate-950/60 border border-slate-800 p-5">
+                    <h3 class="font-bold text-white mb-2">3. Sharing Files &amp; Folders at Gigabit Speed</h3>
+                    <ol class="text-xs text-slate-400 space-y-1.5 list-decimal list-inside leading-relaxed">
+                        <li>Drag and drop any file directly into the chat window, or click the <strong class="text-slate-200">📎 Attach</strong> button to browse.</li>
+                        <li>The recipient sees an encrypted file offer and can click <strong class="text-slate-200">Accept</strong> (or enable Auto-Accept in Settings) to stream it directly over LAN with no file-size limit.</li>
+                    </ol>
                 </div>
-                <div class="rounded-xl bg-slate-950/60 border border-slate-800 p-4">
-                    <h3 class="font-bold text-white mb-1">🚫 Timed Peer Blocking &amp; 📱 Mobile QR Quick-Setup</h3>
-                    <p class="text-xs text-slate-400 leading-relaxed">
-                        Click <strong>🚫 Block</strong> in a 1-to-1 chat to mute incoming messages, files, and calls from that station for <strong>1 Hour</strong>, <strong>2 Hours</strong>, or <strong>1 Day</strong> (or unblock anytime). Use <strong>📱 Mobile QR Quick-Setup</strong> to pair Android devices by scanning your Passphrase and IP.
-                    </p>
+
+                <div class="rounded-xl bg-slate-950/60 border border-slate-800 p-5">
+                    <h3 class="font-bold text-white mb-2">4. Recording &amp; Playing Voice Notes</h3>
+                    <ol class="text-xs text-slate-400 space-y-1.5 list-decimal list-inside leading-relaxed">
+                        <li>Click the <strong class="text-slate-200">🎙️ Microphone</strong> button next to the message box to start recording your voice memo, then click again to stop and send.</li>
+                        <li>To listen to any received or sent voice note, click <strong class="text-slate-200">▶️ Click to Listen</strong> (and <strong class="text-slate-200">⏹️ Stop</strong> anytime).</li>
+                    </ol>
                 </div>
-                <div class="rounded-xl bg-slate-950/60 border border-slate-800 p-4">
-                    <h3 class="font-bold text-white mb-1">🔑 Activating a Paid License (Master Host)</h3>
+
+                <div class="rounded-xl bg-slate-950/60 border border-slate-800 p-5">
+                    <h3 class="font-bold text-white mb-2">5. Sending View-Once (RAM-Only) Messages &amp; Files</h3>
+                    <ol class="text-xs text-slate-400 space-y-1.5 list-decimal list-inside leading-relaxed">
+                        <li>Click the <strong class="text-amber-300">🔥 Flame</strong> button in the chat bar to toggle View-Once mode (or send a View-Once file).</li>
+                        <li>The recipient can view the content once in volatile RAM — as soon as they close the viewer, it is permanently wiped and never saved to disk.</li>
+                    </ol>
+                </div>
+
+                <div class="rounded-xl bg-slate-950/60 border border-slate-800 p-5">
+                    <h3 class="font-bold text-white mb-2">6. Making Encrypted Voice &amp; Video Calls</h3>
+                    <ol class="text-xs text-slate-400 space-y-1.5 list-decimal list-inside leading-relaxed">
+                        <li>Open a 1-to-1 chat and click <strong class="text-emerald-400">📞</strong> (Voice Call) or <strong class="text-sky-400">📹</strong> (Video Call) in the top header bar.</li>
+                        <li>Your colleague receives a ring notification to <strong class="text-slate-200">Accept</strong> or <strong class="text-slate-200">Decline</strong>. Both audio and video are encrypted end-to-end with AES-256-GCM.</li>
+                    </ol>
+                </div>
+
+                <div class="rounded-xl bg-slate-950/60 border border-slate-800 p-5">
+                    <h3 class="font-bold text-white mb-2">7. Screen Sharing &amp; Remote Support</h3>
+                    <ol class="text-xs text-slate-400 space-y-1.5 list-decimal list-inside leading-relaxed">
+                        <li>Click <strong class="text-sky-300">🖥️ Share Screen</strong> in a 1-to-1 chat header and choose:
+                            <ul class="mt-1 ml-5 list-disc space-y-1">
+                                <li><strong class="text-slate-200">📺 Share My Screen (View Only):</strong> Broadcasts your desktop to your colleague.</li>
+                                <li><strong class="text-slate-200">🖱️ Request Remote Support (View / Control):</strong> Requests to view or control their screen.</li>
+                            </ul>
+                        </li>
+                        <li>The recipient chooses <strong class="text-slate-200">Allow View Only</strong>, <strong class="text-slate-200">Allow Remote Control</strong>, or <strong class="text-slate-200">Decline</strong>. Close the viewer window at any time to end the session immediately.</li>
+                    </ol>
+                </div>
+
+                <div class="rounded-xl bg-slate-950/60 border border-slate-800 p-5">
+                    <h3 class="font-bold text-white mb-2">8. Blocking a Peer, QR Mobile Pairing &amp; Chat Tools</h3>
+                    <ul class="text-xs text-slate-400 space-y-1.5 list-disc list-inside leading-relaxed">
+                        <li><strong class="text-rose-300">🚫 Block:</strong> Temporarily mute incoming messages, files, and calls from a station for <strong class="text-slate-200">1 Hour</strong>, <strong class="text-slate-200">2 Hours</strong>, or <strong class="text-slate-200">1 Day</strong> (click again to Unblock early).</li>
+                        <li><strong class="text-slate-200">📱 Mobile QR Quick-Setup:</strong> Open from the main window to display a scannable QR code that configures your Android phone's Passphrase and IP in one scan.</li>
+                        <li><strong class="text-slate-200">Toolbar Utilities:</strong> Use <strong class="text-slate-200">🔍 Find</strong> (<code class="text-sky-300">Ctrl+F</code>) to search messages, <strong class="text-slate-200">📸 Snap Chat</strong> to copy a visual snapshot, <strong class="text-slate-200">📤 Export</strong> to save transcripts, <strong class="text-slate-200">📜 History</strong> to browse past days, and <strong class="text-slate-200">☀️</strong> to switch Light/Dark themes.</li>
+                    </ul>
+                </div>
+
+                <div class="rounded-xl bg-slate-950/60 border border-slate-800 p-5">
+                    <h3 class="font-bold text-white mb-2">9. Activating a Paid License (Master Host)</h3>
                     <p class="text-xs text-slate-400 leading-relaxed">
-                        To expand beyond the 5-user free evaluation, open <strong>Licensing → Activate / Manage License</strong> on your designated <strong>Master Host</strong> workstation and paste your <code class="text-sky-300">AERO-LIC-...</code> key. All sub-stations on the LAN automatically inherit the unlocked seat pool.
+                        To expand beyond the 5-user free evaluation, open <strong class="text-slate-200">Licensing → Activate / Manage License</strong> on your designated <strong class="text-slate-200">Master Host</strong> workstation and paste your <code class="text-sky-300">AERO-LIC-...</code> key. All sub-stations on the LAN automatically inherit the unlocked seat pool.
                     </p>
                 </div>
             </div>

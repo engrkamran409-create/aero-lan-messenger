@@ -95,14 +95,14 @@ document.addEventListener('DOMContentLoaded', () => {
                 tierName = "Corporate Tier ($600/year · Up to 1,000 Users)";
             }
 
+            const subject = encodeURIComponent(`Aero LAN Messenger License Inquiry — ${tierName}`);
             const msg = encodeURIComponent(
                 `Hi, I would like to purchase / inquire about Aero LAN Messenger — ${tierName}.`
             );
             if (typeof gtag === 'function') {
-                gtag('event', 'whatsapp_tier_click', { tier_name: tierName });
+                gtag('event', 'email_tier_click', { tier_name: tierName });
             }
-            const waUrl = `https://wa.me/923712445874?text=${msg}`;
-            window.open(waUrl, '_blank', 'noopener,noreferrer');
+            window.location.href = `mailto:aerolanmessenger@gmail.com?subject=${subject}&body=${msg}`;
         });
     });
 

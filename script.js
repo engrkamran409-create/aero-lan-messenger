@@ -80,7 +80,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // --- 2. Paddle Sandbox MAC-Bound Checkout Flow ---
-    const PADDLE_SANDBOX_CLIENT_TOKEN = "test_704c808801cef26965a5476e2bc";
+    const PADDLE_SANDBOX_CLIENT_TOKEN = "test_856e171176c5f9a8bfa2b0e979e";
     const LICENSE_STATUS_ENDPOINT = "https://aero-paddle-webhook.aerolanmessenger.workers.dev/api/license-status";
     const PADDLE_TIERS = {
         starter: {

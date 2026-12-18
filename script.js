@@ -79,32 +79,175 @@ document.addEventListener('DOMContentLoaded', () => {
         updateCalculator();
     }
 
-    // --- 2. Checkout Links Handler ---
+    // --- 2. Paddle Sandbox MAC-Bound Checkout Flow ---
+    const PADDLE_SANDBOX_CLIENT_TOKEN = "test_704c808801cef26965a5476e2bc";
+    const LICENSE_STATUS_ENDPOINT = "https://aero-paddle-webhook.aerolanmessenger.workers.dev/api/license-status";
+    const PADDLE_TIERS = {
+        starter: {
+            key: "starter",
+            priceId: "pri_01m9jc91j6gzabm1j9hy39jwby",
+            label: "Starter Pack — $49/year (Up to 25 Users)"
+        },
+        business: {
+            key: "business",
+            priceId: "pri_01m9jc926nzrvh3jcndvyhad71",
+            label: "Business Tier — $150/year (Up to 100 Users + Master Control Panel)"
+        },
+        professional: {
+            key: "professional",
+            priceId: "pri_01m9jc93c7nna7fthwkfqcr708",
+            label: "Professional Tier — $400/year (Up to 500 Users)"
+        },
+        corporate: {
+            key: "corporate",
+            priceId: "pri_01m9jc93ywj1t3fzatraess1k0",
+            label: "Corporate Tier — $600/year (Up to 1,000 Users)"
+        },
+        "corporate-lifetime": {
+            key: "corporate_lifetime",
+            priceId: "pri_01m9jm8xwvrg73rmn9p092kpyd",
+            label: "Corporate Lifetime — $1,000 One-Time (Up to 1,000 Users)"
+        }
+    };
+
+    let activeCheckoutTier = PADDLE_TIERS.starter;
+
+    async function pollIssuedLicense(txnId) {
+        const resultBox = document.getElementById("licenseResultBox");
+        const licenseText = document.getElementById("issuedLicenseText");
+        const errBox = document.getElementById("checkoutError");
+        if (!resultBox || !licenseText) return;
+
+        resultBox.classList.remove("hidden");
+        licenseText.value = "Verifying payment & generating MAC-bound Ed25519 license key...";
+        if (errBox) errBox.classList.add("hidden");
+
+        for (let i = 0; i < 15; i++) {
+            await new Promise((r) => setTimeout(r, 2000));
+            try {
+                const resp = await fetch(`${LICENSE_STATUS_ENDPOINT}?txn_id=${encodeURIComponent(txnId)}`);
+                if (resp.ok) {
+                    const data = await resp.json();
+                    if (data.ready && data.license_key) {
+                        licenseText.value = data.license_key;
+                        return;
+                    }
+                }
+            } catch (_e) {
+                // Retry on transient error
+            }
+        }
+        licenseText.value = `Payment completed (Transaction: ${txnId}). Your license key is being finalized—please refresh or contact support with this transaction ID.`;
+    }
+
+    if (typeof Paddle !== "undefined") {
+        try {
+            Paddle.Environment.set("sandbox");
+            Paddle.Initialize({
+                token: PADDLE_SANDBOX_CLIENT_TOKEN,
+                eventCallback: function (event) {
+                    if (event && event.name === "checkout.completed") {
+                        const txnId = event.data && event.data.transaction_id;
+                        if (txnId) {
+                            const dlg = document.getElementById("macCheckoutModal");
+                            if (dlg && !dlg.open && typeof dlg.showModal === "function") {
+                                dlg.showModal();
+                            }
+                            pollIssuedLicense(txnId);
+                        }
+                    }
+                }
+            });
+        } catch (_err) {
+            // Fallback handled on submit
+        }
+    }
+
     document.querySelectorAll('a[href^="#checkout"]').forEach(btn => {
         btn.addEventListener('click', (e) => {
             e.preventDefault();
-            const href = btn.getAttribute('href');
-            let tierName = "Starter Pack ($49/year · Up to 25 Users)";
-            if (href.includes('business')) {
-                tierName = "Business Tier ($150/year · Up to 100 Users + 5-Feature Master Control Panel)";
-            } else if (href.includes('professional')) {
-                tierName = "Professional Tier ($400/year · Up to 500 Users)";
-            } else if (href.includes('corporate-lifetime')) {
-                tierName = "Corporate Tier ($600/year) + Lifetime Access Add-on ($400 One-Time)";
+            const href = btn.getAttribute('href') || "";
+            if (href.includes('corporate-lifetime')) {
+                activeCheckoutTier = PADDLE_TIERS["corporate-lifetime"];
             } else if (href.includes('corporate')) {
-                tierName = "Corporate Tier ($600/year · Up to 1,000 Users)";
+                activeCheckoutTier = PADDLE_TIERS.corporate;
+            } else if (href.includes('professional')) {
+                activeCheckoutTier = PADDLE_TIERS.professional;
+            } else if (href.includes('business')) {
+                activeCheckoutTier = PADDLE_TIERS.business;
+            } else {
+                activeCheckoutTier = PADDLE_TIERS.starter;
             }
 
-            const subject = encodeURIComponent(`Aero LAN Messenger License Inquiry — ${tierName}`);
-            const msg = encodeURIComponent(
-                `Hi, I would like to purchase / inquire about Aero LAN Messenger — ${tierName}.`
-            );
-            if (typeof gtag === 'function') {
-                gtag('event', 'email_tier_click', { tier_name: tierName });
+            const summary = document.getElementById("checkoutTierSummary");
+            const errBox = document.getElementById("checkoutError");
+            const resultBox = document.getElementById("licenseResultBox");
+            if (summary) summary.textContent = activeCheckoutTier.label;
+            if (errBox) errBox.classList.add("hidden");
+            if (resultBox) resultBox.classList.add("hidden");
+
+            const dlg = document.getElementById("macCheckoutModal");
+            if (dlg && typeof dlg.showModal === "function") {
+                dlg.showModal();
             }
-            window.location.href = `mailto:aerolanmessenger@gmail.com?subject=${subject}&body=${msg}`;
         });
     });
+
+    const macForm = document.getElementById("macCheckoutForm");
+    if (macForm) {
+        macForm.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const org = (document.getElementById("checkoutOrgInput")?.value || "").trim();
+            const email = (document.getElementById("checkoutEmailInput")?.value || "").trim();
+            const rawMac = (document.getElementById("checkoutMacInput")?.value || "").trim();
+            const errBox = document.getElementById("checkoutError");
+
+            const macRegex = /^[0-9A-Fa-f]{2}([:-][0-9A-Fa-f]{2}){5}$/;
+            if (!macRegex.test(rawMac)) {
+                if (errBox) {
+                    errBox.textContent = "Please enter a valid 12-character MAC address (e.g., AA:BB:CC:DD:EE:FF).";
+                    errBox.classList.remove("hidden");
+                }
+                return;
+            }
+            if (errBox) errBox.classList.add("hidden");
+
+            const normalizedMac = rawMac.replace(/-/g, ":").toUpperCase();
+            if (typeof Paddle === "undefined") {
+                if (errBox) {
+                    errBox.textContent = "Paddle Checkout could not load. Please disable ad-blockers or refresh.";
+                    errBox.classList.remove("hidden");
+                }
+                return;
+            }
+
+            const dlg = document.getElementById("macCheckoutModal");
+            if (dlg && dlg.open) dlg.close();
+
+            Paddle.Checkout.open({
+                items: [{ priceId: activeCheckoutTier.priceId, quantity: 1 }],
+                customer: { email },
+                customData: {
+                    mac_address: normalizedMac,
+                    organization: org,
+                    email: email,
+                    tier: activeCheckoutTier.key
+                }
+            });
+        });
+    }
+
+    const copyLicBtn = document.getElementById("copyIssuedLicenseBtn");
+    if (copyLicBtn) {
+        copyLicBtn.addEventListener("click", () => {
+            const ta = document.getElementById("issuedLicenseText");
+            if (ta && ta.value) {
+                navigator.clipboard.writeText(ta.value);
+                copyLicBtn.textContent = "✅ Copied!";
+                setTimeout(() => { copyLicBtn.textContent = "📋 Copy License Key"; }, 2000);
+            }
+        });
+    }
 
     // Track Windows installer downloads
     document.querySelectorAll('a[href*="Aero_LAN_Messenger_Setup.exe"]').forEach(link => {

@@ -1055,7 +1055,7 @@
                     <span class="text-[11px] text-slate-400">v1.7.2 • Aero_LAN_Messenger_Setup.exe</span>
                 </div>
                 <div class="bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 font-mono text-[11px] text-sky-300 break-all select-all">
-                    EE6EBAE7EBA42C5E05A6088344FC1BBFBC06256390D378C77DDEEF79EBC6EDBF
+                    5CD3CEFC47A48FE036EC091A8D835C9297117CB75F4058ACB8C6493BD7B6BF98
                 </div>
                 <p class="mt-2.5 text-[11px] text-slate-400 leading-relaxed">
                     <strong class="text-slate-200">IT Admin Verification:</strong> Run <code class="text-sky-300">Get-FileHash Aero_LAN_Messenger_Setup.exe -Algorithm SHA256</code> in PowerShell to confirm the exact hash above.
@@ -1296,7 +1296,53 @@
         </div>
     </dialog>
 
-    <!-- Interactive ROI Calculator Script -->
+    <!-- Modal: MAC-Bound License Checkout (Paddle Sandbox) -->
+    <dialog id="macCheckoutModal" aria-labelledby="mac-checkout-title" closedby="any" class="max-w-lg w-[92vw] rounded-3xl bg-[#0c142b] border border-slate-700 text-slate-100 p-0 overflow-hidden shadow-2xl">
+        <div class="p-6 flex items-center justify-between border-b border-slate-800 bg-slate-900/70">
+            <div>
+                <span class="text-[10px] font-bold tracking-widest text-sky-400 uppercase">Offline Hardware-Bound License</span>
+                <h3 id="mac-checkout-title" class="text-lg font-extrabold text-white">Activate Organization License</h3>
+            </div>
+            <button type="button" data-close-modal="macCheckoutModal" aria-label="Close dialog" class="w-8 h-8 rounded-lg bg-slate-800 text-slate-400 hover:text-white hover:bg-slate-700 flex items-center justify-center text-sm font-bold transition-colors">
+                ✕
+            </button>
+        </div>
+        <form id="macCheckoutForm" class="p-6 space-y-4 text-xs">
+            <div id="checkoutTierSummary" class="rounded-xl bg-sky-950/40 border border-sky-500/30 p-3 text-sky-200 font-semibold"></div>
+
+            <div>
+                <label for="checkoutOrgInput" class="block text-slate-300 font-bold mb-1">Organization / Company Name</label>
+                <input id="checkoutOrgInput" type="text" required placeholder="e.g. Acme Engineering Pvt Ltd" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:border-sky-500" />
+            </div>
+
+            <div>
+                <label for="checkoutEmailInput" class="block text-slate-300 font-bold mb-1">Delivery Email Address</label>
+                <input id="checkoutEmailInput" type="email" required placeholder="admin@yourcompany.com" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:border-sky-500" />
+            </div>
+
+            <div>
+                <label for="checkoutMacInput" class="block text-slate-300 font-bold mb-1">Master PC MAC Address <span class="text-rose-400">*</span></label>
+                <input id="checkoutMacInput" type="text" required placeholder="AA:BB:CC:DD:EE:FF" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2.5 font-mono text-white placeholder-slate-500 focus:outline-none focus:border-sky-500 uppercase" />
+                <p class="mt-1.5 text-[11px] text-slate-400">Run <code class="text-sky-300">getmac</code> in Windows Command Prompt on your Master PC. Your license is cryptographically bound to its salted SHA-256 hash.</p>
+            </div>
+
+            <div id="checkoutError" class="hidden rounded-lg bg-rose-950/60 border border-rose-500/40 px-3 py-2 text-rose-300 font-semibold"></div>
+
+            <div id="licenseResultBox" class="hidden rounded-xl bg-emerald-950/50 border border-emerald-500/40 p-4 space-y-2">
+                <div class="text-emerald-300 font-bold">✅ Payment Confirmed — Your Offline License Key:</div>
+                <textarea id="issuedLicenseText" readonly rows="4" class="w-full rounded-lg bg-slate-950 border border-slate-800 p-2 font-mono text-[11px] text-sky-300 select-all"></textarea>
+                <button type="button" id="copyIssuedLicenseBtn" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[11px]">📋 Copy License Key</button>
+            </div>
+
+            <div class="pt-2 flex items-center justify-end gap-2">
+                <button type="button" data-close-modal="macCheckoutModal" class="px-4 py-2.5 rounded-xl bg-slate-800 text-slate-300 font-bold hover:bg-slate-700">Cancel</button>
+                <button type="submit" id="proceedPaddleBtn" class="px-5 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-white font-bold">Continue to Secure Checkout →</button>
+            </div>
+        </form>
+    </dialog>
+
+    <!-- Paddle.js v2 & Interactive Script -->
+    <script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
     <script src="script.js"></script>
 </body>
 </html>

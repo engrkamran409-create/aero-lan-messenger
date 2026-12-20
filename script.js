@@ -79,33 +79,33 @@ document.addEventListener('DOMContentLoaded', () => {
         updateCalculator();
     }
 
-    // --- 2. Paddle Sandbox MAC-Bound Checkout Flow ---
-    const PADDLE_SANDBOX_CLIENT_TOKEN = "test_856e171176c5f9a8bfa2b0e979e";
+    // --- 2. Paddle Live MAC-Bound Checkout Flow ---
+    const PADDLE_LIVE_CLIENT_TOKEN = "live_c1be4a6f1dc15275b82d20102f4";
     const LICENSE_STATUS_ENDPOINT = "https://aero-paddle-webhook.aerolanmessenger.workers.dev/api/license-status";
     const PADDLE_TIERS = {
         starter: {
             key: "starter",
-            priceId: "pri_01m9jc91j6gzabm1j9hy39jwby",
+            priceId: "pri_01ma8z3vfqqgwh960q9djrjdjt",
             label: "Starter Pack — $49/year (Up to 25 Users)"
         },
         business: {
             key: "business",
-            priceId: "pri_01m9jc926nzrvh3jcndvyhad71",
+            priceId: "pri_01ma8z3w0zk221c4wjcs5qgjm4",
             label: "Business Tier — $150/year (Up to 100 Users + Master Control Panel)"
         },
         professional: {
             key: "professional",
-            priceId: "pri_01m9jc93c7nna7fthwkfqcr708",
+            priceId: "pri_01ma8z3whsgvsme5r080g1vv6d",
             label: "Professional Tier — $400/year (Up to 500 Users)"
         },
         corporate: {
             key: "corporate",
-            priceId: "pri_01m9jc93ywj1t3fzatraess1k0",
+            priceId: "pri_01ma8z3x245293m71xw1cez36h",
             label: "Corporate Tier — $600/year (Up to 1,000 Users)"
         },
         "corporate-lifetime": {
             key: "corporate_lifetime",
-            priceId: "pri_01m9jm8xwvrg73rmn9p092kpyd",
+            priceId: "pri_01ma8z3xj6tyysn4xde1bhqqfr",
             label: "Corporate Lifetime — $1,000 One-Time (Up to 1,000 Users)"
         }
     };
@@ -142,9 +142,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (typeof Paddle !== "undefined") {
         try {
-            Paddle.Environment.set("sandbox");
             Paddle.Initialize({
-                token: PADDLE_SANDBOX_CLIENT_TOKEN,
+                token: PADDLE_LIVE_CLIENT_TOKEN,
                 eventCallback: function (event) {
                     if (event && event.name === "checkout.completed") {
                         const txnId = event.data && event.data.transaction_id;

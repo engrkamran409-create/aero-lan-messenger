@@ -720,11 +720,11 @@ document.addEventListener('DOMContentLoaded', () => {
     // Initialize Default Active Tab
     renderActiveTab();
 
-    // Contact / Feedback Form Handler
+    // Contact / Feedback Form Handler (Direct Worker + Email + KV Document Log)
     const contactForm = document.getElementById('contactForm');
     const contactFormStatus = document.getElementById('contactFormStatus');
     if (contactForm) {
-        contactForm.addEventListener('submit', (e) => {
+        contactForm.addEventListener('submit', async (e) => {
             e.preventDefault();
             const name = (document.getElementById('contactName')?.value || '').trim();
             const email = (document.getElementById('contactEmail')?.value || '').trim();
@@ -735,13 +735,42 @@ document.addEventListener('DOMContentLoaded', () => {
                 gtag('event', 'contact_form_submit', { sender_domain: email.split('@')[1] || 'unknown' });
             }
 
-            const subject = encodeURIComponent(`Aero LAN Messenger Query from ${name}`);
-            const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nQuery:\n${query}`);
-            window.location.href = `mailto:aerolanmessenger@gmail.com?subject=${subject}&body=${body}`;
-
+            const submitBtn = contactForm.querySelector('button[type="submit"]');
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'Sending...';
+            }
             if (contactFormStatus) {
-                contactFormStatus.classList.remove('hidden');
-                contactFormStatus.textContent = `Opening your email client to send your query to aerolanmessenger@gmail.com. If it didn't open, email us directly at aerolanmessenger@gmail.com.`;
+                contactFormStatus.classList.remove('hidden', 'bg-rose-950/50', 'border-rose-500/40', 'text-rose-300');
+                contactFormStatus.classList.add('bg-emerald-950/50', 'border-emerald-500/40', 'text-emerald-300');
+                contactFormStatus.textContent = 'Submitting your message...';
+            }
+
+            try {
+                const resp = await fetch('https://aero-paddle-webhook.aerolanmessenger.workers.dev/api/feedback', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, email, query })
+                });
+                const res = await resp.json().catch(() => ({}));
+                if (!resp.ok || !res.ok) {
+                    throw new Error(res.error || 'Submission failed');
+                }
+                contactForm.reset();
+                if (contactFormStatus) {
+                    contactFormStatus.textContent = 'Thank you! Your message has been submitted directly to our team.';
+                }
+            } catch (_err) {
+                if (contactFormStatus) {
+                    contactFormStatus.classList.remove('bg-emerald-950/50', 'border-emerald-500/40', 'text-emerald-300');
+                    contactFormStatus.classList.add('bg-rose-950/50', 'border-rose-500/40', 'text-rose-300');
+                    contactFormStatus.textContent = 'Could not submit right now. Please try again or email aerolanmessenger@gmail.com.';
+                }
+            } finally {
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'Submit';
+                }
             }
         });
     }

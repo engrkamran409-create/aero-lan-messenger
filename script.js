@@ -728,6 +728,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const name = (document.getElementById('contactName')?.value || '').trim();
             const email = (document.getElementById('contactEmail')?.value || '').trim();
             const query = (document.getElementById('contactQuery')?.value || '').trim();
+            const website = (document.getElementById('contactWebsite')?.value || '').trim();
             if (!name || !email || !query) return;
 
             if (typeof gtag === 'function') {
@@ -749,7 +750,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 const resp = await fetch('https://aero-paddle-webhook.aerolanmessenger.workers.dev/api/feedback', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ name, email, query })
+                    body: JSON.stringify({ name, email, query, website })
                 });
                 const res = await resp.json().catch(() => ({}));
                 if (!resp.ok || !res.ok) {

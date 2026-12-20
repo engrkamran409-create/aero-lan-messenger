@@ -1207,6 +1207,10 @@
                     <textarea id="contactQuery" name="query" rows="4" required placeholder="Write your question or feedback..."
                         class="w-full rounded-xl bg-slate-950 border border-slate-700/80 px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-sky-500 transition-colors resize-y"></textarea>
                 </div>
+                <div style="position:absolute;left:-9999px;opacity:0;height:0;overflow:hidden;" aria-hidden="true">
+                    <label for="contactWebsite">Website</label>
+                    <input id="contactWebsite" name="website" type="text" tabindex="-1" autocomplete="off" />
+                </div>
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
                     <button type="submit" class="px-7 py-3 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white font-bold text-sm shadow-lg shadow-sky-500/20 transition-all">
                         Submit
@@ -1286,7 +1290,7 @@
             <p><strong>1. Zero Data Collection:</strong> Aero LAN Messenger desktop software collects zero user communications, zero messages, zero audio clips, zero files, and zero metadata. Zero bytes are transmitted to any cloud server.</p>
             <p><strong>2. Local AES-256-GCM Encryption:</strong> All communications between workstations are authenticated and encrypted using AES-256-GCM. Logs and settings remain strictly in local RAM and local disk in Windows AppData.</p>
             <p><strong>3. View-Once RAM Files:</strong> Ephemeral files transmitted in View-Once mode reside only in volatile RAM and leave zero persistent trace on disk.</p>
-            <p><strong>4. E-Commerce &amp; Data Minimization:</strong> Payment processing is handled by third-party PCI-DSS compliant processors. Software operates strictly offline on your local network with zero cloud data collection.</p>
+            <p><strong>4. Website Purchases &amp; Feedback Form:</strong> The desktop and mobile apps themselves transmit zero messages or files to the cloud. However, when you purchase a license or submit the contact form on <code>aerolanmessenger.com</code>, your order/contact details (name, email, organization, optional hardware MAC hash, or inquiry text) are processed by Paddle (Merchant of Record), Cloudflare Workers, and Resend to deliver your license key or reply to your message. Feedback submissions are retained for 90 days and then automatically deleted.</p>
         </div>
         <div class="p-4 sm:p-6 border-t border-slate-800 bg-slate-900/40 flex items-center justify-between">
             <a href="privacy-policy.html" target="_blank" class="text-xs text-indigo-400 hover:underline">Open in Dedicated Full Page ↗</a>

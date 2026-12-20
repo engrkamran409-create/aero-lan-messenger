@@ -100,9 +100,11 @@
                     When you browse our marketing website (<code>aerolanmessenger.com</code>) or purchase a commercial license:
                 </p>
                 <ul class="list-disc pl-5 mt-2 space-y-1.5 text-slate-300">
-                    <li><strong>No Tracking Cookies:</strong> Our website does not use tracking pixels, advertising cookies, or behavioral profiling trackers.</li>
-                    <li><strong>Secure Payments:</strong> Financial transactions are processed exclusively through certified PCI-DSS Level 1 compliant payment gateways (Stripe, Gumroad, or Lemon Squeezy). We never receive, process, or store your credit card numbers, CVVs, or bank account details.</li>
-                    <li><strong>Purchase Records:</strong> When you purchase a license, we receive your name, email address, and order identifier solely to generate and email your cryptographic license key, and to honor your 2 years of free updates and warranty coverage. We never sell, rent, or share this information.</li>
+                    <li><strong>App vs. Website Distinction:</strong> While the Aero LAN Messenger desktop and mobile apps operate strictly on your local LAN with zero cloud message/file collection, using the website (<code>aerolanmessenger.com</code>) to purchase a license or submit a support query sends the details you enter to our payment, hosting, and email providers.</li>
+                    <li><strong>No Advertising Cookies:</strong> Our website does not use advertising cookies or cross-site behavioral tracking.</li>
+                    <li><strong>Secure Payments (Paddle):</strong> License purchases are processed by <strong>Paddle</strong> (our Merchant of Record). We never receive or store your credit card numbers, CVVs, or bank details.</li>
+                    <li><strong>License Fulfillment Records:</strong> When you purchase a license, our Cloudflare Worker and Resend email service process your organization name, email address, hashed Master PC hardware ID, transaction ID, and generated license key solely to deliver your key and invoice and provide license support.</li>
+                    <li><strong>Website Contact / Feedback Form:</strong> When you submit the website contact form, your name, email, and message are emailed to our support team via Resend and stored in Cloudflare KV for <strong>90 days</strong> (automatically deleted afterward) solely to respond to your inquiry.</li>
                 </ul>
             </section>
 

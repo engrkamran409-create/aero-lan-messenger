@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-844JMYFR6Z"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-844JMYFR6Z');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desktop Setup &amp; User Guide — Aero LAN Messenger v1.7.2</title>
+    <meta name="description" content="Complete step-by-step guide to downloading, verifying, installing, configuring, and running Aero LAN Messenger v1.7.2 on Windows 10 and Windows 11.">
+    <meta name="theme-color" content="#020617">
+    <link rel="canonical" href="https://aerolanmessenger.com/guide.html">
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-[#070b18] text-slate-200 antialiased selection:bg-sky-500/30 selection:text-sky-200">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-50 backdrop-blur-xl bg-[#070b18]/85 border-b border-slate-800/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-3 group">
+                <img src="aero_logo.png" alt="Aero LAN Messenger" class="w-9 h-9 rounded-xl shadow-md shadow-sky-500/20">
+                <div>
+                    <span class="text-white font-extrabold tracking-tight text-base block leading-none">Aero LAN Messenger</span>
+                    <span class="text-[10px] uppercase tracking-wider text-slate-400 font-medium">Desktop Setup Guide</span>
+                </div>
+            </a>
+            <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300">
+                <a href="#download-verify" class="hover:text-sky-400 transition-colors">1. Download</a>
+                <a href="#install" class="hover:text-sky-400 transition-colors">2. Install</a>
+                <a href="#first-launch" class="hover:text-sky-400 transition-colors">3. First Setup</a>
+                <a href="#features-usage" class="hover:text-sky-400 transition-colors">4. How to Use</a>
+                <a href="#troubleshooting" class="hover:text-sky-400 transition-colors">5. Troubleshooting</a>
+            </nav>
+            <div class="flex items-center gap-3">
+                <a href="index.html#download" class="px-4 py-2 text-xs font-bold text-white bg-gradient-to-r from-sky-500 to-blue-600 rounded-lg hover:from-sky-400 hover:to-blue-500 transition-all">
+                    Download v1.7.2
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="py-14 border-b border-slate-800/80 bg-gradient-to-b from-slate-900/60 to-[#070b18]">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-950/70 border border-sky-500/40 text-xs font-medium text-sky-300 mb-5">
+                <span>📖 Official Documentation • Windows 10 &amp; Windows 11 (v1.7.2)</span>
+            </div>
+            <h1 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
+                Desktop Installation &amp; User Guide
+            </h1>
+            <p class="mt-4 text-slate-400 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
+                Everything you need to install, verify, connect, and run <strong class="text-white">Aero LAN Messenger v1.7.2</strong> across your office workstations — with zero internet or cloud servers required.
+            </p>
+        </div>
+    </section>
+
+    <!-- Main Guide Content -->
+    <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-12">
+
+        <!-- Prerequisites -->
+        <section class="rounded-2xl bg-slate-900/60 border border-slate-800 p-6 sm:p-8">
+            <h2 class="text-xl font-bold text-white mb-4 flex items-center gap-2">
+                <span>🖥️</span> Requirements &amp; Network Ports
+            </h2>
+            <div class="grid sm:grid-cols-2 gap-4 text-sm text-slate-300">
+                <div class="rounded-xl bg-slate-950/70 border border-slate-800 p-4">
+                    <div class="font-bold text-sky-400 mb-1">System Requirements</div>
+                    <ul class="space-y-1.5 text-xs text-slate-300 list-disc list-inside">
+                        <li>Windows 10 or Windows 11 (64-bit)</li>
+                        <li>Connected to the same LAN, Wi-Fi, or routed office VLAN</li>
+                        <li>No Python, database, or external server installation needed</li>
+                        <li>Free Evaluation supports up to <strong>5 concurrent stations</strong></li>
+                    </ul>
+                </div>
+                <div class="rounded-xl bg-slate-950/70 border border-slate-800 p-4">
+                    <div class="font-bold text-emerald-400 mb-1">LAN Ports Used</div>
+                    <ul class="space-y-1.5 text-xs text-slate-300 list-disc list-inside">
+                        <li><code class="text-sky-300">UDP 37020</code> — LAN station discovery beacons</li>
+                        <li><code class="text-sky-300">TCP 37021</code> — AES-256-GCM chat, files, calls &amp; screen share</li>
+                        <li><code class="text-sky-300">TCP 37022</code> — Local LAN update server (optional)</li>
+                        <li>The Windows installer configures firewall rules automatically</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Step 1 -->
+        <section id="download-verify" class="rounded-2xl bg-slate-900/60 border border-slate-800 p-6 sm:p-8">
+            <div class="text-xs font-bold uppercase tracking-wider text-sky-400 mb-1">Step 1</div>
+            <h2 class="text-2xl font-extrabold text-white mb-4">Download &amp; Verify the Installer (SHA-256)</h2>
+            <ol class="space-y-3 text-sm text-slate-300 list-decimal list-inside leading-relaxed">
+                <li>Download <a href="https://github.com/engrkamran409-create/aero-lan-messenger/releases/download/v1.7.3/Aero_LAN_Messenger_Setup.exe" class="text-sky-400 underline font-semibold hover:text-sky-300">Aero_LAN_Messenger_Setup.exe (v1.7.3)</a> (or <a href="https://github.com/engrkamran409-create/aero-lan-messenger/releases/download/v1.7.3/Aero_LAN_Messenger_Android_v1.7.3.apk" class="text-emerald-400 underline font-semibold hover:text-emerald-300">Android APK v1.7.3</a>) from the homepage.</li>
+                <li><em>(Recommended for IT Admins)</em> Open <strong>PowerShell</strong> in your Downloads folder and verify the SHA-256 checksum:</li>
+            </ol>
+            <div class="mt-3 bg-slate-950 border border-slate-800 rounded-xl p-4 font-mono text-xs text-sky-300 overflow-x-auto">
+                <div>Get-FileHash .\Aero_LAN_Messenger_Setup.exe -Algorithm SHA256</div>
+                <div class="mt-2 text-emerald-400 break-all">Expected: 284CC0D68CF5EEA5536BC0011A68E26219EFD55FAC6220AE400E3A8FE32F33E4</div>
+            </div>
+        </section>
+
+        <!-- Step 2 -->
+        <section id="install" class="rounded-2xl bg-slate-900/60 border border-slate-800 p-6 sm:p-8">
+            <div class="text-xs font-bold uppercase tracking-wider text-sky-400 mb-1">Step 2</div>
+            <h2 class="text-2xl font-extrabold text-white mb-4">Install on Each Windows Workstation</h2>
+            <ol class="space-y-3 text-sm text-slate-300 list-decimal list-inside leading-relaxed">
+                <li>Double-click <code class="text-sky-300">Aero_LAN_Messenger_Setup.exe</code>.</li>
+                <li>If Windows Defender SmartScreen displays <strong>"Windows protected your PC"</strong> (because the installer is newly released), click <strong>More info</strong> → <strong>Run anyway</strong> after confirming the SHA-256 hash above.</li>
+                <li>Click <strong>Install</strong> in the setup wizard. The installer will:
+                    <ul class="mt-2 ml-6 space-y-1 text-xs text-slate-400 list-disc">
+                        <li>Install the app to <code class="text-slate-300">%LOCALAPPDATA%\Programs\Aero LAN Messenger\</code></li>
+                        <li>Create Desktop and Start Menu shortcuts</li>
+                        <li>Register Windows Firewall rules for UDP <code class="text-slate-300">37020</code> and TCP <code class="text-slate-300">37021</code></li>
+                    </ul>
+                </li>
+                <li><strong>Silent / Bulk IT Deployment:</strong> IT administrators can deploy silently across workstations via PowerShell or Command Prompt:
+                    <div class="mt-2 bg-slate-950 border border-slate-800 rounded-lg px-3.5 py-2.5 font-mono text-xs text-sky-300">
+                        Aero_LAN_Messenger_Setup.exe /VERYSILENT
+                    </div>
+                </li>
+            </ol>
+        </section>
+
+        <!-- Step 3 -->
+        <section id="first-launch" class="rounded-2xl bg-slate-900/60 border border-slate-800 p-6 sm:p-8">
+            <div class="text-xs font-bold uppercase tracking-wider text-sky-400 mb-1">Step 3</div>
+            <h2 class="text-2xl font-extrabold text-white mb-4">First Launch &amp; Passphrase Configuration</h2>
+            <p class="text-sm text-slate-300 leading-relaxed mb-4">
+                Launch <strong>Aero LAN Messenger</strong> from your Desktop or Start Menu shortcut. On first launch, configure your station identity in <strong>Settings</strong>:
+            </p>
+            <div class="grid sm:grid-cols-3 gap-4 text-xs">
+                <div class="rounded-xl bg-slate-950/70 border border-slate-800 p-4">
+                    <div class="font-bold text-white mb-1">1. Display Name</div>
+                    <p class="text-slate-400">Your name shown to colleagues on the LAN roster (e.g., <em>Kamran</em> or <em>Accounts Desk</em>).</p>
+                </div>
+                <div class="rounded-xl bg-slate-950/70 border border-slate-800 p-4">
+                    <div class="font-bold text-white mb-1">2. Station / Desk Label</div>
+                    <p class="text-slate-400">Optional department or PC label (e.g., <em>Room 104</em> or <em>IT Support</em>).</p>
+                </div>
+                <div class="rounded-xl bg-emerald-950/30 border border-emerald-500/40 p-4">
+                    <div class="font-bold text-emerald-300 mb-1">3. Network Passphrase ⚠️</div>
+                    <p class="text-slate-300">All PCs (and Android phones) that should see and message each other <strong>must use the exact same Passphrase</strong>. This derives your AES-256-GCM key.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Step 4: Complete How-to-Use Guide -->
+        <section id="features-usage" class="rounded-2xl bg-slate-900/60 border border-slate-800 p-6 sm:p-8">
+            <div class="text-xs font-bold uppercase tracking-wider text-sky-400 mb-1">Step 4 • User Manual</div>
+            <h2 class="text-2xl font-extrabold text-white mb-2">How to Use Aero LAN Messenger (Desktop)</h2>
+            <p class="text-sm text-slate-400 mb-6">Step-by-step instructions for every feature inside the Windows desktop app.</p>
+
+            <div class="space-y-4 text-sm text-slate-300">
+                <div class="rounded-xl bg-slate-950/60 border border-slate-800 p-5">
+                    <h3 class="font-bold text-white mb-2">1. Finding Colleagues &amp; Adding Stations Manually</h3>
+                    <ol class="text-xs text-slate-400 space-y-1.5 list-decimal list-inside leading-relaxed">
+                        <li>Open Aero LAN Messenger — colleagues on the same subnet and Passphrase appear automatically in the left <strong class="text-slate-200">Stations</strong> list with a green status dot.</li>
+                        <li>If a colleague is on a different VLAN/subnet or VPN, click <strong class="text-slate-200">Add Station by IP</strong>, enter their local IP (e.g., <code class="text-sky-300">192.168.1.45</code>), and click <strong class="text-slate-200">Connect</strong>.</li>
+                    </ol>
+                </div>
+
+                <div class="rounded-xl bg-slate-950/60 border border-slate-800 p-5">
+                    <h3 class="font-bold text-white mb-2">2. Sending 1-to-1 Messages, Broadcasts &amp; Group Chats</h3>
+                    <ol class="text-xs text-slate-400 space-y-1.5 list-decimal list-inside leading-relaxed">
+                        <li><strong class="text-slate-200">1-to-1 Chat:</strong> Double-click any colleague in the roster, type your message, and press <strong class="text-slate-200">Enter</strong> (use <strong class="text-slate-200">Shift+Enter</strong> for a new line).</li>
+                        <li><strong class="text-slate-200">Broadcast to Everyone:</strong> Open <strong class="text-slate-200">All Stations (Broadcast)</strong> to send an announcement to every online workstation simultaneously.</li>
+                        <li><strong class="text-slate-200">Team Groups:</strong> Click <strong class="text-slate-200">Create Group</strong>, name the channel, select members, and chat in an isolated encrypted group room.</li>
+                    </ol>
+                </div>
+
+                <div class="rounded-xl bg-slate-950/60 border border-slate-800 p-5">
+                    <h3 class="font-bold text-white mb-2">3. Sharing Files &amp; Folders at Gigabit Speed</h3>
+                    <ol class="text-xs text-slate-400 space-y-1.5 list-decimal list-inside leading-relaxed">
+                        <li>Drag and drop any file directly into the chat window, or click the <strong class="text-slate-200">📎 Attach</strong> button to browse.</li>
+                        <li>The recipient sees an encrypted file offer and can click <strong class="text-slate-200">Accept</strong> (or enable Auto-Accept in Settings) to stream it directly over LAN with no file-size limit.</li>
+                    </ol>
+                </div>
+
+                <div class="rounded-xl bg-slate-950/60 border border-slate-800 p-5">
+                    <h3 class="font-bold text-white mb-2">4. Recording &amp; Playing Voice Notes</h3>
+                    <ol class="text-xs text-slate-400 space-y-1.5 list-decimal list-inside leading-relaxed">
+                        <li>Click the <strong class="text-slate-200">🎙️ Microphone</strong> button next to the message box to start recording your voice memo, then click again to stop and send.</li>
+                        <li>To listen to any received or sent voice note, click <strong class="text-slate-200">▶️ Click to Listen</strong> (and <strong class="text-slate-200">⏹️ Stop</strong> anytime).</li>
+                    </ol>
+                </div>
+
+                <div class="rounded-xl bg-slate-950/60 border border-slate-800 p-5">
+                    <h3 class="font-bold text-white mb-2">5. Sending View-Once (RAM-Only) Messages &amp; Files</h3>
+                    <ol class="text-xs text-slate-400 space-y-1.5 list-decimal list-inside leading-relaxed">
+                        <li>Click the <strong class="text-amber-300">🔥 Flame</strong> button in the chat bar to toggle View-Once mode (or send a View-Once file).</li>
+                        <li>The recipient can view the content once in volatile RAM — as soon as they close the viewer, it is permanently wiped and never saved to disk.</li>
+                    </ol>
+                </div>
+
+                <div class="rounded-xl bg-slate-950/60 border border-slate-800 p-5">
+                    <h3 class="font-bold text-white mb-2">6. Making Encrypted Voice &amp; Video Calls</h3>
+                    <ol class="text-xs text-slate-400 space-y-1.5 list-decimal list-inside leading-relaxed">
+                        <li>Open a 1-to-1 chat and click <strong class="text-emerald-400">📞</strong> (Voice Call) or <strong class="text-sky-400">📹</strong> (Video Call) in the top header bar.</li>
+                        <li>Your colleague receives a ring notification to <strong class="text-slate-200">Accept</strong> or <strong class="text-slate-200">Decline</strong>. Both audio and video are encrypted end-to-end with AES-256-GCM.</li>
+                    </ol>
+                </div>
+
+                <div class="rounded-xl bg-slate-950/60 border border-slate-800 p-5">
+                    <h3 class="font-bold text-white mb-2">7. Screen Sharing &amp; Remote Support</h3>
+                    <ol class="text-xs text-slate-400 space-y-1.5 list-decimal list-inside leading-relaxed">
+                        <li>Click <strong class="text-sky-300">🖥️ Share Screen</strong> in a 1-to-1 chat header and choose:
+                            <ul class="mt-1 ml-5 list-disc space-y-1">
+                                <li><strong class="text-slate-200">📺 Share My Screen (View Only):</strong> Broadcasts your desktop to your colleague.</li>
+                                <li><strong class="text-slate-200">🖱️ Request Remote Support (View / Control):</strong> Requests to view or control their screen.</li>
+                            </ul>
+                        </li>
+                        <li>The recipient chooses <strong class="text-slate-200">Allow View Only</strong>, <strong class="text-slate-200">Allow Remote Control</strong>, or <strong class="text-slate-200">Decline</strong>. Close the viewer window at any time to end the session immediately.</li>
+                    </ol>
+                </div>
+
+                <div class="rounded-xl bg-slate-950/60 border border-slate-800 p-5">
+                    <h3 class="font-bold text-white mb-2">8. Blocking a Peer, QR Mobile Pairing &amp; Chat Tools</h3>
+                    <ul class="text-xs text-slate-400 space-y-1.5 list-disc list-inside leading-relaxed">
+                        <li><strong class="text-rose-300">🚫 Block:</strong> Temporarily mute incoming messages, files, and calls from a station for <strong class="text-slate-200">1 Hour</strong>, <strong class="text-slate-200">2 Hours</strong>, or <strong class="text-slate-200">1 Day</strong> (click again to Unblock early).</li>
+                        <li><strong class="text-slate-200">📱 Mobile QR Quick-Setup:</strong> Open from the main window to display a scannable QR code that configures your Android phone's Passphrase and IP in one scan.</li>
+                        <li><strong class="text-slate-200">Toolbar Utilities:</strong> Use <strong class="text-slate-200">🔍 Find</strong> (<code class="text-sky-300">Ctrl+F</code>) to search messages, <strong class="text-slate-200">📸 Snap Chat</strong> to copy a visual snapshot, <strong class="text-slate-200">📤 Export</strong> to save transcripts, <strong class="text-slate-200">📜 History</strong> to browse past days, and <strong class="text-slate-200">☀️</strong> to switch Light/Dark themes.</li>
+                    </ul>
+                </div>
+
+                <div class="rounded-xl bg-slate-950/60 border border-slate-800 p-5">
+                    <h3 class="font-bold text-white mb-2">9. Activating a Paid License (Master Host)</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        To expand beyond the 5-user free evaluation, open <strong class="text-slate-200">Licensing → Activate / Manage License</strong> on your designated <strong class="text-slate-200">Master Host</strong> workstation and paste your <code class="text-sky-300">AERO-LIC-...</code> key. All sub-stations on the LAN automatically inherit the unlocked seat pool.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Step 5 -->
+        <section id="troubleshooting" class="rounded-2xl bg-slate-900/60 border border-slate-800 p-6 sm:p-8">
+            <div class="text-xs font-bold uppercase tracking-wider text-amber-400 mb-1">Step 5</div>
+            <h2 class="text-2xl font-extrabold text-white mb-4">Troubleshooting Common LAN Issues</h2>
+            <div class="space-y-3 text-xs text-slate-300">
+                <div class="rounded-xl bg-slate-950/70 border border-slate-800 p-4">
+                    <div class="font-bold text-white mb-1">❓ Colleagues don't appear in the roster</div>
+                    <p class="text-slate-400">1) Confirm both PCs have the <strong>exact same Network Passphrase</strong>. 2) Ensure Windows Network Profile is set to <strong>Private</strong> (not Public). 3) Run the built-in <strong>Repair Firewall</strong> option in Aero or allow UDP <code class="text-sky-300">37020</code> &amp; TCP <code class="text-sky-300">37021</code> in Windows Defender Firewall. 4) Try <strong>Add Station by IP</strong>.</p>
+                </div>
+                <div class="rounded-xl bg-slate-950/70 border border-slate-800 p-4">
+                    <div class="font-bold text-white mb-1">❓ Voice note or call has no audio</div>
+                    <p class="text-slate-400">Check Windows <strong>Settings → System → Sound</strong> to verify your microphone and speakers/headphones are set as default and not muted.</p>
+                </div>
+                <div class="rounded-xl bg-slate-950/70 border border-slate-800 p-4">
+                    <div class="font-bold text-white mb-1">❓ Need direct help?</div>
+                    <p class="text-slate-400">Email us directly at <a href="mailto:aerolanmessenger@gmail.com" class="text-sky-400 underline">aerolanmessenger@gmail.com</a>.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-800 py-8 text-center text-xs text-slate-500">
+        <div class="max-w-4xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <span>© 2026 Aero LAN Messenger • Zero-Cloud Encrypted LAN Communication</span>
+            <div class="flex items-center gap-4">
+                <a href="index.html" class="hover:text-sky-400">Home</a>
+                <a href="eula.html" class="hover:text-sky-400">EULA</a>
+                <a href="privacy-policy.html" class="hover:text-sky-400">Privacy Policy</a>
+                <a href="refund-policy.html" class="hover:text-sky-400">Refund Policy</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

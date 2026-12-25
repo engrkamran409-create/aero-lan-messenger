@@ -1254,6 +1254,74 @@
     </section>
 
     <!-- Contact / Feedback Form Section -->
+    <!-- Review Bonus Section (+20% Free Seats) -->
+    <section id="review-bonus" class="py-16 bg-[#070b18] border-t border-slate-800">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-8">
+                <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-[11px] font-bold uppercase tracking-wider text-emerald-400 mb-3">Special Offer</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Share an Honest Review — Get +20% Free Bonus Seats</h2>
+                <p class="mt-2 text-sm text-slate-400">
+                    Already on a paid plan? Leave an honest review on the Microsoft Store, Google Play, or right here—regardless of rating—and we'll upgrade your seat limit by 20% free after quick verification.
+                </p>
+                <p class="mt-1 text-xs text-slate-500">Starter: 25 → 30 &bull; Business: 100 → 120 &bull; Pro: 500 → 600 &bull; Corporate: 1,000 → 1,200 seats</p>
+            </div>
+            <form id="reviewBonusForm" class="rounded-2xl bg-[#0c142b] border border-emerald-500/30 p-6 sm:p-8 space-y-4 shadow-xl">
+                <div class="grid sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="rbEmail" class="block text-xs font-semibold text-slate-300 mb-1.5">Your Email</label>
+                        <input id="rbEmail" name="email" type="email" required placeholder="you@company.com"
+                            class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500">
+                    </div>
+                    <div>
+                        <label for="rbPlatform" class="block text-xs font-semibold text-slate-300 mb-1.5">Where Did You Review?</label>
+                        <select id="rbPlatform" name="platform"
+                            class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-500">
+                            <option value="Microsoft Store">Microsoft Store</option>
+                            <option value="Google Play">Google Play</option>
+                            <option value="Website Testimonial">Website Testimonial</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label for="rbLicenseKey" class="block text-xs font-semibold text-slate-300 mb-1.5">Current Paid License Key</label>
+                    <input id="rbLicenseKey" name="license_key" type="text" required placeholder="AERO-LIC-..."
+                        class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3.5 py-2.5 text-xs font-mono text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500">
+                </div>
+                <div class="grid sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="rbReviewerName" class="block text-xs font-semibold text-slate-300 mb-1.5">Reviewer / Display Name <span class="text-slate-500">(optional)</span></label>
+                        <input id="rbReviewerName" name="reviewer_name" type="text" placeholder="Name used on review"
+                            class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500">
+                    </div>
+                    <div>
+                        <label for="rbLink" class="block text-xs font-semibold text-slate-300 mb-1.5">Review Link <span class="text-slate-500">(optional)</span></label>
+                        <input id="rbLink" name="review_link" type="url" placeholder="https://..."
+                            class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500">
+                    </div>
+                </div>
+                <div>
+                    <label for="rbText" class="block text-xs font-semibold text-slate-300 mb-1.5">Your Review Text</label>
+                    <textarea id="rbText" name="review_text" rows="3" required minlength="15" placeholder="Paste your review or share your honest experience with Aero LAN Messenger..."
+                        class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500"></textarea>
+                </div>
+                <div class="hidden" aria-hidden="true">
+                    <input id="rbWebsite" name="website" type="text" tabindex="-1" autocomplete="off">
+                </div>
+                <label class="flex items-start gap-2.5 text-xs text-slate-400 cursor-pointer">
+                    <input id="rbAllowPublish" type="checkbox" class="mt-0.5 rounded border-slate-700 bg-slate-900 text-emerald-500">
+                    <span>Allow Aero LAN Messenger to feature my review on the website (optional).</span>
+                </label>
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+                    <span class="text-[11px] text-slate-500">One claim per paid license. Verified manually within 24 hours.</span>
+                    <button type="submit" class="px-6 py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white text-sm font-bold shadow-lg shadow-emerald-500/20 transition-all cursor-pointer">
+                        Claim +20% Bonus Seats
+                    </button>
+                </div>
+                <div id="reviewBonusStatus" class="hidden rounded-xl bg-emerald-950/50 border border-emerald-500/40 px-4 py-3 text-xs text-emerald-300"></div>
+            </form>
+        </div>
+    </section>
+
     <section id="contact" class="py-20 bg-[#080d1e] border-t border-slate-800">
         <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-10">

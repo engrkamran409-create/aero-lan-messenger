@@ -720,6 +720,55 @@ document.addEventListener('DOMContentLoaded', () => {
     renderActiveTab();
 
     // Contact / Feedback Form Handler (Direct Worker + Email + KV Document Log)
+    const reviewBonusForm = document.getElementById('reviewBonusForm');
+    const reviewBonusStatus = document.getElementById('reviewBonusStatus');
+    if (reviewBonusForm) {
+        reviewBonusForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const submitBtn = reviewBonusForm.querySelector('button[type="submit"]');
+            if (submitBtn) submitBtn.disabled = true;
+            const showStatus = (ok, msg) => {
+                if (!reviewBonusStatus) return;
+                reviewBonusStatus.classList.remove('hidden', 'bg-rose-950/50', 'border-rose-500/40', 'text-rose-300', 'bg-emerald-950/50', 'border-emerald-500/40', 'text-emerald-300');
+                if (ok) {
+                    reviewBonusStatus.classList.add('bg-emerald-950/50', 'border-emerald-500/40', 'text-emerald-300');
+                } else {
+                    reviewBonusStatus.classList.add('bg-rose-950/50', 'border-rose-500/40', 'text-rose-300');
+                }
+                reviewBonusStatus.textContent = msg;
+            };
+            showStatus(true, 'Verifying your license key and submitting claim...');
+            try {
+                const payload = {
+                    email: document.getElementById('rbEmail')?.value?.trim() || '',
+                    platform: document.getElementById('rbPlatform')?.value || 'Website Testimonial',
+                    license_key: document.getElementById('rbLicenseKey')?.value?.trim() || '',
+                    reviewer_name: document.getElementById('rbReviewerName')?.value?.trim() || '',
+                    review_link: document.getElementById('rbLink')?.value?.trim() || '',
+                    review_text: document.getElementById('rbText')?.value?.trim() || '',
+                    allow_publish: Boolean(document.getElementById('rbAllowPublish')?.checked),
+                    website: document.getElementById('rbWebsite')?.value || '',
+                };
+                const resp = await fetch('https://aero-paddle-webhook.aerolanmessenger.workers.dev/api/review-bonus/submit', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload),
+                });
+                const data = await resp.json().catch(() => ({}));
+                if (resp.ok && data.ok) {
+                    reviewBonusForm.reset();
+                    showStatus(true, `Claim received! Once verified (usually within 24 hours), your upgraded key (${data.old_seats} → ${data.new_seats} seats) will be emailed to you.`);
+                } else {
+                    showStatus(false, data.error || 'Could not submit claim. Please check your license key and try again.');
+                }
+            } catch (_err) {
+                showStatus(false, 'Network error. Please try again or email aerolanmessenger@gmail.com.');
+            } finally {
+                if (submitBtn) submitBtn.disabled = false;
+            }
+        });
+    }
+
     const contactForm = document.getElementById('contactForm');
     const contactFormStatus = document.getElementById('contactFormStatus');
     if (contactForm) {

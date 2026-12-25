@@ -720,6 +720,13 @@ document.addEventListener('DOMContentLoaded', () => {
     renderActiveTab();
 
     // Contact / Feedback Form Handler (Direct Worker + Email + KV Document Log)
+    document.querySelectorAll('a[href="#review-bonus"]').forEach((link) => {
+        link.addEventListener('click', () => {
+            const det = document.getElementById('review-bonus');
+            if (det && det.tagName === 'DETAILS') det.open = true;
+        });
+    });
+
     const reviewBonusForm = document.getElementById('reviewBonusForm');
     const reviewBonusStatus = document.getElementById('reviewBonusStatus');
     if (reviewBonusForm) {

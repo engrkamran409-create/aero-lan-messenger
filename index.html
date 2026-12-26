@@ -112,22 +112,27 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="style.css">
 </head>
-<body class="bg-slate-950 text-slate-100 antialiased selection:bg-sky-500 selection:text-white">
+<body class="bg-[#03050a] text-slate-100 antialiased selection:bg-[#a3e635] selection:text-[#03050a]">
 
-    <!-- Top Glow / Background Mesh -->
-    <div class="fixed top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-[600px] pointer-events-none -z-10 overflow-hidden">
-        <div class="absolute -top-40 left-1/4 w-[500px] h-[500px] bg-sky-500/15 rounded-full blur-3xl"></div>
-        <div class="absolute -top-32 right-1/4 w-[600px] h-[600px] bg-indigo-500/10 rounded-full blur-3xl"></div>
+    <!-- Smooth Scroll Progress Bar (Electric Cobalt -> Acid Lime) -->
+    <div id="aeroScrollProgress" class="fixed top-0 left-0 h-[3px] w-0 bg-gradient-to-r from-blue-600 via-blue-400 to-lime-400 z-[60] pointer-events-none shadow-[0_0_10px_rgba(163,230,53,0.6)]"></div>
+
+    <!-- Electric Cobalt & Acid Lime Ambient Glow -->
+    <div class="fixed top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-[650px] pointer-events-none -z-10 overflow-hidden">
+        <div data-parallax="0.35" class="aero-parallax absolute -top-44 left-1/5 w-[560px] h-[560px] bg-blue-600/25 rounded-full blur-3xl"></div>
+        <div data-parallax="-0.28" class="aero-parallax absolute -top-28 right-1/6 w-[460px] h-[460px] bg-lime-400/15 rounded-full blur-3xl"></div>
     </div>
 
     <!-- Navigation Bar -->
     <!-- Simplified Navigation Bar -->
-    <header class="sticky top-0 z-50 backdrop-blur-md bg-slate-950/90 border-b border-slate-800/80">
+    <header class="sticky top-0 z-50 backdrop-blur-md bg-[#03050a]/90 border-b border-blue-950/70">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between gap-4">
             <a href="#" class="flex items-center gap-2.5 group shrink-0">
-                <img src="aero_logo.svg" alt="Aero LAN Messenger Logo" width="34" height="34" class="w-8 h-8 object-contain group-hover:scale-105 transition-transform">
-                <span class="font-bold tracking-tight text-base text-white group-hover:text-sky-400 transition-colors">AERO <span class="text-sky-400 font-extrabold">LAN</span></span>
-                <span class="hidden sm:inline-block text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/25">Free Edition</span>
+                <img src="aero_logo.svg" alt="Aero LAN Messenger Logo" width="36" height="36" class="w-9 h-9 object-contain group-hover:scale-105 transition-transform">
+                <div class="flex flex-col leading-none">
+                    <span class="font-extrabold tracking-tight text-base text-white group-hover:text-blue-400 transition-colors">AERO <span class="text-blue-500">LAN</span></span>
+                    <span class="text-[10px] tracking-[0.22em] uppercase font-semibold text-slate-400 mt-0.5">Messenger</span>
+                </div>
             </a>
 
             <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
@@ -138,8 +143,8 @@
             </nav>
 
             <div class="flex items-center gap-3 shrink-0">
-                <a href="#review-bonus" class="hidden lg:inline-flex items-center text-[11px] font-medium text-emerald-400/90 hover:text-emerald-300 border border-emerald-500/25 bg-emerald-500/5 px-2.5 py-1 rounded-full transition-colors whitespace-nowrap">★ +20% Seats</a>
-                <a href="#download" class="inline-flex items-center justify-center px-5 py-2 text-xs font-bold text-white bg-gradient-to-r from-sky-500 to-blue-600 rounded-lg shadow-md shadow-sky-500/20 hover:from-sky-400 hover:to-blue-500 transition-all whitespace-nowrap">
+                <a href="#review-bonus" class="hidden lg:inline-flex items-center text-[13px] font-semibold text-lime-300 hover:text-lime-200 border border-lime-400/40 bg-lime-400/10 px-3 py-1 rounded-full transition-colors whitespace-nowrap">★ +20% Seats</a>
+                <a href="#download" class="inline-flex items-center justify-center px-5 py-2 text-[13px] font-bold text-white bg-gradient-to-r from-blue-600 to-blue-500 rounded-lg shadow-lg shadow-blue-600/30 hover:from-blue-500 hover:to-blue-400 transition-all whitespace-nowrap">
                     Download Free
                 </a>
             </div>
@@ -149,65 +154,64 @@
     <!-- 1. Hero Section -->
     <section id="hero" class="relative pt-14 pb-16 lg:pt-20 lg:pb-20 overflow-hidden">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-                <div class="lg:col-span-6 text-left">
-                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900 border border-sky-500/30 text-[11px] font-medium text-sky-300 mb-6">
-                        <span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>
-                        <span>Built for Offline Business Networks &bull; Windows &amp; Android</span>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+                <div data-parallax="-0.03" class="aero-parallax lg:col-span-5 text-left">
+                    <div class="inline-flex flex-wrap items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#080d1a] border border-blue-500/40 text-[13px] font-medium text-slate-200 mb-6 whitespace-nowrap">
+                        <span class="w-2 h-2 rounded-full bg-lime-400 shadow-[0_0_8px_#a3e635] shrink-0"></span>
+                        <span>Offline Business Networks</span>
+                        <span class="text-slate-600">&bull;</span>
+                        <span class="px-2 py-0.5 rounded-md bg-blue-600/25 text-blue-300 font-bold border border-blue-500/40">Windows</span>
+                        <span class="px-2 py-0.5 rounded-md bg-lime-400/15 text-lime-300 font-bold border border-lime-400/35">Android</span>
                     </div>
 
-                    <h1 class="text-4xl sm:text-5xl xl:text-[54px] font-extrabold tracking-tight text-white leading-[1.1]">
+                    <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-white leading-[1.1]">
                         More Features. More Security. Less Cost.<br>
-                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-cyan-300 to-blue-400">
-                            Everything You Need in a Powerful, Private LAN Messenger.
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-blue-500 to-lime-300">
+                            Everything You Need in a Private LAN Messenger.
                         </span>
                     </h1>
 
-                    <p class="mt-5 text-base sm:text-lg text-slate-400 max-w-xl leading-relaxed">
-                        Serious, professionally engineered office communication — without cloud servers, internet dependency, or inflated per-user SaaS pricing.
+                    <p class="mt-5 text-base sm:text-lg text-slate-300 max-w-xl leading-relaxed">
+                        Professionally engineered communication — without cloud servers, internet dependency, or expensive per-user licensing.
                     </p>
 
                     <div class="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
-                        <a href="#download" class="px-8 py-3.5 text-sm font-bold text-white bg-gradient-to-r from-sky-500 to-blue-600 rounded-xl shadow-lg shadow-sky-500/25 hover:from-sky-400 hover:to-blue-500 transition-all text-center">
+                        <a href="#download" class="px-8 py-3.5 text-sm font-bold text-white bg-gradient-to-r from-blue-600 to-blue-500 rounded-xl shadow-xl shadow-blue-600/35 hover:from-blue-500 hover:to-blue-400 transition-all text-center">
                             Download Free →
                         </a>
-                        <a href="#pricing" class="px-7 py-3.5 text-sm font-semibold text-slate-200 bg-slate-900 hover:bg-slate-800 border border-slate-700 rounded-xl transition-all text-center">
+                        <a href="#pricing" class="px-7 py-3.5 text-sm font-semibold text-lime-300 bg-[#080d1a] hover:bg-[#0e162b] border border-lime-400/35 rounded-xl transition-all text-center">
                             View Pricing
                         </a>
                     </div>
-                    <p class="mt-3 text-xs text-slate-500">Free forever for up to 5 stations. No credit card required.</p>
+                    <p class="mt-3 text-[13px] text-slate-400">Free forever for up to 5 stations. No credit card required.</p>
                 </div>
 
-                <div class="lg:col-span-6">
-                    <div class="relative rounded-2xl p-2 bg-gradient-to-b from-sky-500/25 via-slate-800/60 to-slate-900/60 border border-sky-500/25 shadow-2xl shadow-sky-950/50">
-                        <a href="screenshots/chat_desktop.png?v=3" target="_blank" rel="noopener" title="Open full-size screenshot">
-                            <img src="screenshots/chat_desktop.png?v=3" alt="Aero LAN Messenger Windows Desktop Interface" class="w-full rounded-xl bg-[#070b18] object-contain border border-slate-800/80">
-                        </a>
-                    </div>
+                <div data-parallax="0.08" class="aero-parallax lg:col-span-7">
+                    <img src="screenshots/hero_chat_3d_motion.webp?v=2" alt="Aero LAN Messenger 3D Chat Interface" width="1024" height="576" class="w-full h-auto aspect-[16/9] object-cover rounded-xl shadow-2xl shadow-sky-950/60">
                 </div>
             </div>
 
             <!-- Minimalist Trust Strip -->
             <div class="mt-12 pt-8 border-t border-slate-800/80 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6 text-left">
                 <div>
-                    <div class="text-xs font-bold text-white">AES-256-GCM Security</div>
-                    <div class="text-[11px] text-slate-400 mt-0.5">Enterprise-grade encryption</div>
+                    <div class="text-sm font-bold text-white">AES-256-GCM Security</div>
+                    <div class="text-[13px] text-slate-400 mt-0.5">Enterprise-grade encryption</div>
                 </div>
                 <div>
-                    <div class="text-xs font-bold text-white">100% Offline Capable</div>
-                    <div class="text-[11px] text-slate-400 mt-0.5">Zero cloud dependency</div>
+                    <div class="text-sm font-bold text-white">100% Offline Capable</div>
+                    <div class="text-[13px] text-slate-400 mt-0.5">Zero cloud dependency</div>
                 </div>
                 <div>
-                    <div class="text-xs font-bold text-white">Ed25519 Licensing</div>
-                    <div class="text-[11px] text-slate-400 mt-0.5">Verified offline activation</div>
+                    <div class="text-sm font-bold text-white">Ed25519 Licensing</div>
+                    <div class="text-[13px] text-slate-400 mt-0.5">Verified offline activation</div>
                 </div>
                 <div>
-                    <div class="text-xs font-bold text-white">Built for Teams</div>
-                    <div class="text-[11px] text-slate-400 mt-0.5">5 to 1,000+ stations</div>
+                    <div class="text-sm font-bold text-white">Built for Teams</div>
+                    <div class="text-[13px] text-slate-400 mt-0.5">5 to 1,000+ stations</div>
                 </div>
                 <div>
-                    <div class="text-xs font-bold text-white">Ready in Minutes</div>
-                    <div class="text-[11px] text-slate-400 mt-0.5">No server setup required</div>
+                    <div class="text-sm font-bold text-white">Ready in Minutes</div>
+                    <div class="text-[13px] text-slate-400 mt-0.5">No server setup required</div>
                 </div>
             </div>
         </div>
@@ -217,49 +221,49 @@
     <section id="demo" class="py-14 bg-slate-900/40 border-y border-slate-800/80">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-8">
-                <h2 class="text-xs font-bold tracking-widest text-sky-400 uppercase">Product Demonstration</h2>
+                <h2 class="text-[13px] font-bold tracking-widest text-blue-400 uppercase">Product Demonstration</h2>
                 <p class="mt-2 text-2xl sm:text-3xl font-extrabold text-white">See Aero in Action</p>
                 <p class="mt-2 text-sm text-slate-400">Real Windows &amp; Android screens — click any screenshot to enlarge.</p>
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-4 gap-5 items-stretch">
-                <div class="rounded-2xl bg-[#0b1329] border border-slate-800 p-3 flex flex-col justify-between">
+                <div class="rounded-2xl bg-[#080d1a] border border-slate-800 p-3 flex flex-col justify-between">
                     <a href="screenshots/roster_desktop.png?v=3" target="_blank" rel="noopener" class="block group">
-                        <img src="screenshots/roster_desktop.png?v=3" alt="Aero LAN Messenger Live Station Roster" loading="lazy" class="w-full h-56 rounded-xl border border-slate-800 object-contain bg-[#070b18] group-hover:border-sky-500/60 transition-colors">
+                        <img src="screenshots/roster_desktop.png?v=3" alt="Aero LAN Messenger Live Station Roster" loading="lazy" class="w-full h-56 rounded-xl border border-slate-800 object-contain bg-[#03050a] group-hover:border-blue-500/60 transition-colors">
                     </a>
                     <div class="mt-2.5 px-1">
-                        <div class="text-xs font-bold text-white">Live Station Roster</div>
-                        <div class="text-[11px] text-slate-400">Auto-discovers every PC &amp; phone on LAN.</div>
+                        <div class="text-[13px] font-bold text-white">Live Station Roster</div>
+                        <div class="text-[13px] text-slate-400">Auto-discovers every PC &amp; phone on LAN.</div>
                     </div>
                 </div>
 
-                <div class="rounded-2xl bg-[#0b1329] border border-slate-800 p-3 flex flex-col justify-between">
+                <div class="rounded-2xl bg-[#080d1a] border border-slate-800 p-3 flex flex-col justify-between">
                     <a href="screenshots/chat_desktop.png?v=3" target="_blank" rel="noopener" class="block group">
-                        <img src="screenshots/chat_desktop.png?v=3" alt="Aero LAN Messenger Chat, Calls and Screen Share" loading="lazy" class="w-full h-56 rounded-xl border border-slate-800 object-contain bg-[#070b18] group-hover:border-sky-500/60 transition-colors">
+                        <img src="screenshots/chat_desktop.png?v=3" alt="Aero LAN Messenger Chat, Calls and Screen Share" loading="lazy" class="w-full h-56 rounded-xl border border-slate-800 object-contain bg-[#03050a] group-hover:border-blue-500/60 transition-colors">
                     </a>
                     <div class="mt-2.5 px-1">
-                        <div class="text-xs font-bold text-white">Chat, Calls &amp; Screen Share</div>
-                        <div class="text-[11px] text-slate-400">Voice notes, replies, reactions &amp; multi-GB files.</div>
+                        <div class="text-[13px] font-bold text-white">Chat, Calls &amp; Screen Share</div>
+                        <div class="text-[13px] text-slate-400">Voice notes, replies, reactions &amp; multi-GB files.</div>
                     </div>
                 </div>
 
-                <div class="rounded-2xl bg-[#0b1329] border border-slate-800 p-3 flex flex-col justify-between">
+                <div class="rounded-2xl bg-[#080d1a] border border-slate-800 p-3 flex flex-col justify-between">
                     <a href="screenshots/qr_setup.png?v=3" target="_blank" rel="noopener" class="block group">
-                        <img src="screenshots/qr_setup.png?v=3" alt="Aero LAN Messenger Mobile QR Quick-Setup" loading="lazy" class="w-full h-56 rounded-xl border border-slate-800 object-contain bg-[#070b18] group-hover:border-sky-500/60 transition-colors">
+                        <img src="screenshots/qr_setup.png?v=3" alt="Aero LAN Messenger Mobile QR Quick-Setup" loading="lazy" class="w-full h-56 rounded-xl border border-slate-800 object-contain bg-[#03050a] group-hover:border-blue-500/60 transition-colors">
                     </a>
                     <div class="mt-2.5 px-1">
-                        <div class="text-xs font-bold text-white">1-Second QR Mobile Setup</div>
-                        <div class="text-[11px] text-slate-400">Scan from Android to pair instantly.</div>
+                        <div class="text-[13px] font-bold text-white">1-Second QR Mobile Setup</div>
+                        <div class="text-[13px] text-slate-400">Scan from Android to pair instantly.</div>
                     </div>
                 </div>
 
-                <div class="rounded-2xl bg-[#0b1329] border border-sky-500/30 p-3 flex flex-col justify-between">
-                    <video controls preload="metadata" playsinline class="w-full h-56 rounded-xl border border-slate-800 bg-[#070b18] object-contain">
+                <div class="rounded-2xl bg-[#080d1a] border border-blue-500/30 p-3 flex flex-col justify-between">
+                    <video controls preload="metadata" playsinline class="w-full h-56 rounded-xl border border-slate-800 bg-[#03050a] object-contain">
                         <source src="Aero_LAN_Messenger_Ad_9x16.mp4" type="video/mp4">
                     </video>
                     <div class="mt-2.5 px-1">
-                        <div class="text-xs font-bold text-sky-300">Quick Video Walkthrough</div>
-                        <div class="text-[11px] text-slate-400">Auto-discovery, chat, files, calls, screen share &amp; Master Panel.</div>
+                        <div class="text-[13px] font-bold text-blue-300">Quick Video Walkthrough</div>
+                        <div class="text-[13px] text-slate-400">Auto-discovery, chat, files, calls, screen share &amp; Master Panel.</div>
                     </div>
                 </div>
             </div>
@@ -270,7 +274,7 @@
     <section id="benefits" class="py-16">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-2xl mx-auto mb-10">
-                <h2 class="text-xs font-bold tracking-widest text-sky-400 uppercase">Core Benefits</h2>
+                <h2 class="text-[13px] font-bold tracking-widest text-blue-400 uppercase">Core Benefits</h2>
                 <p class="mt-2 text-3xl font-extrabold text-white">Built Around What Matters Most</p>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -292,7 +296,7 @@
                     <div class="text-2xl mb-3">💰</div>
                     <h3 class="text-lg font-bold text-white">Massive Cost Savings</h3>
                     <p class="mt-2 text-sm text-slate-400 leading-relaxed">
-                        Replace $8–$15/user/month cloud subscriptions with flat organization packs starting at just <strong class="text-emerald-300">$49/year for 25 users</strong>.
+                        Replace $8–$15/user/month cloud subscriptions with flat organization packs starting at just <strong class="text-lime-300">$49/year for 25 users</strong>.
                     </p>
                 </div>
             </div>
@@ -303,50 +307,50 @@
     <section id="features" class="py-16 bg-slate-900/40 border-y border-slate-800/80">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-2xl mx-auto mb-10">
-                <h2 class="text-xs font-bold tracking-widest text-sky-400 uppercase">Feature Highlights</h2>
+                <h2 class="text-[13px] font-bold tracking-widest text-blue-400 uppercase">Feature Highlights</h2>
                 <p class="mt-2 text-3xl font-extrabold text-white">Designed for Real Work, Not Complexity</p>
                 <p class="mt-2 text-sm text-slate-400">Affordable does not mean inferior. Every feature is built for reliability on local business networks.</p>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                <div class="p-5 rounded-2xl bg-slate-950/70 border border-slate-800 hover:border-sky-500/35 transition-colors">
-                    <div class="text-sm font-bold text-white mb-1.5">Computers Find Each Other Automatically</div>
-                    <p class="text-xs text-slate-400 leading-relaxed">Open the app and see your team immediately — powered by zero-configuration local network discovery.</p>
+                <div class="p-5 rounded-2xl bg-[#03050a]/70 border border-slate-800 hover:border-blue-500/35 transition-colors">
+                    <div class="text-[15px] font-bold text-white mb-1.5">Computers Find Each Other Automatically</div>
+                    <p class="text-[13px] text-slate-400 leading-relaxed">Open the app and see your team immediately — powered by zero-configuration local network discovery.</p>
                 </div>
-                <div class="p-5 rounded-2xl bg-slate-950/70 border border-slate-800 hover:border-sky-500/35 transition-colors">
-                    <div class="text-sm font-bold text-white mb-1.5">Transfer Huge Files at LAN Speed</div>
-                    <p class="text-xs text-slate-400 leading-relaxed">Send multi-GB files with no size caps and automatic resume — direct peer-to-peer streaming over your LAN.</p>
+                <div class="p-5 rounded-2xl bg-[#03050a]/70 border border-slate-800 hover:border-blue-500/35 transition-colors">
+                    <div class="text-[15px] font-bold text-white mb-1.5">Transfer Huge Files at LAN Speed</div>
+                    <p class="text-[13px] text-slate-400 leading-relaxed">Send multi-GB files with no size caps and automatic resume — direct peer-to-peer streaming over your LAN.</p>
                 </div>
-                <div class="p-5 rounded-2xl bg-slate-950/70 border border-slate-800 hover:border-sky-500/35 transition-colors">
-                    <div class="text-sm font-bold text-white mb-1.5">Send Confidential Files That Disappear</div>
-                    <p class="text-xs text-slate-400 leading-relaxed">Sensitive notes and files open once and vanish on close — held in volatile RAM (view-once mode).</p>
+                <div class="p-5 rounded-2xl bg-[#03050a]/70 border border-slate-800 hover:border-blue-500/35 transition-colors">
+                    <div class="text-[15px] font-bold text-white mb-1.5">Send Confidential Files That Disappear</div>
+                    <p class="text-[13px] text-slate-400 leading-relaxed">Sensitive notes and files open once and vanish on close — held in volatile RAM (view-once mode).</p>
                 </div>
-                <div class="p-5 rounded-2xl bg-slate-950/70 border border-slate-800 hover:border-sky-500/35 transition-colors">
-                    <div class="text-sm font-bold text-white mb-1.5">Activate Your Entire Office with One License</div>
-                    <p class="text-xs text-slate-400 leading-relaxed">Authorize workstations centrally in seconds — powered by Floating Master Delegation.</p>
+                <div class="p-5 rounded-2xl bg-[#03050a]/70 border border-slate-800 hover:border-blue-500/35 transition-colors">
+                    <div class="text-[15px] font-bold text-white mb-1.5">Activate Your Entire Office with One License</div>
+                    <p class="text-[13px] text-slate-400 leading-relaxed">Authorize workstations centrally in seconds — powered by Floating Master Delegation.</p>
                 </div>
-                <div class="p-5 rounded-2xl bg-slate-950/70 border border-slate-800 hover:border-sky-500/35 transition-colors">
-                    <div class="text-sm font-bold text-white mb-1.5">Update All Workstations Easily</div>
-                    <p class="text-xs text-slate-400 leading-relaxed">Keep every desk on the latest version without manual visits — via centralized LAN update push.</p>
+                <div class="p-5 rounded-2xl bg-[#03050a]/70 border border-slate-800 hover:border-blue-500/35 transition-colors">
+                    <div class="text-[15px] font-bold text-white mb-1.5">Update All Workstations Easily</div>
+                    <p class="text-[13px] text-slate-400 leading-relaxed">Keep every desk on the latest version without manual visits — via centralized LAN update push.</p>
                 </div>
-                <div class="p-5 rounded-2xl bg-slate-950/70 border border-slate-800 hover:border-sky-500/35 transition-colors">
-                    <div class="text-sm font-bold text-white mb-1.5">Talk, Meet, and Support Without Internet</div>
-                    <p class="text-xs text-slate-400 leading-relaxed">Voice calls, video calls, voice notes, and view-only or remote screen sharing directly over your LAN.</p>
+                <div class="p-5 rounded-2xl bg-[#03050a]/70 border border-slate-800 hover:border-blue-500/35 transition-colors">
+                    <div class="text-[15px] font-bold text-white mb-1.5">Talk, Meet, and Support Without Internet</div>
+                    <p class="text-[13px] text-slate-400 leading-relaxed">Voice calls, video calls, voice notes, and view-only or remote screen sharing directly over your LAN.</p>
                 </div>
-                <div class="p-5 rounded-2xl bg-slate-950/70 border border-slate-800 hover:border-sky-500/35 transition-colors">
-                    <div class="text-sm font-bold text-white mb-1.5">Confirm Everyone Read Urgent Alerts</div>
-                    <p class="text-xs text-slate-400 leading-relaxed">Send priority broadcasts across the entire organization with one-click read confirmation tracking.</p>
+                <div class="p-5 rounded-2xl bg-[#03050a]/70 border border-slate-800 hover:border-blue-500/35 transition-colors">
+                    <div class="text-[15px] font-bold text-white mb-1.5">Confirm Everyone Read Urgent Alerts</div>
+                    <p class="text-[13px] text-slate-400 leading-relaxed">Send priority broadcasts across the entire organization with one-click read confirmation tracking.</p>
                 </div>
-                <div class="p-5 rounded-2xl bg-slate-950/70 border border-slate-800 hover:border-sky-500/35 transition-colors">
-                    <div class="text-sm font-bold text-white mb-1.5">Modern Chat on Windows &amp; Android</div>
-                    <p class="text-xs text-slate-400 leading-relaxed">Replies, emoji reactions, group invitations, inline screenshots, and 1-second QR pairing for mobile.</p>
+                <div class="p-5 rounded-2xl bg-[#03050a]/70 border border-slate-800 hover:border-blue-500/35 transition-colors">
+                    <div class="text-[15px] font-bold text-white mb-1.5">Modern Chat on Windows &amp; Android</div>
+                    <p class="text-[13px] text-slate-400 leading-relaxed">Replies, emoji reactions, group invitations, inline screenshots, and 1-second QR pairing for mobile.</p>
                 </div>
             </div>
 
             <div class="mt-8 text-center">
-                <details class="inline-block w-full max-w-3xl text-left bg-slate-950/80 border border-slate-800 rounded-2xl px-6 py-4">
-                    <summary class="text-sm font-semibold text-sky-400 cursor-pointer text-center list-none">View All Technical Specifications &amp; Controls ▾</summary>
-                    <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2 text-xs text-slate-300 leading-relaxed border-t border-slate-800 pt-4">
+                <details class="inline-block w-full max-w-3xl text-left bg-[#03050a]/80 border border-slate-800 rounded-2xl px-6 py-4">
+                    <summary class="text-sm font-semibold text-blue-400 cursor-pointer text-center list-none">View All Technical Specifications &amp; Controls ▾</summary>
+                    <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2 text-[13px] text-slate-300 leading-relaxed border-t border-slate-800 pt-4">
                         <div>• AES-256-GCM encryption (PBKDF2-HMAC-SHA256, 100k iterations)</div>
                         <div>• Ed25519 signed offline license verification</div>
                         <div>• SHA-256 integrity checks on transferred files</div>
@@ -361,7 +365,7 @@
                         <div>• Windows dark/light theme &amp; system tray alerts</div>
                     </div>
                     <div class="mt-4 text-center">
-                        <a href="guide.html" class="text-xs text-sky-400 hover:underline font-semibold">Read the full Setup &amp; Feature Guide →</a>
+                        <a href="guide.html" class="text-[13px] text-blue-400 hover:underline font-semibold">Read the full Setup &amp; Feature Guide →</a>
                     </div>
                 </details>
             </div>
@@ -372,34 +376,34 @@
     <section id="industries" class="py-16">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-2xl mx-auto mb-10">
-                <h2 class="text-xs font-bold tracking-widest text-sky-400 uppercase">Who Uses Aero?</h2>
+                <h2 class="text-[13px] font-bold tracking-widest text-blue-400 uppercase">Who Uses Aero?</h2>
                 <p class="mt-2 text-3xl font-extrabold text-white">Built for Local Teams That Value Control</p>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 text-center">
                 <div class="p-5 rounded-2xl bg-slate-900/60 border border-slate-800">
                     <div class="text-2xl mb-2">🏢</div>
                     <div class="text-sm font-bold text-white">Offices</div>
-                    <p class="mt-1 text-xs text-slate-400">Fast internal chat &amp; files without SaaS fees.</p>
+                    <p class="mt-1 text-[13px] text-slate-400">Fast internal chat &amp; files without SaaS fees.</p>
                 </div>
                 <div class="p-5 rounded-2xl bg-slate-900/60 border border-slate-800">
                     <div class="text-2xl mb-2">🏥</div>
                     <div class="text-sm font-bold text-white">Hospitals &amp; Clinics</div>
-                    <p class="mt-1 text-xs text-slate-400">Keep patient workflows strictly inside the building.</p>
+                    <p class="mt-1 text-[13px] text-slate-400">Keep patient workflows strictly inside the building.</p>
                 </div>
                 <div class="p-5 rounded-2xl bg-slate-900/60 border border-slate-800">
                     <div class="text-2xl mb-2">🏭</div>
                     <div class="text-sm font-bold text-white">Factories</div>
-                    <p class="mt-1 text-xs text-slate-400">Reliable floor-to-office alerts on local Wi-Fi/LAN.</p>
+                    <p class="mt-1 text-[13px] text-slate-400">Reliable floor-to-office alerts on local Wi-Fi/LAN.</p>
                 </div>
                 <div class="p-5 rounded-2xl bg-slate-900/60 border border-slate-800">
                     <div class="text-2xl mb-2">⚖️</div>
                     <div class="text-sm font-bold text-white">Legal Chambers</div>
-                    <p class="mt-1 text-xs text-slate-400">Confidential case files never touch third-party clouds.</p>
+                    <p class="mt-1 text-[13px] text-slate-400">Confidential case files never touch third-party clouds.</p>
                 </div>
                 <div class="p-5 rounded-2xl bg-slate-900/60 border border-slate-800">
                     <div class="text-2xl mb-2">🛡️</div>
                     <div class="text-sm font-bold text-white">Air-Gapped Teams</div>
-                    <p class="mt-1 text-xs text-slate-400">100% operational with zero internet connection.</p>
+                    <p class="mt-1 text-[13px] text-slate-400">100% operational with zero internet connection.</p>
                 </div>
             </div>
         </div>
@@ -409,54 +413,54 @@
     <section id="comparison" class="py-16 bg-slate-900/40 border-y border-slate-800/80">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-2xl mx-auto mb-10">
-                <h2 class="text-xs font-bold tracking-widest text-sky-400 uppercase">Why Aero?</h2>
+                <h2 class="text-[13px] font-bold tracking-widest text-blue-400 uppercase">Why Aero?</h2>
                 <p class="mt-2 text-3xl font-extrabold text-white">Simple Comparison Against Alternatives</p>
             </div>
 
-            <div class="overflow-x-auto rounded-2xl border border-slate-800 bg-[#0c142b]/80 shadow-xl">
+            <div class="overflow-x-auto rounded-2xl border border-slate-800 bg-[#080d1a]/80 shadow-xl">
                 <table class="w-full text-left text-sm text-slate-300">
-                    <thead class="bg-slate-900 text-xs uppercase tracking-wider text-slate-400 border-b border-slate-800">
+                    <thead class="bg-slate-900 text-[13px] uppercase tracking-wider text-slate-400 border-b border-slate-800">
                         <tr>
                             <th class="py-3.5 px-5 font-bold">Capability</th>
-                            <th class="py-3.5 px-5 font-bold text-sky-400 bg-sky-950/20 border-x border-slate-800">Aero LAN</th>
+                            <th class="py-3.5 px-5 font-bold text-blue-400 bg-sky-950/20 border-x border-slate-800">Aero LAN</th>
                             <th class="py-3.5 px-5 font-bold">Cloud Chat (Slack / Teams)</th>
                             <th class="py-3.5 px-5 font-bold">Legacy LAN Tools</th>
                         </tr>
                     </thead>
-                    <tbody class="divide-y divide-slate-800 text-xs sm:text-sm">
+                    <tbody class="divide-y divide-slate-800 text-[13px] sm:text-sm">
                         <tr>
                             <td class="py-3.5 px-5 font-semibold text-white">Pricing</td>
-                            <td class="py-3.5 px-5 text-emerald-400 font-bold bg-sky-950/10 border-x border-slate-800">$49–$600/yr per org</td>
+                            <td class="py-3.5 px-5 text-lime-300 font-bold bg-sky-950/10 border-x border-slate-800">$49–$600/yr per org</td>
                             <td class="py-3.5 px-5 text-rose-400">$8–$15/user/month</td>
                             <td class="py-3.5 px-5 text-slate-400">Per-seat / paid add-ons</td>
                         </tr>
                         <tr>
                             <td class="py-3.5 px-5 font-semibold text-white">Works Offline (No Internet)</td>
-                            <td class="py-3.5 px-5 text-emerald-400 font-bold bg-sky-950/10 border-x border-slate-800">✔ Yes, 100%</td>
+                            <td class="py-3.5 px-5 text-lime-300 font-bold bg-sky-950/10 border-x border-slate-800">✔ Yes, 100%</td>
                             <td class="py-3.5 px-5 text-rose-400">❌ No</td>
                             <td class="py-3.5 px-5 text-slate-300">✔ Yes</td>
                         </tr>
                         <tr>
                             <td class="py-3.5 px-5 font-semibold text-white">Where Data Lives</td>
-                            <td class="py-3.5 px-5 text-emerald-400 font-bold bg-sky-950/10 border-x border-slate-800">✔ Local Devices Only</td>
+                            <td class="py-3.5 px-5 text-lime-300 font-bold bg-sky-950/10 border-x border-slate-800">✔ Local Devices Only</td>
                             <td class="py-3.5 px-5 text-slate-400">Third-Party Cloud</td>
                             <td class="py-3.5 px-5 text-slate-300">Local Network</td>
                         </tr>
                         <tr>
                             <td class="py-3.5 px-5 font-semibold text-white">Calls, Screen Share &amp; Android</td>
-                            <td class="py-3.5 px-5 text-emerald-400 font-bold bg-sky-950/10 border-x border-slate-800">✔ All Built In</td>
+                            <td class="py-3.5 px-5 text-lime-300 font-bold bg-sky-950/10 border-x border-slate-800">✔ All Built In</td>
                             <td class="py-3.5 px-5 text-slate-300">✔ Built In</td>
                             <td class="py-3.5 px-5 text-rose-400">Limited or Missing</td>
                         </tr>
                         <tr>
                             <td class="py-3.5 px-5 font-semibold text-white">Multi-GB File Transfers</td>
-                            <td class="py-3.5 px-5 text-emerald-400 font-bold bg-sky-950/10 border-x border-slate-800">✔ Unlimited + Resume</td>
+                            <td class="py-3.5 px-5 text-lime-300 font-bold bg-sky-950/10 border-x border-slate-800">✔ Unlimited + Resume</td>
                             <td class="py-3.5 px-5 text-rose-400">Cloud Caps / Throttled</td>
                             <td class="py-3.5 px-5 text-slate-400">Basic / No Resume</td>
                         </tr>
                         <tr>
                             <td class="py-3.5 px-5 font-semibold text-white">Central Admin Controls</td>
-                            <td class="py-3.5 px-5 text-emerald-400 font-bold bg-sky-950/10 border-x border-slate-800">✔ Master Panel Included</td>
+                            <td class="py-3.5 px-5 text-lime-300 font-bold bg-sky-950/10 border-x border-slate-800">✔ Master Panel Included</td>
                             <td class="py-3.5 px-5 text-slate-300">Paid Enterprise Tiers</td>
                             <td class="py-3.5 px-5 text-slate-400">Limited</td>
                         </tr>
@@ -465,11 +469,11 @@
             </div>
 
             <div class="mt-6 text-center">
-                <details id="calculator" class="inline-block w-full max-w-4xl text-left bg-slate-950/80 border border-slate-800 rounded-2xl px-6 py-4">
-                    <summary class="text-sm font-bold text-emerald-400 cursor-pointer text-center list-none">Calculate Your Annual Savings vs. Cloud Chat ▾</summary>
+                <details id="calculator" class="inline-block w-full max-w-4xl text-left bg-[#03050a]/80 border border-slate-800 rounded-2xl px-6 py-4">
+                    <summary class="text-sm font-bold text-lime-300 cursor-pointer text-center list-none">Calculate Your Annual Savings vs. Cloud Chat ▾</summary>
                     <div class="mt-6 border-t border-slate-800 pt-6">
                         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h2 class="text-xs font-bold tracking-widest text-sky-400 uppercase">Interactive Cost Calculator</h2>
+            <h2 class="text-[13px] font-bold tracking-widest text-blue-400 uppercase">Interactive Cost Calculator</h2>
             <p class="mt-3 text-3xl font-extrabold text-white">Calculate Your Real Savings with Aero</p>
             <p class="mt-3 text-slate-400 text-sm">See how much your organization saves each year by replacing per-user SaaS bills with Aero's flat organization plans.</p>
 
@@ -477,10 +481,10 @@
                 <div class="mb-6">
                     <div class="flex justify-between items-center mb-2">
                         <label for="seatSlider" class="text-sm font-semibold text-slate-200">Number of Team Members / Workstations:</label>
-                        <span id="seatDisplay" class="text-lg font-bold text-sky-400 font-mono">50 Users</span>
+                        <span id="seatDisplay" class="text-lg font-bold text-blue-400 font-mono">50 Users</span>
                     </div>
                     <input type="range" id="seatSlider" min="5" max="1000" step="5" value="50" class="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-sky-500">
-                    <div class="flex justify-between text-[11px] text-slate-500 mt-1">
+                    <div class="flex justify-between text-[13px] text-slate-500 mt-1">
                         <span>5 (Free)</span>
                         <span>25 ($49/yr)</span>
                         <span>100 ($150/yr)</span>
@@ -491,23 +495,23 @@
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-6 border-t border-slate-800">
                     <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-800">
-                        <div class="text-xs text-slate-400">Typical Cloud Chat (Slack/Teams)</div>
+                        <div class="text-[13px] text-slate-400">Typical Cloud Chat (Slack/Teams)</div>
                         <div id="cloudCost" class="text-2xl font-bold text-rose-400 mt-1 font-mono">$5,250 / year</div>
-                        <div class="text-[11px] text-slate-500 mt-1">Based on $8.75/user/month recurring indefinitely ($105/yr)</div>
+                        <div class="text-[13px] text-slate-500 mt-1">Based on $8.75/user/month recurring indefinitely ($105/yr)</div>
                     </div>
                     <div class="bg-emerald-950/30 p-4 rounded-xl border border-emerald-500/30">
-                        <div class="text-xs text-emerald-400 font-semibold">Aero LAN Messenger</div>
-                        <div id="aeroCost" class="text-2xl font-bold text-emerald-300 mt-1 font-mono">$150 / year</div>
-                        <div id="aeroPlanDesc" class="text-[11px] text-emerald-400/80 mt-1">Business Tier — Only $1.50/user/year · Includes 5-Feature Master Control Panel</div>
+                        <div class="text-[13px] text-lime-300 font-semibold">Aero LAN Messenger</div>
+                        <div id="aeroCost" class="text-2xl font-bold text-lime-300 mt-1 font-mono">$150 / year</div>
+                        <div id="aeroPlanDesc" class="text-[13px] text-lime-300/80 mt-1">Business Tier — Only $1.50/user/year · Includes 5-Feature Master Control Panel</div>
                     </div>
                 </div>
 
-                <div class="mt-6 p-4 rounded-xl bg-sky-950/40 border border-sky-500/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <div class="mt-6 p-4 rounded-xl bg-sky-950/40 border border-blue-500/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                     <div>
-                        <div class="text-xs font-semibold text-sky-300">Your First-Year Net Savings:</div>
+                        <div class="text-[13px] font-semibold text-blue-300">Your First-Year Net Savings:</div>
                         <div id="savingsAmount" class="text-xl sm:text-2xl font-extrabold text-white font-mono mt-0.5">$5,100.00 Saved</div>
                     </div>
-                    <a href="#pricing" class="px-5 py-2.5 rounded-lg bg-sky-500 text-white font-bold text-xs hover:bg-sky-400 transition-colors shadow">
+                    <a href="#pricing" class="px-5 py-2.5 rounded-lg bg-sky-500 text-white font-bold text-[13px] hover:bg-sky-400 transition-colors shadow">
                         View All Pricing Tiers →
                     </a>
                 </div>
@@ -523,8 +527,8 @@
     <section id="pricing" class="py-20 relative">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-2xl mx-auto mb-12">
-                <h2 class="text-xs font-bold tracking-widest text-sky-400 uppercase">Simple. Transparent. Affordable.</h2>
-                <p class="mt-2 text-3xl sm:text-4xl font-extrabold text-white">Serious Software. Sensible Organization Pricing.</p>
+                <h2 class="text-[13px] font-bold tracking-widest text-blue-400 uppercase">Simple. Transparent. Affordable.</h2>
+                <p class="mt-2 text-3xl sm:text-4xl font-extrabold text-white">Enterprise-Ready Software. Economical Organization Pricing.</p>
                 <p class="mt-3 text-sm text-slate-400">
                     Economical licensing without per-seat SaaS bloat — every paid plan includes the complete feature set and 1 year of updates.
                 </p>
@@ -536,48 +540,48 @@
                     <div>
                         <div class="flex items-center justify-between mb-3">
                             <h3 class="text-lg font-bold text-white">Starter</h3>
-                            <span class="text-[11px] font-medium text-slate-400">25 users / year</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-sm font-extrabold text-white"><span class="text-blue-400 text-base">25</span> users / yr</span>
                         </div>
                         <div class="flex items-baseline gap-2">
                             <span class="text-4xl font-extrabold text-white">$49</span>
-                            <span class="text-xs text-slate-400">/ year</span>
+                            <span class="text-[13px] text-slate-400">/ year</span>
                         </div>
-                        <p class="mt-1.5 text-xs text-emerald-400 font-medium">$1.96 per user annually</p>
-                        <ul class="mt-5 space-y-2 text-xs text-slate-300">
+                        <p class="mt-1.5 text-[13px] text-lime-300 font-medium">$1.96 per user annually</p>
+                        <ul class="mt-5 space-y-2 text-[13px] text-slate-300">
                             <li>• Up to 25 concurrent PC &amp; Android stations</li>
                             <li>• Full chat, calls, screen share &amp; file transfers</li>
                             <li>• AES-256-GCM encryption &amp; offline Ed25519 key</li>
                             <li>• 1 year of software updates &amp; security patches</li>
                         </ul>
                     </div>
-                    <a href="#checkout-starter" class="mt-6 w-full py-3 px-4 text-xs font-bold text-center text-white bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-xl transition-all block">
+                    <a href="#checkout-starter" class="mt-6 w-full py-3 px-4 text-[13px] font-bold text-center text-white bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-xl transition-all block">
                         Get Starter — $49/yr
                     </a>
                 </div>
 
                 <!-- Business (Most Popular) -->
-                <div class="rounded-2xl bg-[#0b1630] border-2 border-sky-500 p-7 flex flex-col justify-between shadow-xl shadow-sky-950/50 relative">
+                <div class="rounded-2xl bg-[#070f24] border-2 border-blue-500 p-7 flex flex-col justify-between shadow-2xl shadow-blue-600/20 relative">
                     <div>
                         <div class="flex items-center justify-between mb-3">
                             <div class="flex items-center gap-2">
                                 <h3 class="text-lg font-bold text-white">Business</h3>
-                                <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-sky-500/20 text-sky-300 border border-sky-500/40">Popular</span>
+                                <span class="text-[13px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-lime-400/15 text-lime-300 border border-lime-400/45">Popular</span>
                             </div>
-                            <span class="text-[11px] font-medium text-sky-300">100 users / year</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-blue-600/25 border border-blue-400/50 text-sm font-extrabold text-white"><span class="text-lime-300 text-base">100</span> users / yr</span>
                         </div>
                         <div class="flex items-baseline gap-2">
                             <span class="text-4xl font-extrabold text-white">$150</span>
-                            <span class="text-xs text-slate-400">/ year</span>
+                            <span class="text-[13px] text-slate-400">/ year</span>
                         </div>
-                        <p class="mt-1.5 text-xs text-emerald-400 font-medium">$1.50 per user annually</p>
-                        <ul class="mt-5 space-y-2 text-xs text-slate-200">
+                        <p class="mt-1.5 text-[13px] text-lime-300 font-semibold">$1.50 per user annually</p>
+                        <ul class="mt-5 space-y-2 text-[13px] text-slate-200">
                             <li>• Up to 100 concurrent PC &amp; Android stations</li>
                             <li>• Full <strong>Master Control Panel</strong> &amp; policy controls</li>
                             <li>• Floating Master Delegation (one license for office)</li>
                             <li>• 1 year of software updates &amp; security patches</li>
                         </ul>
                     </div>
-                    <a href="#checkout-business" class="mt-6 w-full py-3 px-4 text-xs font-bold text-center text-white bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 rounded-xl shadow-lg shadow-sky-500/25 transition-all block">
+                    <a href="#checkout-business" class="mt-6 w-full py-3 px-4 text-[13px] font-bold text-center text-white bg-gradient-to-r from-blue-600 to-blue-500 hover:from-blue-500 hover:to-blue-400 rounded-xl shadow-lg shadow-blue-600/30 transition-all block">
                         Get Business — $150/yr
                     </a>
                 </div>
@@ -587,21 +591,21 @@
                     <div>
                         <div class="flex items-center justify-between mb-3">
                             <h3 class="text-lg font-bold text-white">Professional</h3>
-                            <span class="text-[11px] font-medium text-slate-400">500 users / year</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-sm font-extrabold text-white"><span class="text-blue-400 text-base">500</span> users / yr</span>
                         </div>
                         <div class="flex items-baseline gap-2">
                             <span class="text-4xl font-extrabold text-white">$400</span>
-                            <span class="text-xs text-slate-400">/ year</span>
+                            <span class="text-[13px] text-slate-400">/ year</span>
                         </div>
-                        <p class="mt-1.5 text-xs text-emerald-400 font-medium">$0.80 per user annually</p>
-                        <ul class="mt-5 space-y-2 text-xs text-slate-300">
+                        <p class="mt-1.5 text-[13px] text-lime-300 font-medium">$0.80 per user annually</p>
+                        <ul class="mt-5 space-y-2 text-[13px] text-slate-300">
                             <li>• Up to 500 concurrent PC &amp; Android stations</li>
                             <li>• Everything in Business + multi-department scale</li>
                             <li>• Centralized LAN update push &amp; roster control</li>
                             <li>• 1 year of software updates &amp; security patches</li>
                         </ul>
                     </div>
-                    <a href="#checkout-professional" class="mt-6 w-full py-3 px-4 text-xs font-bold text-center text-white bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-xl transition-all block">
+                    <a href="#checkout-professional" class="mt-6 w-full py-3 px-4 text-[13px] font-bold text-center text-white bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-xl transition-all block">
                         Get Professional — $400/yr
                     </a>
                 </div>
@@ -611,119 +615,119 @@
                     <div>
                         <div class="flex items-center justify-between mb-3">
                             <h3 class="text-lg font-bold text-white">Corporate</h3>
-                            <span class="text-[11px] font-medium text-slate-400">1,000 users / year</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-sm font-extrabold text-white"><span class="text-lime-300 text-base">1,000</span> users / yr</span>
                         </div>
                         <div class="flex items-baseline gap-2">
                             <span class="text-4xl font-extrabold text-white">$600</span>
-                            <span class="text-xs text-slate-400">/ year</span>
+                            <span class="text-[13px] text-slate-400">/ year</span>
                         </div>
-                        <p class="mt-1.5 text-xs text-emerald-400 font-medium">$0.60 per user annually</p>
-                        <ul class="mt-5 space-y-2 text-xs text-slate-300">
+                        <p class="mt-1.5 text-[13px] text-lime-300 font-medium">$0.60 per user annually</p>
+                        <ul class="mt-5 space-y-2 text-[13px] text-slate-300">
                             <li>• Up to 1,000 concurrent PC &amp; Android stations</li>
                             <li>• Everything in Professional at organization scale</li>
-                            <li>• Optional <strong>$400 one-time Lifetime Add-on</strong></li>
+                            <li>• Optional <strong>$400 Lifetime Add-on ($1,000 total: $600 + $400)</strong></li>
                             <li>• 1 year of software updates &amp; security patches</li>
                         </ul>
                     </div>
                     <div class="mt-6 space-y-2">
-                        <a href="#checkout-corporate" class="w-full py-3 px-4 text-xs font-bold text-center text-white bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-xl transition-all block">
+                        <a href="#checkout-corporate" class="w-full py-3 px-4 text-[13px] font-bold text-center text-white bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-xl transition-all block">
                             Get Corporate — $600/yr
                         </a>
-                        <a href="#checkout-corporate-lifetime" class="w-full py-2 px-3 text-[11px] font-semibold text-center text-emerald-300 bg-emerald-950/40 hover:bg-emerald-900/40 border border-emerald-500/30 rounded-lg transition-all block">
-                            + Add Lifetime Access ($400 Once)
+                        <a href="#checkout-corporate-lifetime" class="w-full py-2 px-3 text-[13px] font-semibold text-center text-lime-300 bg-emerald-950/40 hover:bg-emerald-900/40 border border-emerald-500/30 rounded-lg transition-all block">
+                            + Lifetime Access — $1,000 Total ($600 + $400)
                         </a>
                     </div>
                 </div>
             </div>
 
-            <div class="mt-6 rounded-xl bg-slate-900/60 border border-slate-800 px-5 py-4 text-xs text-slate-400 text-center space-y-1.5">
-                <p><strong class="text-white">Five-user Free Edition</strong> also available (<a href="#download" class="text-sky-400 hover:underline">Download Free</a> — no expiration, no credit card).</p>
+            <div class="mt-6 rounded-xl bg-slate-900/60 border border-slate-800 px-5 py-4 text-[13px] text-slate-400 text-center space-y-1.5">
+                <p><strong class="text-white">Five-user Free Edition</strong> also available (<a href="#download" class="text-blue-400 hover:underline">Download Free</a> — no expiration, no credit card).</p>
                 <p>
                     <strong class="text-slate-200">What happens when a plan expires?</strong> Annual plans require renewal to continue active paid seat capacity and updates (otherwise the app falls back to the 5-station Free Edition).
-                    With the <strong class="text-emerald-300">Corporate Lifetime Add-on ($400 once)</strong>, your 1,000-station license runs offline forever with no renewal fee; it includes 1 year of updates from purchase.
+                    With the <strong class="text-lime-300">Corporate Lifetime Add-on ($400 once)</strong>, your 1,000-station license runs offline forever with no renewal fee; it includes 1 year of updates from purchase.
                 </p>
             </div>
         </div>
     </section>
 
     <!-- 8. Trust & Security + Support & Feedback -->
-    <section id="trust" class="py-16 bg-[#080d1e] border-t border-slate-800">
+    <section id="trust" class="py-16 bg-[#060a14] border-t border-slate-800">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-2xl mx-auto mb-10">
-                <h2 class="text-xs font-bold tracking-widest text-sky-400 uppercase">Trust &amp; Security</h2>
-                <p class="mt-2 text-3xl font-extrabold text-white">Transparent Licensing, Verified Builds &amp; Direct Support</p>
+                <h2 class="text-[13px] font-bold tracking-widest text-blue-400 uppercase">Trust &amp; Security</h2>
+                <p class="mt-2 text-3xl font-extrabold text-white">Transparent Licensing &amp; Direct Support</p>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
                 <div class="p-5 rounded-2xl bg-slate-900/70 border border-slate-800">
                     <div class="text-sm font-bold text-white mb-1">🔒 Local-Only Security</div>
-                    <p class="text-xs text-slate-400 leading-relaxed">LAN traffic uses <strong>AES-256-GCM</strong> (PBKDF2-HMAC-SHA256, 100k iterations). Zero messages or files touch the cloud; website forms only process license/support requests.</p>
-                    <a href="privacy-policy.html" class="inline-block mt-2 text-xs text-sky-400 hover:underline">Privacy Policy →</a>
+                    <p class="text-[13px] text-slate-400 leading-relaxed">LAN traffic uses <strong>AES-256-GCM</strong> (PBKDF2-HMAC-SHA256, 100k iterations). Zero messages or files touch the cloud; website forms only process license/support requests.</p>
+                    <a href="privacy-policy.html" class="inline-block mt-2 text-[13px] text-blue-400 hover:underline">Privacy Policy →</a>
                 </div>
                 <div class="p-5 rounded-2xl bg-slate-900/70 border border-slate-800">
                     <div class="text-sm font-bold text-white mb-1">🔑 Offline Licensing</div>
-                    <p class="text-xs text-slate-400 leading-relaxed">Signed Ed25519 keys activate 100% offline with hardware binding and no telemetry or cloud check-ins.</p>
-                    <a href="eula.html" class="inline-block mt-2 text-xs text-sky-400 hover:underline">EULA Terms →</a>
+                    <p class="text-[13px] text-slate-400 leading-relaxed">Signed Ed25519 keys activate 100% offline with hardware binding and no telemetry or cloud check-ins.</p>
+                    <a href="eula.html" class="inline-block mt-2 text-[13px] text-blue-400 hover:underline">EULA Terms →</a>
                 </div>
                 <div class="p-5 rounded-2xl bg-slate-900/70 border border-slate-800">
                     <div class="text-sm font-bold text-white mb-1">✅ Verified Authenticity</div>
-                    <p class="text-xs text-slate-400 leading-relaxed">Published on Microsoft Store with SHA-256 checksums for every direct Windows &amp; Android release.</p>
-                    <a href="#download" class="inline-block mt-2 text-xs text-sky-400 hover:underline">Verify Checksums →</a>
+                    <p class="text-[13px] text-slate-400 leading-relaxed">Published on Microsoft Store with SHA-256 checksums for every direct Windows &amp; Android release.</p>
+                    <a href="#download" class="inline-block mt-2 text-[13px] text-blue-400 hover:underline">Verify Checksums →</a>
                 </div>
                 <div class="p-5 rounded-2xl bg-slate-900/70 border border-slate-800">
                     <div class="text-sm font-bold text-white mb-1">↩️ Clear Refund Policy</div>
-                    <p class="text-xs text-slate-400 leading-relaxed">Test free with up to 5 users first. Straightforward refund terms backed by Paddle Merchant of Record.</p>
-                    <a href="refund-policy.html" class="inline-block mt-2 text-xs text-sky-400 hover:underline">Refund Policy →</a>
+                    <p class="text-[13px] text-slate-400 leading-relaxed">Test free with up to 5 users first. Straightforward refund terms backed by Paddle Merchant of Record.</p>
+                    <a href="refund-policy.html" class="inline-block mt-2 text-[13px] text-blue-400 hover:underline">Refund Policy →</a>
                 </div>
             </div>
 
             <div id="contact" class="max-w-3xl mx-auto">
                 <div class="text-center mb-5">
                     <h3 class="text-xl font-bold text-white">Questions or Feedback?</h3>
-                    <p class="text-xs text-slate-400 mt-1">Message us directly below or email <a href="mailto:aerolanmessenger@gmail.com" class="text-sky-400 hover:underline">aerolanmessenger@gmail.com</a>.</p>
+                    <p class="text-[13px] text-slate-400 mt-1">Message us directly below or email <a href="mailto:aerolanmessenger@gmail.com" class="text-blue-400 hover:underline">aerolanmessenger@gmail.com</a>.</p>
                 </div>
-                <form id="contactForm" class="rounded-2xl bg-[#0c142b] border border-slate-800 p-6 sm:p-8 space-y-5 shadow-xl">
+                <form id="contactForm" class="rounded-2xl bg-[#080d1a] border border-slate-800 p-6 sm:p-8 space-y-5 shadow-xl">
                 <div>
-                    <label for="contactName" class="block text-xs font-semibold text-slate-300 mb-1.5">Name</label>
+                    <label for="contactName" class="block text-[13px] font-semibold text-slate-300 mb-1.5">Name</label>
                     <input id="contactName" name="name" type="text" required placeholder="Your full name"
-                        class="w-full rounded-xl bg-slate-950 border border-slate-700/80 px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-sky-500 transition-colors">
+                        class="w-full rounded-xl bg-[#03050a] border border-slate-700/80 px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-blue-500 transition-colors">
                 </div>
                 <div>
-                    <label for="contactEmail" class="block text-xs font-semibold text-slate-300 mb-1.5">Email Address</label>
+                    <label for="contactEmail" class="block text-[13px] font-semibold text-slate-300 mb-1.5">Email Address</label>
                     <input id="contactEmail" name="email" type="email" required placeholder="you@company.com"
-                        class="w-full rounded-xl bg-slate-950 border border-slate-700/80 px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-sky-500 transition-colors">
+                        class="w-full rounded-xl bg-[#03050a] border border-slate-700/80 px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-blue-500 transition-colors">
                 </div>
                 <div>
-                    <label for="contactQuery" class="block text-xs font-semibold text-slate-300 mb-1.5">Query</label>
+                    <label for="contactQuery" class="block text-[13px] font-semibold text-slate-300 mb-1.5">Query</label>
                     <textarea id="contactQuery" name="query" rows="4" required placeholder="Write your question or feedback..."
-                        class="w-full rounded-xl bg-slate-950 border border-slate-700/80 px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-sky-500 transition-colors resize-y"></textarea>
+                        class="w-full rounded-xl bg-[#03050a] border border-slate-700/80 px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-blue-500 transition-colors resize-y"></textarea>
                 </div>
                 <div style="position:absolute;left:-9999px;opacity:0;height:0;overflow:hidden;" aria-hidden="true">
                     <label for="contactWebsite">Website</label>
                     <input id="contactWebsite" name="website" type="text" tabindex="-1" autocomplete="off" />
                 </div>
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
-                    <button type="submit" class="px-7 py-3 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white font-bold text-sm shadow-lg shadow-sky-500/20 transition-all">
+                    <button type="submit" class="px-7 py-3 rounded-xl bg-gradient-to-r from-blue-600 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white font-bold text-sm shadow-lg shadow-sky-500/20 transition-all">
                         Submit
                     </button>
-                    <span class="text-[11px] text-slate-400">Direct email: <a href="mailto:aerolanmessenger@gmail.com" class="text-sky-400 hover:underline">aerolanmessenger@gmail.com</a></span>
+                    <span class="text-[13px] text-slate-400">Direct email: <a href="mailto:aerolanmessenger@gmail.com" class="text-blue-400 hover:underline">aerolanmessenger@gmail.com</a></span>
                 </div>
-                <div id="contactFormStatus" class="hidden rounded-xl bg-emerald-950/50 border border-emerald-500/40 px-4 py-3 text-xs text-emerald-300"></div>
+                <div id="contactFormStatus" class="hidden rounded-xl bg-emerald-950/50 border border-emerald-500/40 px-4 py-3 text-[13px] text-lime-300"></div>
             </form>
 
-                <details id="review-bonus" class="mt-6 rounded-2xl bg-[#0c142b] border border-emerald-500/30 px-6 py-4">
-                    <summary class="text-sm font-bold text-emerald-400 cursor-pointer text-center list-none">★ Paid Customer? Share an Honest Review for +20% Free Bonus Seats ▾</summary>
+                <details id="review-bonus" class="mt-6 rounded-2xl bg-[#080d1a] border border-emerald-500/30 px-6 py-4">
+                    <summary class="text-sm font-bold text-lime-300 cursor-pointer text-center list-none">★ Paid Customer? Share an Honest Review for +20% Free Bonus Seats ▾</summary>
                     <div class="mt-4 pt-4 border-t border-slate-800">
-                        <p class="text-xs text-slate-400 mb-4 text-center">Leave an honest review on Microsoft Store, Google Play, or here (regardless of rating). Starter: 25→30 • Business: 100→120 • Pro: 500→600 • Corporate: 1,000→1,200 seats.</p>
-                        <form id="reviewBonusForm" class="rounded-2xl bg-[#0c142b] border border-emerald-500/30 p-6 sm:p-8 space-y-4 shadow-xl">
+                        <p class="text-[13px] text-slate-400 mb-4 text-center">Leave an honest review on Microsoft Store, Google Play, or here (regardless of rating). Starter: 25→30 • Business: 100→120 • Pro: 500→600 • Corporate: 1,000→1,200 seats.</p>
+                        <form id="reviewBonusForm" class="rounded-2xl bg-[#080d1a] border border-emerald-500/30 p-6 sm:p-8 space-y-4 shadow-xl">
                 <div class="grid sm:grid-cols-2 gap-4">
                     <div>
-                        <label for="rbEmail" class="block text-xs font-semibold text-slate-300 mb-1.5">Your Email</label>
+                        <label for="rbEmail" class="block text-[13px] font-semibold text-slate-300 mb-1.5">Your Email</label>
                         <input id="rbEmail" name="email" type="email" required placeholder="you@company.com"
                             class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500">
                     </div>
                     <div>
-                        <label for="rbPlatform" class="block text-xs font-semibold text-slate-300 mb-1.5">Where Did You Review?</label>
+                        <label for="rbPlatform" class="block text-[13px] font-semibold text-slate-300 mb-1.5">Where Did You Review?</label>
                         <select id="rbPlatform" name="platform"
                             class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-500">
                             <option value="Microsoft Store">Microsoft Store</option>
@@ -733,41 +737,41 @@
                     </div>
                 </div>
                 <div>
-                    <label for="rbLicenseKey" class="block text-xs font-semibold text-slate-300 mb-1.5">Current Paid License Key</label>
+                    <label for="rbLicenseKey" class="block text-[13px] font-semibold text-slate-300 mb-1.5">Current Paid License Key</label>
                     <input id="rbLicenseKey" name="license_key" type="text" required placeholder="AERO-LIC-..."
-                        class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3.5 py-2.5 text-xs font-mono text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500">
+                        class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3.5 py-2.5 text-[13px] font-mono text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500">
                 </div>
                 <div class="grid sm:grid-cols-2 gap-4">
                     <div>
-                        <label for="rbReviewerName" class="block text-xs font-semibold text-slate-300 mb-1.5">Reviewer / Display Name <span class="text-slate-500">(optional)</span></label>
+                        <label for="rbReviewerName" class="block text-[13px] font-semibold text-slate-300 mb-1.5">Reviewer / Display Name <span class="text-slate-500">(optional)</span></label>
                         <input id="rbReviewerName" name="reviewer_name" type="text" placeholder="Name used on review"
                             class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500">
                     </div>
                     <div>
-                        <label for="rbLink" class="block text-xs font-semibold text-slate-300 mb-1.5">Review Link <span class="text-slate-500">(optional)</span></label>
+                        <label for="rbLink" class="block text-[13px] font-semibold text-slate-300 mb-1.5">Review Link <span class="text-slate-500">(optional)</span></label>
                         <input id="rbLink" name="review_link" type="url" placeholder="https://..."
                             class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500">
                     </div>
                 </div>
                 <div>
-                    <label for="rbText" class="block text-xs font-semibold text-slate-300 mb-1.5">Your Review Text</label>
+                    <label for="rbText" class="block text-[13px] font-semibold text-slate-300 mb-1.5">Your Review Text</label>
                     <textarea id="rbText" name="review_text" rows="3" required minlength="15" placeholder="Paste your review or share your honest experience with Aero LAN Messenger..."
                         class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500"></textarea>
                 </div>
                 <div class="hidden" aria-hidden="true">
                     <input id="rbWebsite" name="website" type="text" tabindex="-1" autocomplete="off">
                 </div>
-                <label class="flex items-start gap-2.5 text-xs text-slate-400 cursor-pointer">
+                <label class="flex items-start gap-2.5 text-[13px] text-slate-400 cursor-pointer">
                     <input id="rbAllowPublish" type="checkbox" class="mt-0.5 rounded border-slate-700 bg-slate-900 text-emerald-500">
                     <span>Allow Aero LAN Messenger to feature my review on the website (optional).</span>
                 </label>
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
-                    <span class="text-[11px] text-slate-500">One claim per paid license. Verified manually within 24 hours.</span>
+                    <span class="text-[13px] text-slate-500">One claim per paid license. Verified manually within 24 hours.</span>
                     <button type="submit" class="px-6 py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white text-sm font-bold shadow-lg shadow-emerald-500/20 transition-all cursor-pointer">
                         Claim +20% Bonus Seats
                     </button>
                 </div>
-                <div id="reviewBonusStatus" class="hidden rounded-xl bg-emerald-950/50 border border-emerald-500/40 px-4 py-3 text-xs text-emerald-300"></div>
+                <div id="reviewBonusStatus" class="hidden rounded-xl bg-emerald-950/50 border border-emerald-500/40 px-4 py-3 text-[13px] text-lime-300"></div>
             </form>
                     </div>
                 </details>
@@ -779,33 +783,33 @@
     <section id="faq" class="py-16 bg-slate-900/40 border-t border-slate-800">
         <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-10">
-                <h2 class="text-xs font-bold tracking-widest text-sky-400 uppercase">FAQ</h2>
+                <h2 class="text-[13px] font-bold tracking-widest text-blue-400 uppercase">FAQ</h2>
                 <p class="mt-2 text-3xl font-extrabold text-white">Common Questions</p>
             </div>
             <div class="space-y-3">
-                <details class="rounded-xl bg-[#0c142b] border border-slate-800 p-4">
+                <details class="rounded-xl bg-[#080d1a] border border-slate-800 p-4">
                     <summary class="font-semibold text-sm text-white cursor-pointer">Does Aero work with no internet connection?</summary>
-                    <p class="mt-2 text-xs text-slate-400 leading-relaxed">Yes. As long as your computers and phones are on the same local Wi-Fi or office network, chat, calls, screen sharing, and file transfers work completely offline.</p>
+                    <p class="mt-2 text-[13px] text-slate-400 leading-relaxed">Yes. As long as your computers and phones are on the same local Wi-Fi or office network, chat, calls, screen sharing, and file transfers work completely offline.</p>
                 </details>
-                <details class="rounded-xl bg-[#0c142b] border border-slate-800 p-4">
+                <details class="rounded-xl bg-[#080d1a] border border-slate-800 p-4">
                     <summary class="font-semibold text-sm text-white cursor-pointer">Do I need to install a server?</summary>
-                    <p class="mt-2 text-xs text-slate-400 leading-relaxed">No. Aero is peer-to-peer — just install it on each device, use the same workspace passphrase (or scan the QR code on Android), and devices appear automatically.</p>
+                    <p class="mt-2 text-[13px] text-slate-400 leading-relaxed">No. Aero is peer-to-peer — just install it on each device, use the same workspace passphrase (or scan the QR code on Android), and devices appear automatically.</p>
                 </details>
-                <details class="rounded-xl bg-[#0c142b] border border-slate-800 p-4">
+                <details class="rounded-xl bg-[#080d1a] border border-slate-800 p-4">
                     <summary class="font-semibold text-sm text-white cursor-pointer">How does the free trial work?</summary>
-                    <p class="mt-2 text-xs text-slate-400 leading-relaxed">The Free Edition works forever for up to 5 concurrent stations with no credit card required, so you can fully test speed, calls, and security before buying.</p>
+                    <p class="mt-2 text-[13px] text-slate-400 leading-relaxed">The Free Edition works forever for up to 5 concurrent stations with no credit card required, so you can fully test speed, calls, and security before buying.</p>
                 </details>
-                <details class="rounded-xl bg-[#0c142b] border border-slate-800 p-4">
+                <details class="rounded-xl bg-[#080d1a] border border-slate-800 p-4">
                     <summary class="font-semibold text-sm text-white cursor-pointer">Can Windows PCs and Android phones talk to each other?</summary>
-                    <p class="mt-2 text-xs text-slate-400 leading-relaxed">Yes. Windows and Android connect directly on the same LAN for messaging, file sharing, voice/video calls, replies, and emoji reactions.</p>
+                    <p class="mt-2 text-[13px] text-slate-400 leading-relaxed">Yes. Windows and Android connect directly on the same LAN for messaging, file sharing, voice/video calls, replies, and emoji reactions.</p>
                 </details>
-                <details class="rounded-xl bg-[#0c142b] border border-slate-800 p-4">
+                <details class="rounded-xl bg-[#080d1a] border border-slate-800 p-4">
                     <summary class="font-semibold text-sm text-white cursor-pointer">How do I activate a paid license?</summary>
-                    <p class="mt-2 text-xs text-slate-400 leading-relaxed">After checkout, you receive a signed AERO-LIC key instantly. Paste it into the Master PC (or any station) — it activates completely offline.</p>
+                    <p class="mt-2 text-[13px] text-slate-400 leading-relaxed">After checkout, you receive a signed AERO-LIC key instantly. Paste it into the Master PC (or any station) — it activates completely offline.</p>
                 </details>
-                <details class="rounded-xl bg-[#0c142b] border border-slate-800 p-4">
+                <details class="rounded-xl bg-[#080d1a] border border-slate-800 p-4">
                     <summary class="font-semibold text-sm text-white cursor-pointer">What if a device does not appear on my network?</summary>
-                    <p class="mt-2 text-xs text-slate-400 leading-relaxed">Make sure devices are on the same Wi-Fi/subnet (not a guest network with AP isolation) and allow Aero through Windows Firewall. See the <a href="guide.html" class="text-sky-400 hover:underline">Setup Guide</a> for step-by-step help.</p>
+                    <p class="mt-2 text-[13px] text-slate-400 leading-relaxed">Make sure devices are on the same Wi-Fi/subnet (not a guest network with AP isolation) and allow Aero through Windows Firewall. See the <a href="guide.html" class="text-blue-400 hover:underline">Setup Guide</a> for step-by-step help.</p>
                 </details>
             </div>
         </div>
@@ -819,7 +823,7 @@
                 Install in under a minute on up to <strong class="text-white">5 stations free forever</strong> — no credit card required.
             </p>
             <div class="mt-8 flex flex-col sm:flex-row flex-wrap items-center justify-center gap-4">
-                <a href="https://apps.microsoft.com/detail/9mtt771bp57b" target="_blank" rel="noopener noreferrer" class="px-9 py-4 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white font-bold text-sm shadow-xl shadow-sky-500/30 flex items-center justify-center gap-2.5 transition-all">
+                <a href="https://apps.microsoft.com/detail/9mtt771bp57b" target="_blank" rel="noopener noreferrer" class="px-9 py-4 rounded-xl bg-gradient-to-r from-blue-600 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white font-bold text-sm shadow-xl shadow-sky-500/30 flex items-center justify-center gap-2.5 transition-all">
                     <svg class="w-4 h-4 shrink-0" viewBox="0 0 21 21" fill="none" aria-hidden="true"><rect x="1" y="1" width="9" height="9" fill="#F25022"/><rect x="11" y="1" width="9" height="9" fill="#7FBA00"/><rect x="1" y="11" width="9" height="9" fill="#00A4EF"/><rect x="11" y="11" width="9" height="9" fill="#FFB900"/></svg>
                     <span>Get it from Microsoft (Recommended)</span>
                 </a>
@@ -829,38 +833,46 @@
                 <a href="https://github.com/engrkamran409-create/aero-lan-messenger/releases/download/v1.7.4/Aero_LAN_Messenger_Android_v1.7.4.apk" class="px-7 py-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm transition-all">
                     Android App v1.7.4 (.apk)
                 </a>
+                <a href="#pricing" class="px-7 py-4 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-blue-300 font-bold text-sm transition-all">
+                    View Pricing
+                </a>
             </div>
 
             <details class="mt-8 max-w-2xl mx-auto text-left rounded-xl bg-slate-900/80 border border-slate-800 px-5 py-3.5">
-                <summary class="text-xs font-semibold text-slate-300 cursor-pointer text-center list-none">IT Admin: SHA-256 Checksums &amp; Setup Guide ▾</summary>
-                <div class="mt-3 pt-3 border-t border-slate-800 text-[11px] text-slate-400 space-y-2">
-                    <div>Windows (<code class="text-sky-300">Aero_LAN_Messenger_Setup.exe</code>):</div>
-                    <div class="bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 font-mono text-sky-300 break-all select-all">A56836FE3A9DDAECD2189D75A7A37936DE8A36562511FC18F8B9003D416DB7AA</div>
-                    <div>Android (<code class="text-emerald-300">Aero_LAN_Messenger_Android_v1.7.4.apk</code>):</div>
-                    <div class="bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 font-mono text-emerald-300 break-all select-all">4B454D7B688F0BAD6D18953BC93EEA768B602D527FF20257B36A40760F3FA2E3</div>
-                    <div class="pt-1"><a href="guide.html" class="text-sky-400 hover:underline font-semibold">Open Complete Setup Guide →</a></div>
+                <summary class="text-[13px] font-semibold text-slate-300 cursor-pointer text-center list-none">IT Admin: SHA-256 Checksums &amp; Setup Guide ▾</summary>
+                <div class="mt-3 pt-3 border-t border-slate-800 text-[13px] text-slate-400 space-y-2">
+                    <div>Windows (<code class="text-blue-300">Aero_LAN_Messenger_Setup.exe</code>):</div>
+                    <div class="bg-[#03050a] border border-slate-800 rounded-lg px-3 py-2 font-mono text-blue-300 break-all select-all">A56836FE3A9DDAECD2189D75A7A37936DE8A36562511FC18F8B9003D416DB7AA</div>
+                    <div>Android (<code class="text-lime-300">Aero_LAN_Messenger_Android_v1.7.4.apk</code>):</div>
+                    <div class="bg-[#03050a] border border-slate-800 rounded-lg px-3 py-2 font-mono text-lime-300 break-all select-all">4B454D7B688F0BAD6D18953BC93EEA768B602D527FF20257B36A40760F3FA2E3</div>
+                    <div class="pt-1"><a href="guide.html" class="text-blue-400 hover:underline font-semibold">Open Complete Setup Guide →</a></div>
                 </div>
             </details>
         </div>
     </section>
 
-    <footer class="bg-[#070b18] border-t border-slate-800/80 py-12 pb-24 md:pb-12">
+    <footer class="bg-[#03050a] border-t border-slate-800/80 py-12 pb-24 md:pb-12">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
             <div class="flex items-center gap-3">
                 <img src="aero_logo.svg" alt="Aero LAN Messenger Logo" width="32" height="32" loading="lazy" class="w-8 h-8 object-contain">
                 <span class="font-bold text-white text-sm">Aero LAN Messenger</span>
-                <span class="text-xs text-slate-500">© 2026 Aero Communications Inc. All rights reserved.</span>
+                <span class="text-[13px] text-slate-500">© 2026 Aero Communications Inc. All rights reserved.</span>
             </div>
 
-            <div class="flex flex-wrap items-center justify-center md:justify-end gap-x-5 gap-y-2 text-xs text-slate-400">
+            <div class="flex flex-wrap items-center justify-center md:justify-end gap-x-5 gap-y-2 text-[13px] text-slate-400">
                 <a href="#features" class="hover:text-white transition-colors">Features</a>
                 <a href="#comparison" class="hover:text-white transition-colors">Why Aero?</a>
                 <a href="#pricing" class="hover:text-white transition-colors">Pricing</a>
                 <a href="#download" class="hover:text-white transition-colors">Download</a>
-                <button type="button" data-open-modal="modal-eula" class="hover:text-sky-400 transition-colors">EULA</button>
+                <button type="button" data-open-modal="modal-eula" class="hover:text-blue-400 transition-colors">EULA</button>
                 <a href="refund-policy.html" class="hover:text-rose-400 transition-colors">Refund Policy</a>
                 <button type="button" data-open-modal="modal-privacy" class="hover:text-indigo-400 transition-colors">Privacy Policy</button>
-                <a href="mailto:aerolanmessenger@gmail.com" class="text-sky-400 hover:underline font-semibold">aerolanmessenger@gmail.com</a>
+                <span class="inline-flex items-center gap-1.5">
+                    <a href="mailto:aerolanmessenger@gmail.com" class="text-blue-400 hover:underline font-semibold">aerolanmessenger@gmail.com</a>
+                    <button type="button" id="copyFooterEmailBtn" title="Copy email address" aria-label="Copy email address" class="p-1 rounded hover:bg-slate-800 text-slate-400 hover:text-white transition-colors cursor-pointer">
+                        <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+                    </button>
+                </span>
             </div>
         </div>
     </footer>
@@ -868,17 +880,17 @@
     <!-- Native Accessible Modals for EULA, Refund, and Privacy -->
     
     <!-- Modal: EULA -->
-    <dialog id="modal-eula" aria-labelledby="modal-eula-title" closedby="any" class="max-w-3xl w-[92vw] max-h-[85vh] rounded-3xl bg-[#0c142b] border border-slate-700 text-slate-100 p-0 overflow-hidden shadow-2xl">
+    <dialog id="modal-eula" aria-labelledby="modal-eula-title" closedby="any" class="max-w-3xl w-[92vw] max-h-[85vh] rounded-3xl bg-[#080d1a] border border-slate-700 text-slate-100 p-0 overflow-hidden shadow-2xl">
         <div class="p-6 sm:p-8 flex items-center justify-between border-b border-slate-800 bg-slate-900/60 sticky top-0 z-10 backdrop-blur">
             <div>
-                <span class="text-[10px] font-bold tracking-widest text-sky-400 uppercase">License Agreement</span>
+                <span class="text-[13px] font-bold tracking-widest text-blue-400 uppercase">License Agreement</span>
                 <h3 id="modal-eula-title" class="text-xl font-extrabold text-white">End-User License Agreement (EULA)</h3>
             </div>
             <button type="button" data-close-modal="modal-eula" aria-label="Close dialog" class="w-8 h-8 rounded-lg bg-slate-800 text-slate-400 hover:text-white hover:bg-slate-700 flex items-center justify-center text-sm font-bold transition-colors">
                 ✕
             </button>
         </div>
-        <div class="p-6 sm:p-8 overflow-y-auto space-y-4 text-xs text-slate-300 leading-relaxed max-h-[calc(85vh-140px)]">
+        <div class="p-6 sm:p-8 overflow-y-auto space-y-4 text-[13px] text-slate-300 leading-relaxed max-h-[calc(85vh-140px)]">
             <p><strong>1. License Grant:</strong> Aero Communications Inc. grants you a non-exclusive, non-transferable license to install and run Aero LAN Messenger across your local network within your purchased concurrent station capacity and term.</p>
             <p><strong>2. Concurrency Tiers:</strong> Free Trial ($0) supports up to 5 concurrent stations (no expiration). Annual plans: <strong>Starter</strong> ($49/yr, 25 stations), <strong>Business</strong> ($150/yr, 100 stations with Master Control Panel &amp; Floating Master Delegation), <strong>Professional</strong> ($400/yr, 500 stations), and <strong>Corporate</strong> ($600/yr, 1,000 stations). Optional <strong>Corporate Lifetime Add-on</strong> ($400 one-time) removes annual renewal for 1,000 stations.</p>
             <p><strong>3. Updates &amp; Lifetime Access:</strong> Annual plans include 1 year of software updates, security patches, and active license validity per billing term. The Corporate Lifetime Add-on grants perpetual offline rights to run the software indefinitely with no annual renewal fee (includes 1 year of updates from purchase; installed versions remain permanently usable thereafter).</p>
@@ -886,74 +898,74 @@
             <p><strong>5. Restrictions:</strong> Reverse-engineering, decompilation, or unauthorized public distribution of cryptographic keys is strictly prohibited.</p>
         </div>
         <div class="p-4 sm:p-6 border-t border-slate-800 bg-slate-900/40 flex items-center justify-between">
-            <a href="eula.html" target="_blank" class="text-xs text-sky-400 hover:underline">Open in Dedicated Full Page ↗</a>
-            <button type="button" data-close-modal="modal-eula" class="px-5 py-2 rounded-xl bg-sky-500 text-white font-bold text-xs hover:bg-sky-400 transition-colors">
+            <a href="eula.html" target="_blank" class="text-[13px] text-blue-400 hover:underline">Open in Dedicated Full Page ↗</a>
+            <button type="button" data-close-modal="modal-eula" class="px-5 py-2 rounded-xl bg-sky-500 text-white font-bold text-[13px] hover:bg-sky-400 transition-colors">
                 I Understand & Close
             </button>
         </div>
     </dialog>
 
     <!-- Modal: Privacy Policy -->
-    <dialog id="modal-privacy" aria-labelledby="modal-privacy-title" closedby="any" class="max-w-3xl w-[92vw] max-h-[85vh] rounded-3xl bg-[#0c142b] border border-slate-700 text-slate-100 p-0 overflow-hidden shadow-2xl">
+    <dialog id="modal-privacy" aria-labelledby="modal-privacy-title" closedby="any" class="max-w-3xl w-[92vw] max-h-[85vh] rounded-3xl bg-[#080d1a] border border-slate-700 text-slate-100 p-0 overflow-hidden shadow-2xl">
         <div class="p-6 sm:p-8 flex items-center justify-between border-b border-slate-800 bg-slate-900/60 sticky top-0 z-10 backdrop-blur">
             <div>
-                <span class="text-[10px] font-bold tracking-widest text-indigo-400 uppercase">Privacy & Data Governance</span>
+                <span class="text-[13px] font-bold tracking-widest text-indigo-400 uppercase">Privacy & Data Governance</span>
                 <h3 id="modal-privacy-title" class="text-xl font-extrabold text-white">Zero-Knowledge Privacy Policy</h3>
             </div>
             <button type="button" data-close-modal="modal-privacy" aria-label="Close dialog" class="w-8 h-8 rounded-lg bg-slate-800 text-slate-400 hover:text-white hover:bg-slate-700 flex items-center justify-center text-sm font-bold transition-colors">
                 ✕
             </button>
         </div>
-        <div class="p-6 sm:p-8 overflow-y-auto space-y-4 text-xs text-slate-300 leading-relaxed max-h-[calc(85vh-140px)]">
+        <div class="p-6 sm:p-8 overflow-y-auto space-y-4 text-[13px] text-slate-300 leading-relaxed max-h-[calc(85vh-140px)]">
             <p><strong>1. Zero Data Collection:</strong> Aero LAN Messenger desktop software collects zero user communications, zero messages, zero audio clips, zero files, and zero metadata. Zero bytes are transmitted to any cloud server.</p>
             <p><strong>2. Local Security:</strong> All communication between devices is encrypted using <strong>AES-256-GCM</strong> with keys derived via <strong>PBKDF2-HMAC-SHA256</strong> (100,000 iterations), and offline license keys are signed with <strong>Ed25519</strong>. Chat logs and settings stay strictly on your own devices.</p>
             <p><strong>3. View-Once RAM Files:</strong> Ephemeral files transmitted in View-Once mode reside only in volatile RAM and leave zero persistent trace on disk.</p>
             <p><strong>4. Website Purchases &amp; Feedback Form:</strong> The desktop and mobile apps themselves transmit zero messages or files to the cloud. However, when you purchase a license or submit the contact form on <code>aerolanmessenger.com</code>, your order/contact details (name, email, organization, optional hardware MAC hash, or inquiry text) are processed by Paddle (Merchant of Record), Cloudflare Workers, and Resend to deliver your license key or reply to your message. Feedback submissions are retained for 90 days and then automatically deleted.</p>
         </div>
         <div class="p-4 sm:p-6 border-t border-slate-800 bg-slate-900/40 flex items-center justify-between">
-            <a href="privacy-policy.html" target="_blank" class="text-xs text-indigo-400 hover:underline">Open in Dedicated Full Page ↗</a>
-            <button type="button" data-close-modal="modal-privacy" class="px-5 py-2 rounded-xl bg-indigo-500 text-white font-bold text-xs hover:bg-indigo-400 transition-colors">
+            <a href="privacy-policy.html" target="_blank" class="text-[13px] text-indigo-400 hover:underline">Open in Dedicated Full Page ↗</a>
+            <button type="button" data-close-modal="modal-privacy" class="px-5 py-2 rounded-xl bg-indigo-500 text-white font-bold text-[13px] hover:bg-indigo-400 transition-colors">
                 Close
             </button>
         </div>
     </dialog>
 
     <!-- Modal: MAC-Bound License Checkout (Paddle Sandbox) -->
-    <dialog id="macCheckoutModal" aria-labelledby="mac-checkout-title" closedby="any" class="max-w-lg w-[92vw] rounded-3xl bg-[#0c142b] border border-slate-700 text-slate-100 p-0 overflow-hidden shadow-2xl">
+    <dialog id="macCheckoutModal" aria-labelledby="mac-checkout-title" closedby="any" class="max-w-lg w-[92vw] rounded-3xl bg-[#080d1a] border border-slate-700 text-slate-100 p-0 overflow-hidden shadow-2xl">
         <div class="p-6 flex items-center justify-between border-b border-slate-800 bg-slate-900/70">
             <div>
-                <span class="text-[10px] font-bold tracking-widest text-sky-400 uppercase">Offline Hardware-Bound License</span>
+                <span class="text-[13px] font-bold tracking-widest text-blue-400 uppercase">Offline Hardware-Bound License</span>
                 <h3 id="mac-checkout-title" class="text-lg font-extrabold text-white">Activate Organization License</h3>
             </div>
             <button type="button" data-close-modal="macCheckoutModal" aria-label="Close dialog" class="w-8 h-8 rounded-lg bg-slate-800 text-slate-400 hover:text-white hover:bg-slate-700 flex items-center justify-center text-sm font-bold transition-colors">
                 ✕
             </button>
         </div>
-        <form id="macCheckoutForm" class="p-6 space-y-4 text-xs">
-            <div id="checkoutTierSummary" class="rounded-xl bg-sky-950/40 border border-sky-500/30 p-3 text-sky-200 font-semibold"></div>
+        <form id="macCheckoutForm" class="p-6 space-y-4 text-[13px]">
+            <div id="checkoutTierSummary" class="rounded-xl bg-sky-950/40 border border-blue-500/30 p-3 text-sky-200 font-semibold"></div>
 
             <div>
                 <label for="checkoutOrgInput" class="block text-slate-300 font-bold mb-1">Organization / Company Name</label>
-                <input id="checkoutOrgInput" type="text" required placeholder="e.g. Acme Engineering Pvt Ltd" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:border-sky-500" />
+                <input id="checkoutOrgInput" type="text" required placeholder="e.g. Acme Engineering Pvt Ltd" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:border-blue-500" />
             </div>
 
             <div>
                 <label for="checkoutEmailInput" class="block text-slate-300 font-bold mb-1">Delivery Email Address</label>
-                <input id="checkoutEmailInput" type="email" required placeholder="admin@yourcompany.com" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:border-sky-500" />
+                <input id="checkoutEmailInput" type="email" required placeholder="admin@yourcompany.com" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:border-blue-500" />
             </div>
 
             <div>
                 <label for="checkoutMacInput" class="block text-slate-300 font-bold mb-1">Master PC MAC Address <span class="text-rose-400">*</span></label>
-                <input id="checkoutMacInput" type="text" required placeholder="AA:BB:CC:DD:EE:FF" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2.5 font-mono text-white placeholder-slate-500 focus:outline-none focus:border-sky-500 uppercase" />
-                <p class="mt-1.5 text-[11px] text-slate-400">Run <code class="text-sky-300">getmac</code> in Windows Command Prompt on your Master PC. Your license is cryptographically bound to its salted SHA-256 hash.</p>
+                <input id="checkoutMacInput" type="text" required placeholder="AA:BB:CC:DD:EE:FF" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2.5 font-mono text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 uppercase" />
+                <p class="mt-1.5 text-[13px] text-slate-400">Run <code class="text-blue-300">getmac</code> in Windows Command Prompt on your Master PC. Your license is cryptographically bound to its salted SHA-256 hash.</p>
             </div>
 
             <div id="checkoutError" class="hidden rounded-lg bg-rose-950/60 border border-rose-500/40 px-3 py-2 text-rose-300 font-semibold"></div>
 
             <div id="licenseResultBox" class="hidden rounded-xl bg-emerald-950/50 border border-emerald-500/40 p-4 space-y-2">
-                <div class="text-emerald-300 font-bold">✅ Payment Confirmed — Your Offline License Key:</div>
-                <textarea id="issuedLicenseText" readonly rows="4" class="w-full rounded-lg bg-slate-950 border border-slate-800 p-2 font-mono text-[11px] text-sky-300 select-all"></textarea>
-                <button type="button" id="copyIssuedLicenseBtn" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[11px]">📋 Copy License Key</button>
+                <div class="text-lime-300 font-bold">✅ Payment Confirmed — Your Offline License Key:</div>
+                <textarea id="issuedLicenseText" readonly rows="4" class="w-full rounded-lg bg-[#03050a] border border-slate-800 p-2 font-mono text-[13px] text-blue-300 select-all"></textarea>
+                <button type="button" id="copyIssuedLicenseBtn" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[13px]">📋 Copy License Key</button>
             </div>
 
             <div class="pt-2 flex items-center justify-end gap-2">
@@ -968,8 +980,8 @@
     <script src="script.js"></script>
 
     <!-- Persistent Mobile Download Bar -->
-    <div class="fixed bottom-0 inset-x-0 z-40 md:hidden bg-slate-950/95 backdrop-blur border-t border-slate-800 px-4 py-3">
-        <a href="#download" class="w-full py-3 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 text-white text-sm font-bold text-center shadow-lg shadow-sky-500/25 block">
+    <div class="fixed bottom-0 inset-x-0 z-40 md:hidden bg-[#03050a]/95 backdrop-blur border-t border-slate-800 px-4 py-3">
+        <a href="#download" class="w-full py-3 rounded-xl bg-gradient-to-r from-blue-600 to-blue-600 text-white text-sm font-bold text-center shadow-lg shadow-sky-500/25 block">
             Download Free (5 Users)
         </a>
     </div>

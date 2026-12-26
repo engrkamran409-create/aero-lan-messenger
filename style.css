@@ -3,18 +3,71 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap');
 
 :root {
-    --primary: #0284c7;
-    --primary-glow: #38bdf8;
-    --bg-dark: #070b18;
-    --card-bg: #0c142b;
-    --border-color: #1e293b;
+    --primary: #2563eb;
+    --primary-bright: #3b82f6;
+    --primary-glow: rgba(37, 99, 235, 0.45);
+    --lime: #a3e635;
+    --lime-soft: rgba(163, 230, 53, 0.14);
+    --bg-dark: #03050a;
+    --card-bg: #080d1a;
+    --border-color: #162038;
+}
+
+/* Cross-document subtle page transitions (Chromium/Safari) */
+@view-transition {
+    navigation: auto;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation-duration: 0.28s;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+    scroll-behavior: smooth;
+    background-color: #03050a;
 }
 
 body {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    background-color: #030712;
+    background-color: #03050a;
     color: #f8fafc;
     overflow-x: hidden;
+    animation: aeroPageFade 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes aeroPageFade {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Noticeable, Smooth Scroll Reveal */
+.aero-reveal {
+    opacity: 0;
+    transform: translate3d(0, 38px, 0) scale(0.98);
+    transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.aero-reveal.is-visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Smooth GPU-accelerated Parallax */
+.aero-parallax {
+    will-change: transform;
+    transform: translate3d(0, 0, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body { animation: none; }
+    .aero-reveal { opacity: 1; transform: none; transition: none; }
+    .aero-parallax { transform: none !important; }
 }
 
 /* Custom Scrollbar */
@@ -22,14 +75,14 @@ body {
     width: 8px;
 }
 ::-webkit-scrollbar-track {
-    background: #090f20;
+    background: #03050a;
 }
 ::-webkit-scrollbar-thumb {
-    background: #1e293b;
+    background: #1d2b4f;
     border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-    background: #38bdf8;
+    background: #a3e635;
 }
 
 /* Glassmorphism card utility */
@@ -115,5 +168,40 @@ dialog[open] {
     to {
         opacity: 1;
         transform: scale(1) translateY(0);
+    }
+}
+
+/* Hero 3D Perspective Squeeze & Expand Motion */
+@keyframes aero3dSwing {
+    0% {
+        transform: perspective(1100px) rotateY(-9deg) rotateX(1.5deg) skewY(-0.7deg) scaleX(0.985);
+    }
+    50% {
+        transform: perspective(1100px) rotateY(9deg) rotateX(-1deg) skewY(0.7deg) scaleX(0.985);
+    }
+    100% {
+        transform: perspective(1100px) rotateY(-9deg) rotateX(1.5deg) skewY(-0.7deg) scaleX(0.985);
+    }
+}
+
+.aero-hero-3d-stage {
+    perspective: 1200px;
+}
+
+.aero-hero-3d-card {
+    transform-style: preserve-3d;
+    will-change: transform;
+    animation: aero3dSwing 8s ease-in-out infinite;
+    transition: transform 0.35s ease;
+}
+
+.aero-hero-3d-card:hover {
+    animation-play-state: paused;
+    transform: perspective(1100px) rotateY(0deg) rotateX(0deg) scale(1.015);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .aero-hero-3d-card {
+        animation: none;
     }
 }

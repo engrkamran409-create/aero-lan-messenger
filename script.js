@@ -720,6 +720,83 @@ document.addEventListener('DOMContentLoaded', () => {
     renderActiveTab();
 
     // Contact / Feedback Form Handler (Direct Worker + Email + KV Document Log)
+    // Pronounced GPU-accelerated parallax + hero depth + top scroll progress bar
+    const progressBar = document.getElementById('aeroScrollProgress');
+    const heroTextEl = document.querySelector('#hero [data-parallax="-0.03"]');
+    const heroImgEl = document.querySelector('#hero [data-parallax="0.08"]');
+    const orbEls = Array.from(document.querySelectorAll('.fixed [data-parallax]'));
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (!reducedMotion) {
+        let ticking = false;
+        const updateScrollFx = () => {
+            const y = window.scrollY || window.pageYOffset || 0;
+            const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+            if (progressBar) {
+                progressBar.style.width = `${Math.min(100, (y / maxScroll) * 100).toFixed(2)}%`;
+            }
+            for (const el of orbEls) {
+                const speed = parseFloat(el.getAttribute('data-parallax') || '0');
+                const offset = Math.max(-260, Math.min(260, y * speed));
+                el.style.transform = `translate3d(0, ${offset.toFixed(1)}px, 0)`;
+            }
+            if (heroTextEl) {
+                const ty = Math.max(-120, y * -0.14);
+                const fade = Math.max(0.25, 1 - y / 750);
+                heroTextEl.style.transform = `translate3d(0, ${ty.toFixed(1)}px, 0)`;
+                heroTextEl.style.opacity = fade.toFixed(3);
+            }
+            if (heroImgEl) {
+                const ty = Math.min(150, y * 0.22);
+                const sc = Math.min(1.06, 1 + y * 0.00012);
+                heroImgEl.style.transform = `translate3d(0, ${ty.toFixed(1)}px, 0) scale(${sc.toFixed(3)})`;
+            }
+            ticking = false;
+        };
+        window.addEventListener('scroll', () => {
+            if (!ticking) {
+                ticking = true;
+                window.requestAnimationFrame(updateScrollFx);
+            }
+        }, { passive: true });
+        updateScrollFx();
+    }
+
+    // Smooth reversible scroll-reveal transitions on EVERY section (scrolling down AND up)
+    if ('IntersectionObserver' in window && !reducedMotion) {
+        const revealEls = document.querySelectorAll('body > section:not(#hero), body > footer');
+        revealEls.forEach((el) => el.classList.add('aero-reveal'));
+        const obs = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                entry.target.classList.toggle('is-visible', entry.isIntersecting);
+            });
+        }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+        revealEls.forEach((el) => obs.observe(el));
+    }
+
+    const copyFooterEmailBtn = document.getElementById('copyFooterEmailBtn');
+    if (copyFooterEmailBtn) {
+        copyFooterEmailBtn.addEventListener('click', async () => {
+            try {
+                await navigator.clipboard.writeText('aerolanmessenger@gmail.com');
+            } catch (_e) {
+                const ta = document.createElement('textarea');
+                ta.value = 'aerolanmessenger@gmail.com';
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                ta.remove();
+            }
+            const origTitle = copyFooterEmailBtn.title;
+            copyFooterEmailBtn.title = 'Copied!';
+            copyFooterEmailBtn.classList.add('text-emerald-400');
+            setTimeout(() => {
+                copyFooterEmailBtn.title = origTitle;
+                copyFooterEmailBtn.classList.remove('text-emerald-400');
+            }, 1800);
+        });
+    }
+
     document.querySelectorAll('a[href="#review-bonus"]').forEach((link) => {
         link.addEventListener('click', () => {
             const det = document.getElementById('review-bonus');

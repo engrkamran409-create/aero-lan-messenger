@@ -42,9 +42,9 @@
           "url": "https://aerolanmessenger.com/",
           "downloadUrl": "https://github.com/engrkamran409-create/aero-lan-messenger/releases/download/v1.7.4/Aero_LAN_Messenger_Setup.exe",
           "screenshot": "https://aerolanmessenger.com/lan_speed_demo.webp",
-          "description": "Offline peer-to-peer secure LAN messenger for Windows and Android with modern solid encryption, screen sharing, fast file sharing, voice notes, and Floating Master Licensing.",
+          "description": "Offline peer-to-peer secure LAN messenger for Windows and Android with AES-256-GCM encryption, screen sharing, fast file sharing, voice notes, and Floating Master Licensing.",
           "featureList": [
-            "Modern Solid End-to-End LAN Encryption",
+            "AES-256-GCM End-to-End LAN Encryption (PBKDF2-HMAC-SHA256)",
             "1-to-1 Secure Voice and Video Calling",
             "1-to-1 Secure Screen Sharing and Remote Support (All Tiers)",
             "Timed Peer Blocking (1 Hour, 2 Hours, 1 Day)",
@@ -122,62 +122,93 @@
 
     <!-- Navigation Bar -->
     <!-- Simplified Navigation Bar -->
-    <header class="sticky top-0 z-50 backdrop-blur-md bg-slate-950/85 border-b border-slate-800/80">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between">
-            <a href="#" class="flex items-center gap-3 group">
-                <img src="aero_logo.svg" alt="Aero LAN Messenger Logo" width="38" height="38" class="w-9 h-9 object-contain group-hover:scale-105 transition-transform">
-                <div class="flex flex-col leading-tight">
-                    <span class="font-bold tracking-tight text-lg text-white group-hover:text-sky-400 transition-colors">AERO <span class="text-sky-400 font-extrabold">LAN</span></span>
-                    <span class="text-[10px] uppercase tracking-wider text-slate-400 font-medium">Private Messenger</span>
-                </div>
+    <header class="sticky top-0 z-50 backdrop-blur-md bg-slate-950/90 border-b border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between gap-4">
+            <a href="#" class="flex items-center gap-2.5 group shrink-0">
+                <img src="aero_logo.svg" alt="Aero LAN Messenger Logo" width="34" height="34" class="w-8 h-8 object-contain group-hover:scale-105 transition-transform">
+                <span class="font-bold tracking-tight text-base text-white group-hover:text-sky-400 transition-colors">AERO <span class="text-sky-400 font-extrabold">LAN</span></span>
+                <span class="hidden sm:inline-block text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/25">Free Edition</span>
             </a>
 
-            <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
-                <a href="#features" class="hover:text-sky-400 transition-colors">Features</a>
-                <a href="#comparison" class="hover:text-sky-400 transition-colors">Why Aero?</a>
-                <a href="#pricing" class="hover:text-sky-400 transition-colors">Pricing</a>
-                <a href="#trust" class="hover:text-sky-400 transition-colors">Trust</a>
-                <a href="#faq" class="hover:text-sky-400 transition-colors">FAQ</a>
-                <a href="#review-bonus" class="text-xs font-semibold text-emerald-400/90 hover:text-emerald-300 border border-emerald-500/30 bg-emerald-500/5 px-2.5 py-1 rounded-full transition-colors whitespace-nowrap">★ +20% Seats</a>
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+                <a href="#features" class="hover:text-white transition-colors">Features</a>
+                <a href="#comparison" class="hover:text-white transition-colors">Why Aero?</a>
+                <a href="#pricing" class="hover:text-white transition-colors">Pricing</a>
+                <a href="#faq" class="hover:text-white transition-colors">FAQ</a>
             </nav>
 
-            <div class="flex items-center gap-2.5">
-                <a href="#download" class="inline-flex items-center justify-center px-4 py-2 text-xs font-bold text-white bg-gradient-to-r from-emerald-500 to-teal-600 rounded-lg shadow-md shadow-emerald-500/20 hover:from-emerald-400 hover:to-teal-500 transition-all">
+            <div class="flex items-center gap-3 shrink-0">
+                <a href="#review-bonus" class="hidden lg:inline-flex items-center text-[11px] font-medium text-emerald-400/90 hover:text-emerald-300 border border-emerald-500/25 bg-emerald-500/5 px-2.5 py-1 rounded-full transition-colors whitespace-nowrap">★ +20% Seats</a>
+                <a href="#download" class="inline-flex items-center justify-center px-5 py-2 text-xs font-bold text-white bg-gradient-to-r from-sky-500 to-blue-600 rounded-lg shadow-md shadow-sky-500/20 hover:from-sky-400 hover:to-blue-500 transition-all whitespace-nowrap">
                     Download Free
-                </a>
-                <a href="#pricing" class="hidden sm:inline-flex items-center justify-center px-4 py-2 text-xs font-bold text-white bg-gradient-to-r from-sky-500 to-blue-600 rounded-lg hover:from-sky-400 hover:to-blue-500 transition-all">
-                    Buy License
                 </a>
             </div>
         </div>
     </header>
 
     <!-- 1. Hero Section -->
-    <section id="hero" class="relative pt-20 pb-16 overflow-hidden">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-900 border border-emerald-500/40 text-xs font-medium text-slate-300 mb-7">
-                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-                <span>Windows &amp; Android &bull; 100% Offline LAN &bull; 5-User Free Tier</span>
+    <section id="hero" class="relative pt-14 pb-16 lg:pt-20 lg:pb-20 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                <div class="lg:col-span-6 text-left">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900 border border-sky-500/30 text-[11px] font-medium text-sky-300 mb-6">
+                        <span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>
+                        <span>Built for Offline Business Networks &bull; Windows &amp; Android</span>
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl xl:text-[54px] font-extrabold tracking-tight text-white leading-[1.1]">
+                        More Features. More Security. Less Cost.<br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-cyan-300 to-blue-400">
+                            Everything You Need in a Powerful, Private LAN Messenger.
+                        </span>
+                    </h1>
+
+                    <p class="mt-5 text-base sm:text-lg text-slate-400 max-w-xl leading-relaxed">
+                        Serious, professionally engineered office communication — without cloud servers, internet dependency, or inflated per-user SaaS pricing.
+                    </p>
+
+                    <div class="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
+                        <a href="#download" class="px-8 py-3.5 text-sm font-bold text-white bg-gradient-to-r from-sky-500 to-blue-600 rounded-xl shadow-lg shadow-sky-500/25 hover:from-sky-400 hover:to-blue-500 transition-all text-center">
+                            Download Free →
+                        </a>
+                        <a href="#pricing" class="px-7 py-3.5 text-sm font-semibold text-slate-200 bg-slate-900 hover:bg-slate-800 border border-slate-700 rounded-xl transition-all text-center">
+                            View Pricing
+                        </a>
+                    </div>
+                    <p class="mt-3 text-xs text-slate-500">Free forever for up to 5 stations. No credit card required.</p>
+                </div>
+
+                <div class="lg:col-span-6">
+                    <div class="relative rounded-2xl p-2 bg-gradient-to-b from-sky-500/25 via-slate-800/60 to-slate-900/60 border border-sky-500/25 shadow-2xl shadow-sky-950/50">
+                        <a href="screenshots/chat_desktop.png?v=3" target="_blank" rel="noopener" title="Open full-size screenshot">
+                            <img src="screenshots/chat_desktop.png?v=3" alt="Aero LAN Messenger Windows Desktop Interface" class="w-full rounded-xl bg-[#070b18] object-contain border border-slate-800/80">
+                        </a>
+                    </div>
+                </div>
             </div>
 
-            <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-white leading-[1.12]">
-                More Features. More Security. Less Cost.<br>
-                <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-cyan-300 to-emerald-400">
-                    Everything You Need in a Powerful, Private LAN Messenger.
-                </span>
-            </h1>
-
-            <p class="mt-6 text-lg text-slate-400 max-w-2xl mx-auto leading-relaxed">
-                Chat, call, share screens, and send massive files directly across your local network — no cloud servers, no internet required, and no per-user monthly fees.
-            </p>
-
-            <div class="mt-9 flex flex-col sm:flex-row items-center justify-center gap-4">
-                <a href="#download" class="w-full sm:w-auto px-8 py-4 text-sm font-bold text-white bg-gradient-to-r from-emerald-500 to-teal-600 rounded-xl shadow-xl shadow-emerald-500/25 hover:from-emerald-400 hover:to-teal-500 transition-all flex items-center justify-center gap-2">
-                    <span>Download Free Trial (5 Users)</span>
-                </a>
-                <a href="#pricing" class="w-full sm:w-auto px-8 py-4 text-sm font-bold text-white bg-slate-900 hover:bg-slate-800 border border-slate-700 rounded-xl transition-all flex items-center justify-center gap-2">
-                    <span>See Pricing — From $49/yr</span>
-                </a>
+            <!-- Minimalist Trust Strip -->
+            <div class="mt-12 pt-8 border-t border-slate-800/80 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6 text-left">
+                <div>
+                    <div class="text-xs font-bold text-white">AES-256-GCM Security</div>
+                    <div class="text-[11px] text-slate-400 mt-0.5">Enterprise-grade encryption</div>
+                </div>
+                <div>
+                    <div class="text-xs font-bold text-white">100% Offline Capable</div>
+                    <div class="text-[11px] text-slate-400 mt-0.5">Zero cloud dependency</div>
+                </div>
+                <div>
+                    <div class="text-xs font-bold text-white">Ed25519 Licensing</div>
+                    <div class="text-[11px] text-slate-400 mt-0.5">Verified offline activation</div>
+                </div>
+                <div>
+                    <div class="text-xs font-bold text-white">Built for Teams</div>
+                    <div class="text-[11px] text-slate-400 mt-0.5">5 to 1,000+ stations</div>
+                </div>
+                <div>
+                    <div class="text-xs font-bold text-white">Ready in Minutes</div>
+                    <div class="text-[11px] text-slate-400 mt-0.5">No server setup required</div>
+                </div>
             </div>
         </div>
     </section>
@@ -228,7 +259,7 @@
                     </video>
                     <div class="mt-2.5 px-1">
                         <div class="text-xs font-bold text-sky-300">Quick Video Walkthrough</div>
-                        <div class="text-[11px] text-slate-400">Watch Aero running completely offline.</div>
+                        <div class="text-[11px] text-slate-400">Auto-discovery, chat, files, calls, screen share &amp; Master Panel.</div>
                     </div>
                 </div>
             </div>
@@ -247,7 +278,7 @@
                     <div class="text-2xl mb-3">🔒</div>
                     <h3 class="text-lg font-bold text-white">Complete Privacy</h3>
                     <p class="mt-2 text-sm text-slate-400 leading-relaxed">
-                        Zero cloud servers, zero tracking, and modern solid encryption. Every message, call, and file stays strictly inside your own network.
+                        Zero cloud servers, zero tracking, and <strong>AES-256-GCM</strong> encryption (PBKDF2-HMAC-SHA256 key derivation). Every message, call, and file stays strictly inside your own network.
                     </p>
                 </div>
                 <div class="rounded-2xl bg-slate-900/70 border border-slate-800 p-7">
@@ -268,64 +299,65 @@
         </div>
     </section>
 
-    <!-- 4. Feature Highlights (8 Core Features + Expandable All Features) -->
+    <!-- 4. Feature Highlights (Benefit-First, Minimal Emojis) -->
     <section id="features" class="py-16 bg-slate-900/40 border-y border-slate-800/80">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-2xl mx-auto mb-10">
                 <h2 class="text-xs font-bold tracking-widest text-sky-400 uppercase">Feature Highlights</h2>
-                <p class="mt-2 text-3xl font-extrabold text-white">Everything Your Team Needs</p>
+                <p class="mt-2 text-3xl font-extrabold text-white">Designed for Real Work, Not Complexity</p>
+                <p class="mt-2 text-sm text-slate-400">Affordable does not mean inferior. Every feature is built for reliability on local business networks.</p>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                <div class="p-5 rounded-2xl bg-slate-950/70 border border-slate-800">
-                    <div class="text-base font-bold text-white mb-1">💬 1-to-1 &amp; Group Chat</div>
-                    <p class="text-xs text-slate-400 leading-relaxed">Replies, emoji reactions, copy/delete, inline screenshots, read receipts, and group invitations.</p>
+                <div class="p-5 rounded-2xl bg-slate-950/70 border border-slate-800 hover:border-sky-500/35 transition-colors">
+                    <div class="text-sm font-bold text-white mb-1.5">Computers Find Each Other Automatically</div>
+                    <p class="text-xs text-slate-400 leading-relaxed">Open the app and see your team immediately — powered by zero-configuration local network discovery.</p>
                 </div>
-                <div class="p-5 rounded-2xl bg-slate-950/70 border border-slate-800">
-                    <div class="text-base font-bold text-white mb-1">📞 Voice &amp; Video Calls</div>
-                    <p class="text-xs text-slate-400 leading-relaxed">Crystal-clear peer-to-peer calls and voice notes over LAN with selectable Android video quality.</p>
+                <div class="p-5 rounded-2xl bg-slate-950/70 border border-slate-800 hover:border-sky-500/35 transition-colors">
+                    <div class="text-sm font-bold text-white mb-1.5">Transfer Huge Files at LAN Speed</div>
+                    <p class="text-xs text-slate-400 leading-relaxed">Send multi-GB files with no size caps and automatic resume — direct peer-to-peer streaming over your LAN.</p>
                 </div>
-                <div class="p-5 rounded-2xl bg-slate-950/70 border border-slate-800">
-                    <div class="text-base font-bold text-white mb-1">🖥️ Screen Sharing</div>
-                    <p class="text-xs text-slate-400 leading-relaxed">View-only screen share or approved remote support right across your local network.</p>
+                <div class="p-5 rounded-2xl bg-slate-950/70 border border-slate-800 hover:border-sky-500/35 transition-colors">
+                    <div class="text-sm font-bold text-white mb-1.5">Send Confidential Files That Disappear</div>
+                    <p class="text-xs text-slate-400 leading-relaxed">Sensitive notes and files open once and vanish on close — held in volatile RAM (view-once mode).</p>
                 </div>
-                <div class="p-5 rounded-2xl bg-slate-950/70 border border-slate-800">
-                    <div class="text-base font-bold text-white mb-1">📦 Multi-GB File Transfer</div>
-                    <p class="text-xs text-slate-400 leading-relaxed">Direct LAN streaming with no file-size cap and automatic resume after interruption.</p>
+                <div class="p-5 rounded-2xl bg-slate-950/70 border border-slate-800 hover:border-sky-500/35 transition-colors">
+                    <div class="text-sm font-bold text-white mb-1.5">Activate Your Entire Office with One License</div>
+                    <p class="text-xs text-slate-400 leading-relaxed">Authorize workstations centrally in seconds — powered by Floating Master Delegation.</p>
                 </div>
-                <div class="p-5 rounded-2xl bg-slate-950/70 border border-slate-800">
-                    <div class="text-base font-bold text-white mb-1">🔥 View-Once Mode</div>
-                    <p class="text-xs text-slate-400 leading-relaxed">Confidential messages and files held strictly in memory and cleared after viewing.</p>
+                <div class="p-5 rounded-2xl bg-slate-950/70 border border-slate-800 hover:border-sky-500/35 transition-colors">
+                    <div class="text-sm font-bold text-white mb-1.5">Update All Workstations Easily</div>
+                    <p class="text-xs text-slate-400 leading-relaxed">Keep every desk on the latest version without manual visits — via centralized LAN update push.</p>
                 </div>
-                <div class="p-5 rounded-2xl bg-slate-950/70 border border-slate-800">
-                    <div class="text-base font-bold text-white mb-1">🚨 Priority Broadcasts</div>
-                    <p class="text-xs text-slate-400 leading-relaxed">Send urgent alerts to all stations with one-click “Confirm Read” tracking.</p>
+                <div class="p-5 rounded-2xl bg-slate-950/70 border border-slate-800 hover:border-sky-500/35 transition-colors">
+                    <div class="text-sm font-bold text-white mb-1.5">Talk, Meet, and Support Without Internet</div>
+                    <p class="text-xs text-slate-400 leading-relaxed">Voice calls, video calls, voice notes, and view-only or remote screen sharing directly over your LAN.</p>
                 </div>
-                <div class="p-5 rounded-2xl bg-slate-950/70 border border-slate-800">
-                    <div class="text-base font-bold text-white mb-1">🏢 Master Control Panel</div>
-                    <p class="text-xs text-slate-400 leading-relaxed">Manage policies, block abusive substations, delegate seats, and push LAN updates.</p>
+                <div class="p-5 rounded-2xl bg-slate-950/70 border border-slate-800 hover:border-sky-500/35 transition-colors">
+                    <div class="text-sm font-bold text-white mb-1.5">Confirm Everyone Read Urgent Alerts</div>
+                    <p class="text-xs text-slate-400 leading-relaxed">Send priority broadcasts across the entire organization with one-click read confirmation tracking.</p>
                 </div>
-                <div class="p-5 rounded-2xl bg-slate-950/70 border border-slate-800">
-                    <div class="text-base font-bold text-white mb-1">📱 Windows + Android</div>
-                    <p class="text-xs text-slate-400 leading-relaxed">One unified workspace across PCs and Android phones with instant QR pairing.</p>
+                <div class="p-5 rounded-2xl bg-slate-950/70 border border-slate-800 hover:border-sky-500/35 transition-colors">
+                    <div class="text-sm font-bold text-white mb-1.5">Modern Chat on Windows &amp; Android</div>
+                    <p class="text-xs text-slate-400 leading-relaxed">Replies, emoji reactions, group invitations, inline screenshots, and 1-second QR pairing for mobile.</p>
                 </div>
             </div>
 
             <div class="mt-8 text-center">
                 <details class="inline-block w-full max-w-3xl text-left bg-slate-950/80 border border-slate-800 rounded-2xl px-6 py-4">
-                    <summary class="text-sm font-bold text-sky-400 cursor-pointer text-center list-none">View All Features &amp; Controls ▾</summary>
+                    <summary class="text-sm font-semibold text-sky-400 cursor-pointer text-center list-none">View All Technical Specifications &amp; Controls ▾</summary>
                     <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2 text-xs text-slate-300 leading-relaxed border-t border-slate-800 pt-4">
-                        <div>• Zero-configuration automatic LAN discovery</div>
-                        <div>• Modern solid encryption with custom passphrase</div>
+                        <div>• AES-256-GCM encryption (PBKDF2-HMAC-SHA256, 100k iterations)</div>
+                        <div>• Ed25519 signed offline license verification</div>
+                        <div>• SHA-256 integrity checks on transferred files</div>
+                        <div>• Resumable multi-GB file transfers (.part recovery)</div>
                         <div>• Offline outbox (queues messages for offline peers)</div>
-                        <div>• Resumable multi-GB file transfers</div>
                         <div>• Delete for me &amp; delete unread for everyone</div>
                         <div>• Message quotes / replies &amp; emoji reactions</div>
                         <div>• Priority broadcast read-confirmation tracking</div>
                         <div>• Group invite accept/decline &amp; exit group</div>
                         <div>• Master-only unlimited blocking &amp; roster control</div>
-                        <div>• Floating delegated licensing for client stations</div>
-                        <div>• Customizable auto-receive, notifications &amp; save folder</div>
+                        <div>• Configurable auto-receive, notifications &amp; save folder</div>
                         <div>• Windows dark/light theme &amp; system tray alerts</div>
                     </div>
                     <div class="mt-4 text-center">
@@ -439,7 +471,7 @@
                         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <h2 class="text-xs font-bold tracking-widest text-sky-400 uppercase">Interactive Cost Calculator</h2>
             <p class="mt-3 text-3xl font-extrabold text-white">Calculate Your Real Savings with Aero</p>
-            <p class="mt-3 text-slate-400 text-sm">See how much your organization saves by replacing per-user SaaS bills with Aero's one-time lifetime license.</p>
+            <p class="mt-3 text-slate-400 text-sm">See how much your organization saves each year by replacing per-user SaaS bills with Aero's flat organization plans.</p>
 
             <div class="mt-10 bg-[#0f172a] rounded-2xl p-8 border border-slate-800 shadow-xl text-left">
                 <div class="mb-6">
@@ -487,297 +519,130 @@
         </div>
     </section>
 
-    <!-- 7. Pricing -->
-    <section id="pricing" class="py-24 relative">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-16">
-                <h2 class="text-xs font-bold tracking-widest text-emerald-400 uppercase">The Most Feature-Rich, Cost-Effective LAN Messenger</h2>
-                <p class="mt-3 text-3xl sm:text-5xl font-extrabold text-white">As Low As $0.60 Per User, Per Year.</p>
-                <p class="mt-4 text-slate-400 text-sm sm:text-base">
-                    Why pay $96–$180/user/year for cloud tools? License 25 stations for <strong class="text-white">$49/yr</strong> ($1.96/user/yr) or 1,000 stations for <strong class="text-white">$600/yr</strong> ($0.60/user/yr) — up to <strong class="text-emerald-300">95% cheaper</strong> than cloud alternatives, plus a <strong class="text-white">5-station Free Tier</strong> and an optional <strong class="text-emerald-300">$400 one-time Lifetime Access add-on</strong>.
+    <!-- 7. Pricing (2x2 Clear Hierarchy + Per-User Equivalent + Expiry Terms) -->
+    <section id="pricing" class="py-20 relative">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <h2 class="text-xs font-bold tracking-widest text-sky-400 uppercase">Simple. Transparent. Affordable.</h2>
+                <p class="mt-2 text-3xl sm:text-4xl font-extrabold text-white">Serious Software. Sensible Organization Pricing.</p>
+                <p class="mt-3 text-sm text-slate-400">
+                    Economical licensing without per-seat SaaS bloat — every paid plan includes the complete feature set and 1 year of updates.
                 </p>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4 items-stretch">
-                
-                <!-- Tier 0: Free Trial (5 Stations) -->
-                <div class="rounded-3xl bg-[#0c142b]/90 border border-slate-800 p-6 flex flex-col justify-between hover:border-slate-700 transition-all shadow-xl">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-stretch">
+                <!-- Starter -->
+                <div class="rounded-2xl bg-slate-900/70 border border-slate-800 p-7 flex flex-col justify-between">
                     <div>
-                        <div class="inline-flex px-3 py-1 rounded-full bg-emerald-950/80 border border-emerald-500/30 text-emerald-300 text-xs font-semibold mb-4">
-                            Free Trial
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-lg font-bold text-white">Starter</h3>
+                            <span class="text-[11px] font-medium text-slate-400">25 users / year</span>
                         </div>
-                        <h3 class="text-lg font-extrabold text-white">Free Trial</h3>
-                        <p class="text-xs text-slate-400 mt-2">Test peer discovery, modern solid encryption, and fast file transfers on your own LAN.</p>
-                        
-                        <div class="mt-5 flex items-baseline gap-1.5">
-                            <span class="text-3xl font-extrabold text-white font-mono">$0</span>
-                            <span class="text-slate-400 text-xs font-medium">/ free trial</span>
+                        <div class="flex items-baseline gap-2">
+                            <span class="text-4xl font-extrabold text-white">$49</span>
+                            <span class="text-xs text-slate-400">/ year</span>
                         </div>
-                        <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-emerald-500/10 border border-emerald-500/30 text-[11px] text-emerald-300 font-semibold mt-2.5">
-                            <span>🆓 Up to 5 Stations</span>
-                        </div>
-
-                        <hr class="border-slate-800 my-5">
-
-                        <ul class="space-y-2 text-xs text-slate-300">
-                            <li class="flex items-start gap-2">
-                                <span class="text-emerald-400 font-bold">✓</span>
-                                <span><strong class="text-white">Up to 5 Concurrent Stations</strong></span>
-                            </li>
-                            <li class="flex items-start gap-2">
-                                <span class="text-emerald-400 font-bold">✓</span>
-                                <span>100% Offline • Modern Solid Encryption</span>
-                            </li>
-                            <li class="flex items-start gap-2">
-                                <span class="text-emerald-400 font-bold">✓</span>
-                                <span>Gigabit LAN file streaming</span>
-                            </li>
-                            <li class="flex items-start gap-2">
-                                <span class="text-emerald-400 font-bold">✓</span>
-                                <span>Push-to-Talk voice notes</span>
-                            </li>
-                            <li class="flex items-start gap-2">
-                                <span class="text-emerald-400 font-bold">✓</span>
-                                <span>No credit card required</span>
-                            </li>
+                        <p class="mt-1.5 text-xs text-emerald-400 font-medium">$1.96 per user annually</p>
+                        <ul class="mt-5 space-y-2 text-xs text-slate-300">
+                            <li>• Up to 25 concurrent PC &amp; Android stations</li>
+                            <li>• Full chat, calls, screen share &amp; file transfers</li>
+                            <li>• AES-256-GCM encryption &amp; offline Ed25519 key</li>
+                            <li>• 1 year of software updates &amp; security patches</li>
                         </ul>
                     </div>
-
-                    <div class="mt-6">
-                        <a href="#download" class="w-full py-3 px-4 text-xs font-bold text-center text-white bg-slate-800 hover:bg-slate-700 rounded-xl transition-all block border border-slate-700">
-                            Download Free Trial
-                        </a>
-                    </div>
+                    <a href="#checkout-starter" class="mt-6 w-full py-3 px-4 text-xs font-bold text-center text-white bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-xl transition-all block">
+                        Get Starter — $49/yr
+                    </a>
                 </div>
 
-                <!-- Tier 1: Starter Pack ($49/yr · 25 Users) -->
-                <div class="rounded-3xl bg-[#0c142b]/90 border border-slate-800 p-6 flex flex-col justify-between hover:border-slate-700 transition-all shadow-xl">
+                <!-- Business (Most Popular) -->
+                <div class="rounded-2xl bg-[#0b1630] border-2 border-sky-500 p-7 flex flex-col justify-between shadow-xl shadow-sky-950/50 relative">
                     <div>
-                        <div class="inline-flex px-3 py-1 rounded-full bg-sky-950/80 border border-sky-500/30 text-sky-300 text-xs font-semibold mb-4">
-                            Starter Pack
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center gap-2">
+                                <h3 class="text-lg font-bold text-white">Business</h3>
+                                <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-sky-500/20 text-sky-300 border border-sky-500/40">Popular</span>
+                            </div>
+                            <span class="text-[11px] font-medium text-sky-300">100 users / year</span>
                         </div>
-                        <h3 class="text-lg font-extrabold text-white">Starter Pack</h3>
-                        <p class="text-xs text-slate-400 mt-2">Ideal for small clinics, boutique law offices, and local workgroups.</p>
-                        
-                        <div class="mt-5 flex items-baseline gap-1.5">
-                            <span class="text-3xl font-extrabold text-white font-mono">$49</span>
-                            <span class="text-slate-400 text-xs font-medium">/ year</span>
+                        <div class="flex items-baseline gap-2">
+                            <span class="text-4xl font-extrabold text-white">$150</span>
+                            <span class="text-xs text-slate-400">/ year</span>
                         </div>
-                        <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-sky-500/10 border border-sky-500/30 text-[11px] text-sky-300 font-semibold mt-2.5">
-                            <span>🔥 Up to 25 Users</span>
-                        </div>
-
-                        <hr class="border-slate-800 my-5">
-
-                        <ul class="space-y-2 text-xs text-slate-300">
-                            <li class="flex items-start gap-2">
-                                <span class="text-emerald-400 font-bold">✓</span>
-                                <span><strong class="text-white">Up to 25 Concurrent Users</strong></span>
-                            </li>
-                            <li class="flex items-start gap-2">
-                                <span class="text-emerald-400 font-bold">✓</span>
-                                <span>1 Year Software Updates &amp; Patches</span>
-                            </li>
-                            <li class="flex items-start gap-2">
-                                <span class="text-emerald-400 font-bold">✓</span>
-                                <span>Gigabit file &amp; folder streaming</span>
-                            </li>
-                            <li class="flex items-start gap-2">
-                                <span class="text-emerald-400 font-bold">✓</span>
-                                <span>View-Once RAM ephemeral files</span>
-                            </li>
-                            <li class="flex items-start gap-2">
-                                <span class="text-emerald-400 font-bold">✓</span>
-                                <span>Offline Ed25519 license key</span>
-                            </li>
+                        <p class="mt-1.5 text-xs text-emerald-400 font-medium">$1.50 per user annually</p>
+                        <ul class="mt-5 space-y-2 text-xs text-slate-200">
+                            <li>• Up to 100 concurrent PC &amp; Android stations</li>
+                            <li>• Full <strong>Master Control Panel</strong> &amp; policy controls</li>
+                            <li>• Floating Master Delegation (one license for office)</li>
+                            <li>• 1 year of software updates &amp; security patches</li>
                         </ul>
                     </div>
-
-                    <div class="mt-6">
-                        <a href="#checkout-starter" class="w-full py-3 px-4 text-xs font-bold text-center text-white bg-slate-800 hover:bg-slate-700 rounded-xl transition-all block border border-slate-700">
-                            Get Starter — $49/yr
-                        </a>
-                    </div>
+                    <a href="#checkout-business" class="mt-6 w-full py-3 px-4 text-xs font-bold text-center text-white bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 rounded-xl shadow-lg shadow-sky-500/25 transition-all block">
+                        Get Business — $150/yr
+                    </a>
                 </div>
 
-                <!-- Tier 2: Business Tier ($150/yr · 100 Users + Master Control Panel) -->
-                <div class="rounded-3xl bg-gradient-to-b from-[#111e40] to-[#0a1226] border-2 border-sky-400 p-6 flex flex-col justify-between relative shadow-2xl shadow-sky-950/70 glow-cyan">
-                    <div class="absolute -top-3.5 right-4 px-3 py-1 rounded-full bg-gradient-to-r from-sky-400 to-blue-600 text-white font-extrabold text-[10px] uppercase tracking-wider shadow">
-                        ★ Most Popular
-                    </div>
-
+                <!-- Professional -->
+                <div class="rounded-2xl bg-slate-900/70 border border-slate-800 p-7 flex flex-col justify-between">
                     <div>
-                        <div class="inline-flex px-3 py-1 rounded-full bg-sky-900/80 text-sky-200 text-xs font-semibold mb-4 border border-sky-500/40">
-                            Business Tier
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-lg font-bold text-white">Professional</h3>
+                            <span class="text-[11px] font-medium text-slate-400">500 users / year</span>
                         </div>
-                        <h3 class="text-lg font-extrabold text-white">Business Tier</h3>
-                        <p class="text-xs text-slate-300 mt-2">Full governance for offices &amp; departments with the 5-feature Master Control Panel.</p>
-                        
-                        <div class="mt-5 flex items-baseline gap-1.5">
-                            <span class="text-3xl font-extrabold text-white font-mono">$150</span>
-                            <span class="text-slate-400 text-xs font-medium">/ year</span>
+                        <div class="flex items-baseline gap-2">
+                            <span class="text-4xl font-extrabold text-white">$400</span>
+                            <span class="text-xs text-slate-400">/ year</span>
                         </div>
-                        <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-sky-500/15 border border-sky-400/40 text-[11px] text-sky-300 font-semibold mt-2.5">
-                            <span>⚡ Up to 100 Users + Master Hub</span>
-                        </div>
-
-                        <hr class="border-slate-700/80 my-5">
-
-                        <ul class="space-y-2 text-xs text-slate-200">
-                            <li class="flex items-start gap-2">
-                                <span class="text-emerald-400 font-bold">✓</span>
-                                <span><strong class="text-white">Up to 100 Users + Floating Master</strong></span>
-                            </li>
-                            <li class="flex items-start gap-2">
-                                <span class="text-emerald-400 font-bold">✓</span>
-                                <span><strong>1. Broadcast Policy Control</strong> (Enable/disable client broadcasts)</span>
-                            </li>
-                            <li class="flex items-start gap-2">
-                                <span class="text-emerald-400 font-bold">✓</span>
-                                <span><strong>2. Emergency Priority Alerts</strong> (Full-screen alert dispatcher)</span>
-                            </li>
-                            <li class="flex items-start gap-2">
-                                <span class="text-emerald-400 font-bold">✓</span>
-                                <span><strong>3. Enforced Company Roster</strong> (Lock authorized staff directory)</span>
-                            </li>
-                            <li class="flex items-start gap-2">
-                                <span class="text-emerald-400 font-bold">✓</span>
-                                <span><strong>4. Workstation De-Registration</strong> (Reclaim retired PC seats)</span>
-                            </li>
-                            <li class="flex items-start gap-2">
-                                <span class="text-emerald-400 font-bold">✓</span>
-                                <span><strong>5. Anti-Gossip Restrictions &amp; Fleet Update Push</strong></span>
-                            </li>
+                        <p class="mt-1.5 text-xs text-emerald-400 font-medium">$0.80 per user annually</p>
+                        <ul class="mt-5 space-y-2 text-xs text-slate-300">
+                            <li>• Up to 500 concurrent PC &amp; Android stations</li>
+                            <li>• Everything in Business + multi-department scale</li>
+                            <li>• Centralized LAN update push &amp; roster control</li>
+                            <li>• 1 year of software updates &amp; security patches</li>
                         </ul>
                     </div>
-
-                    <div class="mt-6">
-                        <a href="#checkout-business" class="w-full py-3 px-4 text-xs font-bold text-center text-white bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 rounded-xl transition-all shadow-lg shadow-sky-500/25 block">
-                            Get Business — $150/yr
-                        </a>
-                    </div>
+                    <a href="#checkout-professional" class="mt-6 w-full py-3 px-4 text-xs font-bold text-center text-white bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-xl transition-all block">
+                        Get Professional — $400/yr
+                    </a>
                 </div>
 
-                <!-- Tier 3: Professional Tier ($400/yr · 500 Users) -->
-                <div class="rounded-3xl bg-[#0c142b]/90 border border-indigo-500/50 p-6 flex flex-col justify-between hover:border-indigo-400 transition-all shadow-xl">
+                <!-- Corporate -->
+                <div class="rounded-2xl bg-slate-900/70 border border-slate-800 p-7 flex flex-col justify-between">
                     <div>
-                        <div class="inline-flex px-3 py-1 rounded-full bg-indigo-950/80 border border-indigo-500/30 text-indigo-300 text-xs font-semibold mb-4">
-                            Professional Tier
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-lg font-bold text-white">Corporate</h3>
+                            <span class="text-[11px] font-medium text-slate-400">1,000 users / year</span>
                         </div>
-                        <h3 class="text-lg font-extrabold text-white">Professional Tier</h3>
-                        <p class="text-xs text-slate-400 mt-2">Built for hospitals, regional banks, schools, and multi-floor facilities.</p>
-                        
-                        <div class="mt-5 flex items-baseline gap-1.5">
-                            <span class="text-3xl font-extrabold text-white font-mono">$400</span>
-                            <span class="text-slate-400 text-xs font-medium">/ year</span>
+                        <div class="flex items-baseline gap-2">
+                            <span class="text-4xl font-extrabold text-white">$600</span>
+                            <span class="text-xs text-slate-400">/ year</span>
                         </div>
-                        <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-indigo-500/10 border border-indigo-500/30 text-[11px] text-indigo-300 font-semibold mt-2.5">
-                            <span>🏢 Up to 500 Users</span>
-                        </div>
-
-                        <hr class="border-slate-800 my-5">
-
-                        <ul class="space-y-2 text-xs text-slate-300">
-                            <li class="flex items-start gap-2">
-                                <span class="text-emerald-400 font-bold">✓</span>
-                                <span><strong class="text-white">Up to 500 Client Stations</strong></span>
-                            </li>
-                            <li class="flex items-start gap-2">
-                                <span class="text-emerald-400 font-bold">✓</span>
-                                <span>All 5 Master Control Panel features</span>
-                            </li>
-                            <li class="flex items-start gap-2">
-                                <span class="text-emerald-400 font-bold">✓</span>
-                                <span>Cross-VLAN &amp; Multi-Subnet CIDR routing</span>
-                            </li>
-                            <li class="flex items-start gap-2">
-                                <span class="text-emerald-400 font-bold">✓</span>
-                                <span>Fleet OTA Update Push over LAN</span>
-                            </li>
-                            <li class="flex items-start gap-2">
-                                <span class="text-emerald-400 font-bold">✓</span>
-                                <span>Priority email &amp; deployment support</span>
-                            </li>
+                        <p class="mt-1.5 text-xs text-emerald-400 font-medium">$0.60 per user annually</p>
+                        <ul class="mt-5 space-y-2 text-xs text-slate-300">
+                            <li>• Up to 1,000 concurrent PC &amp; Android stations</li>
+                            <li>• Everything in Professional at organization scale</li>
+                            <li>• Optional <strong>$400 one-time Lifetime Add-on</strong></li>
+                            <li>• 1 year of software updates &amp; security patches</li>
                         </ul>
                     </div>
-
-                    <div class="mt-6">
-                        <a href="#checkout-professional" class="w-full py-3 px-4 text-xs font-bold text-center text-white bg-indigo-600 hover:bg-indigo-500 rounded-xl transition-all block shadow-lg shadow-indigo-600/25">
-                            Get Professional — $400/yr
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Tier 4: Corporate Tier ($600/yr · 1,000 Users + $400 Lifetime Add-on) -->
-                <div class="rounded-3xl bg-[#0c142b]/90 border border-amber-500/50 p-6 flex flex-col justify-between hover:border-amber-400 transition-all shadow-xl">
-                    <div>
-                        <div class="inline-flex px-3 py-1 rounded-full bg-amber-950/80 border border-amber-500/30 text-amber-300 text-xs font-semibold mb-4">
-                            Corporate Tier
-                        </div>
-                        <h3 class="text-lg font-extrabold text-white">Corporate Tier</h3>
-                        <p class="text-xs text-slate-400 mt-2">Enterprise-wide deployment for 1,000 stations with optional permanent ownership.</p>
-                        
-                        <div class="mt-5 flex items-baseline gap-1.5">
-                            <span class="text-3xl font-extrabold text-white font-mono">$600</span>
-                            <span class="text-slate-400 text-xs font-medium">/ year</span>
-                        </div>
-                        <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-amber-500/10 border border-amber-500/30 text-[11px] text-amber-300 font-semibold mt-2.5">
-                            <span>🏛️ Up to 1,000 Users</span>
-                        </div>
-                        <div class="mt-2 p-2 rounded-lg bg-emerald-950/50 border border-emerald-500/30 text-[11px] text-emerald-300 font-semibold">
-                            + $400 One-Time Add-on for Lifetime Access
-                        </div>
-
-                        <hr class="border-slate-800 my-5">
-
-                        <ul class="space-y-2 text-xs text-slate-300">
-                            <li class="flex items-start gap-2">
-                                <span class="text-emerald-400 font-bold">✓</span>
-                                <span><strong class="text-white">Up to 1,000 Client Stations</strong></span>
-                            </li>
-                            <li class="flex items-start gap-2">
-                                <span class="text-emerald-400 font-bold">✓</span>
-                                <span>Full Master Control Panel + Multi-Subnet</span>
-                            </li>
-                            <li class="flex items-start gap-2">
-                                <span class="text-emerald-400 font-bold">✓</span>
-                                <span><strong class="text-emerald-300">+$400 One-Time Lifetime Add-on</strong> (Never renew annually)</span>
-                            </li>
-                            <li class="flex items-start gap-2">
-                                <span class="text-emerald-400 font-bold">✓</span>
-                                <span>PO / Invoice &amp; Senior Support</span>
-                            </li>
-                        </ul>
-                    </div>
-
                     <div class="mt-6 space-y-2">
-                        <a href="#checkout-corporate" class="w-full py-3 px-4 text-xs font-bold text-center text-slate-950 bg-amber-400 hover:bg-amber-300 rounded-xl transition-all block shadow-lg">
+                        <a href="#checkout-corporate" class="w-full py-3 px-4 text-xs font-bold text-center text-white bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-xl transition-all block">
                             Get Corporate — $600/yr
                         </a>
-                        <a href="#checkout-corporate-lifetime" class="w-full py-2 px-3 text-[11px] font-semibold text-center text-emerald-300 bg-emerald-950/60 hover:bg-emerald-900/60 border border-emerald-500/40 rounded-lg transition-all block">
+                        <a href="#checkout-corporate-lifetime" class="w-full py-2 px-3 text-[11px] font-semibold text-center text-emerald-300 bg-emerald-950/40 hover:bg-emerald-900/40 border border-emerald-500/30 rounded-lg transition-all block">
                             + Add Lifetime Access ($400 Once)
                         </a>
                     </div>
                 </div>
-
             </div>
 
-            <!-- Guarantee & Trust Banner -->
-            <div class="mt-12 p-6 rounded-2xl bg-slate-900/80 border border-slate-800 text-center max-w-4xl mx-auto flex flex-wrap items-center justify-center gap-6 sm:gap-10 text-xs text-slate-300">
-                <div class="flex items-center gap-2">
-                    <span class="text-emerald-400 text-lg">🆓</span>
-                    <span><strong>5-Station Free Trial</strong> (Test fully on your LAN before purchasing)</span>
-                </div>
-                <div class="flex items-center gap-2">
-                    <span class="text-sky-400 text-lg">🔒</span>
-                    <span><strong>100% Offline Activation</strong> (Ed25519 cryptographic keys)</span>
-                </div>
-                <div class="flex items-center gap-2">
-                    <span class="text-amber-400 text-lg">⚡</span>
-                    <span><strong>Lifetime Option Available</strong> (+$400 one-time add-on on Corporate)</span>
-                </div>
+            <div class="mt-6 rounded-xl bg-slate-900/60 border border-slate-800 px-5 py-4 text-xs text-slate-400 text-center space-y-1.5">
+                <p><strong class="text-white">Five-user Free Edition</strong> also available (<a href="#download" class="text-sky-400 hover:underline">Download Free</a> — no expiration, no credit card).</p>
+                <p>
+                    <strong class="text-slate-200">What happens when a plan expires?</strong> Annual plans require renewal to continue active paid seat capacity and updates (otherwise the app falls back to the 5-station Free Edition).
+                    With the <strong class="text-emerald-300">Corporate Lifetime Add-on ($400 once)</strong>, your 1,000-station license runs offline forever with no renewal fee; it includes 1 year of updates from purchase.
+                </p>
             </div>
-
         </div>
     </section>
 
@@ -791,8 +656,8 @@
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
                 <div class="p-5 rounded-2xl bg-slate-900/70 border border-slate-800">
-                    <div class="text-sm font-bold text-white mb-1">🔒 Local-Only Privacy</div>
-                    <p class="text-xs text-slate-400 leading-relaxed">The apps send zero messages or files to the cloud. Website orders &amp; forms only process what is needed to fulfill your key or reply.</p>
+                    <div class="text-sm font-bold text-white mb-1">🔒 Local-Only Security</div>
+                    <p class="text-xs text-slate-400 leading-relaxed">LAN traffic uses <strong>AES-256-GCM</strong> (PBKDF2-HMAC-SHA256, 100k iterations). Zero messages or files touch the cloud; website forms only process license/support requests.</p>
                     <a href="privacy-policy.html" class="inline-block mt-2 text-xs text-sky-400 hover:underline">Privacy Policy →</a>
                 </div>
                 <div class="p-5 rounded-2xl bg-slate-900/70 border border-slate-800">
@@ -979,7 +844,7 @@
         </div>
     </section>
 
-    <footer class="bg-[#070b18] border-t border-slate-800/80 py-12">
+    <footer class="bg-[#070b18] border-t border-slate-800/80 py-12 pb-24 md:pb-12">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
             <div class="flex items-center gap-3">
                 <img src="aero_logo.svg" alt="Aero LAN Messenger Logo" width="32" height="32" loading="lazy" class="w-8 h-8 object-contain">
@@ -987,16 +852,14 @@
                 <span class="text-xs text-slate-500">© 2026 Aero Communications Inc. All rights reserved.</span>
             </div>
 
-            <div class="flex flex-wrap items-center justify-center md:justify-end gap-x-5 gap-y-2 text-xs text-slate-400 whitespace-nowrap">
+            <div class="flex flex-wrap items-center justify-center md:justify-end gap-x-5 gap-y-2 text-xs text-slate-400">
                 <a href="#features" class="hover:text-white transition-colors">Features</a>
                 <a href="#comparison" class="hover:text-white transition-colors">Why Aero?</a>
                 <a href="#pricing" class="hover:text-white transition-colors">Pricing</a>
                 <a href="#download" class="hover:text-white transition-colors">Download</a>
-                <span class="text-slate-700 hidden sm:inline">|</span>
                 <button type="button" data-open-modal="modal-eula" class="hover:text-sky-400 transition-colors">EULA</button>
                 <a href="refund-policy.html" class="hover:text-rose-400 transition-colors">Refund Policy</a>
                 <button type="button" data-open-modal="modal-privacy" class="hover:text-indigo-400 transition-colors">Privacy Policy</button>
-                <span class="text-slate-700 hidden sm:inline">|</span>
                 <a href="mailto:aerolanmessenger@gmail.com" class="text-sky-400 hover:underline font-semibold">aerolanmessenger@gmail.com</a>
             </div>
         </div>
@@ -1016,9 +879,9 @@
             </button>
         </div>
         <div class="p-6 sm:p-8 overflow-y-auto space-y-4 text-xs text-slate-300 leading-relaxed max-h-[calc(85vh-140px)]">
-            <p><strong>1. License Grant:</strong> Aero Communications Inc. grants you a perpetual, non-exclusive, non-transferable internal commercial or personal license to install and run Aero LAN Messenger across your local network within your purchased concurrent station capacity.</p>
-            <p><strong>2. Concurrency Tiers:</strong> Free Trial is capped at five (5) concurrent LAN workstations. Starter Pack is capped at 25 stations. Business Tier is capped at 200 stations with Floating Master Delegation. Enterprise Tier is capped at 500 stations with multi-subnet CIDR routing.</p>
-            <p><strong>3. Two (2) Years Free Updates:</strong> Every commercial purchase includes 2 full years of free software updates, maintenance releases, and security patches. Following the 2-year period, your installed software remains permanently licensed and operational forever.</p>
+            <p><strong>1. License Grant:</strong> Aero Communications Inc. grants you a non-exclusive, non-transferable license to install and run Aero LAN Messenger across your local network within your purchased concurrent station capacity and term.</p>
+            <p><strong>2. Concurrency Tiers:</strong> Free Trial ($0) supports up to 5 concurrent stations (no expiration). Annual plans: <strong>Starter</strong> ($49/yr, 25 stations), <strong>Business</strong> ($150/yr, 100 stations with Master Control Panel &amp; Floating Master Delegation), <strong>Professional</strong> ($400/yr, 500 stations), and <strong>Corporate</strong> ($600/yr, 1,000 stations). Optional <strong>Corporate Lifetime Add-on</strong> ($400 one-time) removes annual renewal for 1,000 stations.</p>
+            <p><strong>3. Updates &amp; Lifetime Access:</strong> Annual plans include 1 year of software updates, security patches, and active license validity per billing term. The Corporate Lifetime Add-on grants perpetual offline rights to run the software indefinitely with no annual renewal fee (includes 1 year of updates from purchase; installed versions remain permanently usable thereafter).</p>
             <p><strong>4. Air-Gapped Operation:</strong> Software contains zero telemetry, zero cloud sockets, and no remote killswitches. It is engineered for offline and air-gapped LAN environments.</p>
             <p><strong>5. Restrictions:</strong> Reverse-engineering, decompilation, or unauthorized public distribution of cryptographic keys is strictly prohibited.</p>
         </div>
@@ -1043,7 +906,7 @@
         </div>
         <div class="p-6 sm:p-8 overflow-y-auto space-y-4 text-xs text-slate-300 leading-relaxed max-h-[calc(85vh-140px)]">
             <p><strong>1. Zero Data Collection:</strong> Aero LAN Messenger desktop software collects zero user communications, zero messages, zero audio clips, zero files, and zero metadata. Zero bytes are transmitted to any cloud server.</p>
-            <p><strong>2. Local Security:</strong> All communication between devices is protected with modern solid encryption. Chat logs and settings stay strictly on your own devices.</p>
+            <p><strong>2. Local Security:</strong> All communication between devices is encrypted using <strong>AES-256-GCM</strong> with keys derived via <strong>PBKDF2-HMAC-SHA256</strong> (100,000 iterations), and offline license keys are signed with <strong>Ed25519</strong>. Chat logs and settings stay strictly on your own devices.</p>
             <p><strong>3. View-Once RAM Files:</strong> Ephemeral files transmitted in View-Once mode reside only in volatile RAM and leave zero persistent trace on disk.</p>
             <p><strong>4. Website Purchases &amp; Feedback Form:</strong> The desktop and mobile apps themselves transmit zero messages or files to the cloud. However, when you purchase a license or submit the contact form on <code>aerolanmessenger.com</code>, your order/contact details (name, email, organization, optional hardware MAC hash, or inquiry text) are processed by Paddle (Merchant of Record), Cloudflare Workers, and Resend to deliver your license key or reply to your message. Feedback submissions are retained for 90 days and then automatically deleted.</p>
         </div>
@@ -1103,5 +966,12 @@
     <!-- Paddle.js v2 & Interactive Script -->
     <script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
     <script src="script.js"></script>
+
+    <!-- Persistent Mobile Download Bar -->
+    <div class="fixed bottom-0 inset-x-0 z-40 md:hidden bg-slate-950/95 backdrop-blur border-t border-slate-800 px-4 py-3">
+        <a href="#download" class="w-full py-3 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 text-white text-sm font-bold text-center shadow-lg shadow-sky-500/25 block">
+            Download Free (5 Users)
+        </a>
+    </div>
 </body>
 </html>
